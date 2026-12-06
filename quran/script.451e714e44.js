@@ -520,7 +520,7 @@
     document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[onclick*="settings"]'))
         setTimeout(tcUI, 50); }, true);
     (function () {
-        var URL_R = 'https://www.mp3quran.net/api/v3/reciters?language=ar', DAY = 864e5;
+        var URL_R = 'https://www.mp3quran.net/api/v3/reciters?language=ar&c=2', DAY = 864e5;
         window.getMp3QuranReciters = function () {
             if (window.__v105RecP)
                 return window.__v105RecP;
@@ -2279,14 +2279,14 @@
     function snapshot(list) {
         try {
             var a = list.filter(function (r) { return !r.ext; }).map(function (r) { return [r.id, r.mp3Id || 0, r.name, r.server, r.moshafId || 0, (r.surahList && r.surahList.length === 114) ? '*' : (r.surahList || []).join(','), r.rewaya || '']; });
-            LS_(REC_KEY, JSON.stringify({ t: Date.now(), v: 2, b: window.__b || '', a: a }));
+            LS_(REC_KEY, JSON.stringify({ t: Date.now(), v: 3, b: window.__b || '', a: a }));
         }
         catch (e) { }
     }
     function fromSnapshot() {
         try {
             var j = JSON.parse(LG(REC_KEY, 'null'));
-            if (!j || j.v !== 2 || !j.a || !j.a.length)
+            if (!j || j.v !== 3 || !j.a || !j.a.length)
                 return null;
             return { t: j.t, old: !!(window.__b && j.b !== window.__b), list: j.a.map(function (x) { return { id: x[0], mp3Id: x[1] || undefined, name: x[2], edition: 'mp3quran', server: x[3], moshafId: x[4], surahList: x[5] === '*' ? all114 : String(x[5]).split(',').filter(Boolean).map(Number), rewaya: x[6] || 'رواية غير محددة', search: [x[2], x[6]] }; }) };
         }

@@ -49,6 +49,7 @@
     }
     var SEL = '.page.active .card,.page.active .tile,.page.active .stgRow,.page.active .reciterCard,.page.active .mosqueItem,.page.active .hdItem,.page.active .secCard,.page.active li';
     function scan() {
+        return;   /* لا إخفاء للعناصر قبل ظهورها: كان يترك خانات فارغة عند النزول السريع */
         if (!on() || !('IntersectionObserver' in window)) return;
         if (!io) io = new IntersectionObserver(function (es) {
             es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; io.unobserve(t); requestAnimationFrame(function () { t.classList.add('mtIn'); }); setTimeout(function () { t.classList.remove('mtRv', 'mtIn'); t.style.removeProperty('--mtd'); }, 1400); } });
