@@ -2280,7 +2280,7 @@
     function snapshot(list) {
         try {
             var a = list.filter(function (r) { return !r.ext; }).map(function (r) { return [r.id, r.mp3Id || 0, r.name, r.server, r.moshafId || 0, (r.surahList && r.surahList.length === 114) ? '*' : (r.surahList || []).join(','), r.rewaya || '']; });
-            LS_(REC_KEY, JSON.stringify({ t: Date.now(), v: 2, a: a }));
+            LS_(REC_KEY, JSON.stringify({ t: Date.now(), v: 2, b: window.__b || '', a: a }));
         }
         catch (e) { }
     }
@@ -2289,7 +2289,7 @@
             var j = JSON.parse(LG(REC_KEY, 'null'));
             if (!j || j.v !== 2 || !j.a || !j.a.length)
                 return null;
-            return { t: j.t, list: j.a.map(function (x) { return { id: x[0], mp3Id: x[1] || undefined, name: x[2], edition: 'mp3quran', server: x[3], moshafId: x[4], surahList: x[5] === '*' ? all114 : String(x[5]).split(',').filter(Boolean).map(Number), rewaya: x[6] || 'رواية غير محددة', search: [x[2], x[6]] }; }) };
+            return { t: j.t, old: !!(window.__b && j.b !== window.__b), list: j.a.map(function (x) { return { id: x[0], mp3Id: x[1] || undefined, name: x[2], edition: 'mp3quran', server: x[3], moshafId: x[4], surahList: x[5] === '*' ? all114 : String(x[5]).split(',').filter(Boolean).map(Number), rewaya: x[6] || 'رواية غير محددة', search: [x[2], x[6]] }; }) };
         }
         catch (e) {
             return null;
@@ -2355,9 +2355,12 @@
             finalize(snap.list);
             renderAfterLoad();
         }
-        else if (host)
-            host.innerHTML = '<div class="notice">' + ic('loader', 'vi-spin') + ' جارٍ تحميل القرّاء والروايات…</div>';
-        var stale = !snap || force || (Date.now() - snap.t > 12 * 3600e3);
+        else if (host) {
+            /* لا لقطة محفوظة: نعرض القرّاء المضمّنين فورًا بلا مؤشّر تحميل، ويظهر تنبيه خفيف فقط إن تأخّرت الشبكة أكثر من 2.5ث */
+            try { finalize([]); renderAfterLoad(); } catch (e) { }
+            host.insertAdjacentHTML('afterbegin', '<div class="notice recLate" style="opacity:0;animation:recLate .3s 2.5s forwards">' + ic('loader', 'vi-spin') + ' نُكمل تحميل بقية القرّاء…</div>');
+        }
+        var stale = !snap || force || snap.old || (Date.now() - snap.t > 12 * 3600e3);
         if (!stale) {
             loading = Promise.resolve();
             return loading;
@@ -2376,7 +2379,7 @@
             } })
                 .then(function () { loading = null; });
         };
-        loading = snap ? new Promise(function (res) { (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { go().then(res); }, { timeout: 6000 }); }) : go();
+        loading = (snap && !snap.old) ? new Promise(function (res) { (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { go().then(res); }, { timeout: 6000 }); }) : go();
         return loading;
     }
     window.loadReciters = function (force) { return loadRec(force === true); };

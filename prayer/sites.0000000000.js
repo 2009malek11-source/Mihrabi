@@ -19,27 +19,27 @@
     /* ---------------- أيقونات ذهبية ---------------- */
     var G = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
     var IC = {
-        hands: '<svg viewBox="0 0 24 24" ' + G + '><path d="M7 21v-4l-3-5a1.6 1.6 0 0 1 2.7-1.7L9 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 21v-4l3-5a1.6 1.6 0 0 0-2.7-1.7L15 13V5.5a1.5 1.5 0 0 0-3 0"/><path d="M12 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg>',
-        mosque: '<svg viewBox="0 0 24 24" ' + G + '><path d="M4 21V11M20 21V11M3 21h18M8 21v-6a4 4 0 0 1 8 0v6"/><path d="M6.5 11c0-3.2 2.6-4.6 5.5-6.5 2.9 1.9 5.5 3.3 5.5 6.5z"/><path d="M12 2v2.5M4 8.5V11M20 8.5V11"/></svg>',
-        moon: '<svg viewBox="0 0 24 24" ' + G + '><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor" fill-opacity=".25"/></svg>',
-        sun: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
-        bed: '<svg viewBox="0 0 24 24" ' + G + '><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></svg>',
-        star: '<svg viewBox="0 0 24 24" ' + G + '><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor" fill-opacity=".3"/></svg>',
-        book: '<svg viewBox="0 0 24 24" ' + G + '><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13M6 9h3M6 12h3M15 9h3M15 12h3"/></svg>',
-        headphones: '<svg viewBox="0 0 24 24" ' + G + '><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="currentColor" fill-opacity=".3"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="currentColor" fill-opacity=".3"/></svg>',
-        repeat: '<svg viewBox="0 0 24 24" ' + G + '><path d="M17 2.5l3 3-3 3"/><path d="M4 11V9.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></svg>',
-        bookmark: '<svg viewBox="0 0 24 24" ' + G + '><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" fill-opacity=".3"/></svg>',
-        quiz: '<svg viewBox="0 0 24 24" ' + G + '><rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9l1.2 1.2L12 8M8.5 14l1.2 1.2L12 13M14 9.5h2.5M14 14.5h2.5"/></svg>',
-        clock: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2"/><path d="M12 7v5l3.2 2"/></svg>',
-        compass: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z" fill="currentColor" fill-opacity=".35"/></svg>',
-        list: '<svg viewBox="0 0 24 24" ' + G + '><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
-        travel: '<svg viewBox="0 0 24 24" ' + G + '><path d="M2.5 16.5l19-7-4.5 9.5-4-3.5-2.5 3v-4.5l8.5-6"/></svg>',
+        hands: '<svg viewBox="0 0 24 24" ' + G + '><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>',
+        mosque: '<svg viewBox="0 0 24 24" ' + G + '><path d="M10 18v-7m1.119-8.795a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg>',
+        moon: '<svg viewBox="0 0 24 24" ' + G + '><path d="M18 5h4m-2-2v4m.985 5.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',
+        sun: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        bed: '<svg viewBox="0 0 24 24" ' + G + '><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>',
+        star: '<svg viewBox="0 0 24 24" ' + G + '><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>',
+        book: '<svg viewBox="0 0 24 24" ' + G + '><path d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>',
+        headphones: '<svg viewBox="0 0 24 24" ' + G + '><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+        repeat: '<svg viewBox="0 0 24 24" ' + G + '><path d="m17 2l4 4l-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+        bookmark: '<svg viewBox="0 0 24 24" ' + G + '><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>',
+        quiz: '<svg viewBox="0 0 24 24" ' + G + '><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14l2 2l4-4"/></svg>',
+        clock: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        compass: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>',
+        list: '<svg viewBox="0 0 24 24" ' + G + '><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg>',
+        travel: '<svg viewBox="0 0 24 24" ' + G + '><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8L4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1l3 2l2 3l1-1v-3l3-2l3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></svg>',
         arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
         next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
-        share: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
-        qr: '<svg viewBox="0 0 24 24" ' + G + '><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/></svg>',
-        open: '<svg viewBox="0 0 24 24" ' + G + '><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-        bot: '<svg viewBox="0 0 24 24" ' + G + '><path d="M21.5 4.5L2.5 11.8l6 2.2 2.2 6.5 3.3-4 5 3.8z" fill="currentColor" fill-opacity=".25"/><path d="M8.5 14l9.5-7.5"/></svg>',
+        share: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></svg>',
+        qr: '<svg viewBox="0 0 24 24" ' + G + '><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3m5 0v.01M12 7v3a2 2 0 0 1-2 2H7m-4 0h.01M12 3h.01M12 16v.01M16 12h1m4 0v.01M12 21v-1"/></svg>',
+        open: '<svg viewBox="0 0 24 24" ' + G + '><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+        bot: '<svg viewBox="0 0 24 24" ' + G + '><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3L9.34 14.66"/></svg>',
         play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
     };
 
@@ -252,14 +252,19 @@
     }
     function buildProj() {
         var home = $('home'); if (!home || $('stProj')) return;
-        var sec = document.createElement('section'); sec.id = 'stProj'; sec.className = 'stProj'; sec.innerHTML = projHTML();
+        var sec = document.createElement('section'); sec.id = 'stProj'; sec.className = 'stProj'; sec.innerHTML = '<button type="button" class="stPjOpen" aria-haspopup="dialog"><span class="stPjOi">' + IC.star + '</span><span class="stPjOt"><b>من مشاريعنا</b><small>مواقع محرابي وإنجازاتنا</small></span><span class="stPjOg">' + IC.next + '</span></button><div class="stPjSheet" role="dialog" aria-label="من مشاريعنا" hidden><div class="stPjIn"><button type="button" class="stX stPjClose" aria-label="إغلاق">×</button>' + projHTML() + '</div></div>';
+        var sheet = sec.querySelector('.stPjSheet');
+        function pj(o) { sheet.hidden = !o; document.documentElement.classList.toggle('stNoScroll', o); }
+        sec.querySelector('.stPjOpen').onclick = function () { pj(true); };
+        sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.stPjClose')) pj(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) pj(false); });
         var legal = home.querySelector('.mLegalLinks');
         if (legal) home.insertBefore(sec, legal); else home.appendChild(sec);
         sec.addEventListener('click', function (e) {
             var b = e.target.closest('button[data-a]'), c = e.target.closest('.stPjC'); if (!c) return;
             var p = PROJ[+c.getAttribute('data-i')], a = b ? b.getAttribute('data-a') : 'open';
             if (a === 'share') share(p); else if (a === 'qr') qrModal(p);
-            else if (p.id === SITE) window.scrollTo({ top: 0, behavior: 'smooth' });
+            else if (p.id === SITE) pj(false);
             else if (p.ach) window.open(p.u, '_blank', 'noopener');
             else location.href = p.u;
         });
@@ -267,6 +272,8 @@
 
     /* ---------------- الأنماط ---------------- */
     var css = '' +
+        '.stPjOpen{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff;cursor:pointer;text-align:right;box-shadow:0 6px 18px rgba(8,50,38,.2)}.stPjOi{width:30px;height:30px;color:#f1cf72}.stPjOi svg,.stPjOg svg{width:100%;height:100%}.stPjOt{flex:1}.stPjOt b{display:block;color:#fff}.stPjOt small{display:block;color:#d9efe6;margin-top:2px}.stPjOg{width:22px;height:22px;color:#fff}' +
+        '.stPjSheet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.stPjSheet[hidden]{display:none}.stPjIn{position:relative;width:100%;max-width:760px;max-height:88vh;overflow:auto;background:var(--bg,#f7f3ea);color:var(--text,#1c2b25);border-radius:24px 24px 0 0;padding:44px 16px 24px}.stNoScroll{overflow:hidden}' +
         '.stProj{margin:18px 0 8px}.stPjHd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.stPjHd h3{margin:0}.stPjHd span{opacity:.7;font-size:.86em}' +
         '.stPj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}' +
         '.stPjC{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff;box-shadow:0 6px 18px rgba(8,50,38,.22);cursor:pointer;min-height:150px}' +

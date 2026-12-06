@@ -164,3 +164,5 @@ input[type=range]{accent-color:var(--green)}
 html{overflow-x:visible!important;overflow-y:visible!important}
 body{overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior:auto!important}
 html.v6-intro,html.v6-intro body{overflow:hidden!important}
+
+@keyframes recLate{to{opacity:1}}

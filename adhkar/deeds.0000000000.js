@@ -33,7 +33,7 @@
         wxBusy = true;
         var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) +
             '&current=weather_code,precipitation,rain,showers,snowfall,wind_speed_10m,wind_gusts_10m,is_day,temperature_2m' +
-            '&hourly=precipitation,weather_code&past_hours=3&forecast_hours=2&timezone=auto';
+            '&hourly=precipitation,weather_code&past_hours=1&forecast_hours=1&timezone=auto';
         var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { try { ctl && ctl.abort(); } catch (e) { } }, 9000);
         fetch(u, ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
             if (!j || !j.current) return;
@@ -48,14 +48,14 @@
     function isSnowCode(c) { return (c >= 71 && c <= 77) || c === 85 || c === 86; }
     function weatherItems() {
         var out = [];
-        if (!wx || Date.now() - wx.at > 90 * M) return out;
-        var c = wx.code, raining = isRainCode(c) || wx.rain > 0.05, thunder = c >= 95, heavy = c === 65 || c === 67 || c === 82 || wx.pr >= 7, windy = wx.gust >= 50 || wx.wind >= 38;
+        if (!wx || Date.now() - wx.at > 30 * M) return out;
+        var c = wx.code, raining = (wx.pr > 0.05 || wx.rain > 0.05) && !isSnowCode(c), thunder = c >= 95, heavy = c === 65 || c === 67 || c === 82 || wx.pr >= 7, windy = wx.gust >= 50 || wx.wind >= 38;
         if (thunder) out.push(item({ id: 'wx-thunder', kind: 'weather', icon: '⛈️', title: 'رعد وبرق في منطقتك الآن', deeds: ['اترك الحديث وسبّح عند سماع الرعد', 'ادعُ الله؛ فنزول المطر وقت إجابة'], say: 'سبحان الذي يُسبِّح الرعدُ بحمده والملائكةُ من خيفته', proof: 'كان عبد الله بن الزبير إذا سمع الرعد ترك الحديث وقال ذلك — الموطأ 3641، والأدب المفرد 723 (صحّحه الألباني موقوفًا).', dua: true }));
         if (raining) out.push(item({ id: 'wx-rain', kind: 'weather', icon: '🌧️', title: 'تمطر الآن في موقعك — وقت دعاء مستجاب', deeds: ['اغتنم نزول المطر بالدعاء لنفسك ولمن تحب', 'قل: اللهم صيِّبًا نافعًا', 'يُستحب أن تُصيب المطرَ بشيء من بدنك'], say: 'اللهم صيِّبًا نافعًا', proof: '«ثنتان ما تُردّان: الدعاء عند النداء، وتحت المطر» — أبو داود 2540، والحاكم 2534 (حسّنه الألباني، صحيح الجامع 3078). ودعاء «اللهم صيبًا نافعًا»: البخاري 1032. وحسر النبي ﷺ ثوبه حتى أصابه المطر: مسلم 898.', dua: true }));
         if (heavy) out.push(item({ id: 'wx-heavy', kind: 'weather', icon: '🌊', title: 'مطر غزير — إن خُشي منه الضرر', deeds: ['قل: اللهم حوالينا ولا علينا', 'احذر السيول والأودية، ولا تخرج إلا لحاجة'], say: 'اللهم حوالينا ولا علينا، اللهم على الآكام والظِّراب وبطون الأودية ومنابت الشجر', proof: 'البخاري 1014، ومسلم 897.', dua: true }));
         if (snow(c)) out.push(item({ id: 'wx-snow', kind: 'weather', icon: '❄️', title: 'ثلج في موقعك الآن', deeds: ['تذكّر دعاء الاستفتاح: «اللهم اغسل خطاياي بالماء والثلج والبَرَد»', 'تفقّد المحتاجين والضعفاء في البرد'], say: 'اللهم اغسل خطاياي بالماء والثلج والبرد', proof: 'البخاري 744، ومسلم 598.', dua: true }));
         if (windy) out.push(item({ id: 'wx-wind', kind: 'weather', icon: '🌬️', title: 'رياح شديدة في منطقتك الآن', deeds: ['لا تسبّ الريح', 'اسأل الله خيرها واستعذ به من شرها'], say: 'اللهم إني أسألك خيرها وخير ما فيها وخير ما أُرسلت به، وأعوذ بك من شرها وشر ما فيها وشر ما أُرسلت به', proof: 'مسلم 899. و«الريح من رَوح الله… فلا تسبّوها، وسلوا الله خيرها» — أبو داود 5097 (صحّحه الألباني).', dua: true }));
-        if (!raining && !thunder && !snow(c) && (wx.past >= 0.3 || isRainCode(wx.pastCode))) out.push(item({ id: 'wx-after', kind: 'weather', icon: '🌦️', title: 'بعد نزول المطر', deeds: ['قل: مُطرنا بفضل الله ورحمته', 'اشكر الله على نعمة الغيث'], say: 'مُطِرنا بفضل الله ورحمته', proof: 'البخاري 846، ومسلم 71.', dua: false }));
+        if (!raining && !thunder && !snow(c) && (wx.past >= 0.3)) out.push(item({ id: 'wx-after', kind: 'weather', icon: '🌦️', title: 'بعد نزول المطر', deeds: ['قل: مُطرنا بفضل الله ورحمته', 'اشكر الله على نعمة الغيث'], say: 'مُطِرنا بفضل الله ورحمته', proof: 'البخاري 846، ومسلم 71.', dua: false }));
         return out;
         function snow(x) { return isSnowCode(x) || wx.snow > 0; }
     }
@@ -147,6 +147,7 @@
         /* إصلاح تداخل بطاقة المناسبات مع ما بعدها (الهامش السالب للقائمة صُمّم للصق البطل فقط) */
         '#home #occHome{position:relative;z-index:2}#home #occHome~.nvMenu,#home #occHome~.menu{margin-top:12px!important}#home #occHome~* #deedsNow,#home #occHome~#deedsNow{margin-top:14px}';
     var stl = document.createElement('style'); stl.id = 'deedsCss'; stl.textContent = css; document.head.appendChild(stl);
+    function clk(d) { var h = d.getHours(), m = d.getMinutes(), pm = h >= 12, mm = (m < 10 ? '0' : '') + m, mode = '24'; try { mode = localStorage.getItem('muslim-clock-mode') || '24'; } catch (e) { } if (mode !== '12') return (h < 10 ? '0' : '') + h + ':' + mm; return (h % 12 || 12) + ':' + mm + (pm ? ' م' : ' ص'); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function render(force) {
         var host = document.querySelector('#home .nvRow'); if (!host) return;
@@ -173,7 +174,7 @@
             else if (it.open === 'quran') h += '<button type="button" class="dnB" data-o="quran">📖 افتح المصحف</button>';
             h += '</div>';
         });
-        if (hasWx && wx) h += '<div class="dnWx">الطقس من Open-Meteo — آخر تحديث ' + new Date(wx.at).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }) + '</div>';
+        if (hasWx && wx) h += '<div class="dnWx">الطقس من Open-Meteo — آخر تحديث ' + clk(new Date(wx.at)) + '</div>';
         box.innerHTML = h;
         Array.prototype.forEach.call(box.querySelectorAll('.dnB'), function (b) { b.onclick = function () { if (window.show) window.show(b.getAttribute('data-o') === 'quran' ? 'quran' : 'adhkar'); }; });
     }
