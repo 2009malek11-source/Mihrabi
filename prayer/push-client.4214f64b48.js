@@ -255,7 +255,7 @@
         refreshUI();
         toast('أُلغي اشتراك الإشعارات على هذا الجهاز وحُذفت بياناته من الخدمة.');
     }
-    async function test() {
+    async function test(delay) {
         if (!api() || !vkey()) {
             toast('تنبيهات الخلفية غير متاحة حاليًا.');
             return;
@@ -266,13 +266,14 @@
             return;
         }
         try {
-            var r = await post('/test', { subscription: sub.toJSON() });
+            var body = { subscription: sub.toJSON(), endpoint: sub.endpoint, delay: +delay || 0 };
+            var r = await post('/test', body);
             if (r.status === 404) {
                 await doSync(true, sub);
-                r = await post('/test', { subscription: sub.toJSON() });
+                r = await post('/test', body);
             }
             if (r.json && r.json.ok)
-                toast('أُرسل إشعار تجريبي من الخدمة — يجب أن يظهر خلال ثوانٍ (جرّب إغلاق التطبيق وإعادة الاختبار).');
+                toast(delay ? 'تمام ✅ أغلق التطبيق الآن أو اقفل الشاشة — سيصلك إشعار تجريبي بعد ' + delay + ' ثانية.' : 'أُرسل إشعار تجريبي من الخدمة — يجب أن يظهر خلال ثوانٍ.');
             else if (r.status === 429)
                 toast('انتظر بضع ثوانٍ قبل إعادة الاختبار.');
             else if (r.status === 410) {
@@ -305,4 +306,36 @@
         document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 500); });
     else
         setTimeout(boot, 500);
+
+    /* بطاقة «إشعارات الخلفية» داخل الإعدادات ← التنبيهات: الحالة + تفعيل + اختبار فوري + اختبار والتطبيق مغلق + إرشاد الهاتف */
+    function mountCard() {
+        var cat = document.getElementById('stgcat-alerts'); if (!cat) return false;
+        if (document.getElementById('pushCard')) return true;
+        var body = cat.querySelector('.stgCatBody') || cat;
+        var ios = isIOS(), sa = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        var d = document.createElement('div'); d.id = 'pushCard'; d.className = 'stgGroup open';
+        d.innerHTML = '<div class="pcH">🔔 إشعارات تصل والتطبيق مغلق</div>' +
+            '<div class="pcS">الحالة: <b data-v115-state>…</b></div>' +
+            '<div class="pcB"><button type="button" class="btn" data-pc="on">تفعيل الإشعارات</button><button type="button" class="btn" data-pc="t0">اختبار الآن</button><button type="button" class="btn" data-pc="t30">اختبار بعد 30 ثانية</button></div>' +
+            '<p class="pcN">اضغط «اختبار بعد 30 ثانية» ثم أغلق التطبيق أو اقفل الشاشة: يجب أن يصلك الإشعار على شاشة القفل. الأذان والإقامة والأذكار ورسائل الإدارة تُرسل من خادم محرابي فتصل حتى والتطبيق مغلق.</p>' +
+            (ios ? '<details class="pcI"><summary>لم يصل الإشعار على iPhone؟</summary><ol>' +
+                (sa ? '' : '<li><b>أضف محرابي إلى الشاشة الرئيسية</b> من زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ثم افتحه من الأيقونة وفعّل الإشعارات من داخله (آبل لا تسمح بالإشعارات لمواقع Safari العادية).</li>') +
+                '<li>الإعدادات ← الإشعارات ← محرابي: فعّل «السماح بالإشعارات» و«شاشة القفل» و«مركز الإشعارات» و«الشرائط».</li>' +
+                '<li>اجعل «التسليم» فوريًا لا «الملخص المجدول».</li>' +
+                '<li>إن كان «التركيز / عدم الإزعاج» مفعّلًا فأضف محرابي للتطبيقات المسموح بها.</li>' +
+                '<li>لا تحذف محرابي من قائمة التطبيقات المفتوحة باستمرار؛ الإشعارات تصل وهو مغلق أصلًا.</li></ol></details>'
+                : '<details class="pcI"><summary>لم يصل الإشعار على أندرويد؟</summary><ol><li>ثبّت محرابي (تثبيت التطبيق) وافتحه من الأيقونة.</li><li>إعدادات الهاتف ← التطبيقات ← Chrome (أو محرابي) ← الإشعارات: مسموحة، وعلى شاشة القفل.</li><li>البطارية ← اجعل Chrome «بلا قيود» حتى لا يؤخّر الإشعارات.</li></ol></details>');
+        body.insertBefore(d, body.firstChild);
+        d.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-pc]'); if (!b) return;
+            var a = b.getAttribute('data-pc');
+            if (a === 'on') enable(); else test(a === 't30' ? 30 : 0);
+        });
+        var st = document.createElement('style');
+        st.textContent = '#pushCard{padding:12px;border-radius:16px;background:var(--card2,rgba(15,92,70,.06));border:1px solid var(--line,rgba(0,0,0,.08));margin-bottom:10px}#pushCard .pcH{font-weight:800;margin-bottom:6px}#pushCard .pcS{font-size:.9em;margin-bottom:8px}#pushCard .pcB{display:flex;flex-wrap:wrap;gap:8px}#pushCard .pcB .btn{flex:1 1 30%;min-width:120px}#pushCard .pcN{font-size:.82em;opacity:.85;line-height:1.7;margin:8px 0 4px}#pushCard .pcI summary{cursor:pointer;font-weight:700;font-size:.88em}#pushCard .pcI ol{font-size:.82em;line-height:1.8;padding-inline-start:18px;margin:6px 0}';
+        document.head.appendChild(st);
+        refreshUI();
+        return true;
+    }
+    (function wait(n) { if (!mountCard() && n < 120) setTimeout(function () { wait(n + 1); }, 800); })(0);
 })();
