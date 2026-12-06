@@ -335,17 +335,21 @@
         chime(); };
     window.v115ChimePreview = function () { var id = cfg().tone; chime(id === 'off' ? 'bell' : id); };
     var playedAdhan = {};
-    function adhanOnce(key, t) { var id = key + '|' + new Date(t || Date.now()).toISOString().slice(0, 10); if (playedAdhan[id])
+    function playIqama(key) {
+        try { var ns = window.MuslimNotify.settings.get(); return window.MuslimAudio.play('iqama', { prayer: key, volume: ns.sound.volume, maxSeconds: ns.sound.maxSeconds, short: ns.iqama.mode === 'short' }); } catch (e) { }
+    }
+    function adhanOnce(key, t) { var iq = /^iqama-/.test(key); if (iq) { key = key.slice(6); var i2 = 'iq-' + key + '|' + new Date(t || Date.now()).toISOString().slice(0, 10); if (playedAdhan[i2]) return; playedAdhan[i2] = 1; playIqama(key); return; } var id = key + '|' + new Date(t || Date.now()).toISOString().slice(0, 10); if (playedAdhan[id])
         return; playedAdhan[id] = 1; playAdhan(key); }
     window.v115AdhanOnce = adhanOnce;
-    function adhanButton(key) {
+    function adhanButton(key0) {
+        var iqm = /^iqama-/.test(key0), key = iqm ? key0.slice(6) : key0;
         if (ORDER.indexOf(key) < 0 || $('v115AdhanBtn'))
             return;
         var b = document.createElement('div');
         b.id = 'v115AdhanBtn';
         b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:99999;background:#176f7d;color:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;font-family:inherit';
         b.innerHTML = '<button type="button" style="all:unset;cursor:pointer;font-weight:700">▶ تشغيل أذان ' + NAMES[key] + '</button><button type="button" aria-label="إغلاق" style="all:unset;cursor:pointer;opacity:.8">✕</button>';
-        b.firstChild.onclick = function () { adhanOnce(key, Date.now()); b.remove(); };
+        b.firstChild.onclick = function () { adhanOnce(key0, Date.now()); b.remove(); };
         b.lastChild.onclick = function () { b.remove(); };
         document.body.appendChild(b);
         setTimeout(function () { if (b.parentNode)
