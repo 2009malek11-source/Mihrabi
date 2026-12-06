@@ -117,7 +117,7 @@
         var prayer = c ? { master: c.notif !== false, before: c.before, after: c.after, iqama: c.iqama, adhan: c.adhan !== false, method: c.method, asr: c.asr, hijriAdj: c.hijriAdj, on: c.on, tune: c.tune } : { master: false };
         return { tz: tz,
             loc: loc && isFinite(loc.lat) && isFinite(loc.lon) ? { lat: round2(loc.lat), lon: round2(loc.lon), elev: Math.round(loc.elev || 0) } : null,
-            prefs: { master: true, greet: true, prayer: prayer, deeds: window.__v115Deeds || [], events: noPrayer ? [] : evs() } };
+            prefs: { site: (/\/(adhkar|quran|prayer)\//.exec(location.pathname) || [0, 'root'])[1], master: true, greet: true, prayer: prayer, deeds: window.__v115Deeds || [], events: noPrayer ? [] : evs() } };
     }
     function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++)
         h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); }

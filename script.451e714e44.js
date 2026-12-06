@@ -2150,6 +2150,8 @@
         { id: 'ia-baji', name: 'صلاح الباجي', rewaya: QL, server: 'https://archive.org/download/Salah-Al-Baji/', surahList: [8, 12, 15, 18, 19, 32, 46, 50, 54, 63, 71, 73, 74, 75, 76, 79, 82, 83, 87, 90, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114], search: ['صلاح الباجي', 'صلاح باجي'] },
         { id: 'ia-saltani', name: 'مفتاح السلطني', rewaya: KH, server: 'https://archive.org/download/khalladsaltani/', surahList: rng(1, 79), search: ['مفتاح السلطني'] },
         { id: 'ia-ynouh', name: 'يوسف نوح أحمد', rewaya: KH, server: 'https://archive.org/download/reeding-of--khallad-an--hamzah----------------by_______yousef-nouh-ahmad-mp3--/Khallad_', surahList: rng(3, 57), search: ['يوسف نوح أحمد'] },
+        { id: 'ql-rajab', name: 'أحمد صالح رجب', rewaya: QL, server: 'https://audio.qrl.ly/s/ahmed_saleh_rajab/', surahList: rng(1, 114), search: ['أحمد صالح رجب', 'احمد صالح رجب'] },
+        { id: 'ql-fitouri', name: 'حذيفة الفيتوري', rewaya: QL, server: 'https://audio.qrl.ly/s/hudhaifa_alfitouri/', surahList: [1, 3, 4, 7, 8, 9, 11, 12, 14], search: ['حذيفة الفيتوري'] },
         { id: 'qa-0', name: 'نبيل الرفاعي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/nabil_rifa3i/', surahList: rng(1, 114), search: ['نبيل الرفاعي'] },
         { id: 'qa-1', name: 'عبد المحسن القاسم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdul_muhsin_alqasim/', surahList: rng(1, 114), search: ['عبد المحسن القاسم'] },
         { id: 'qa-2', name: 'فارس عباد', rewaya: AR, server: 'https://download.quranicaudio.com/quran/fares/', surahList: rng(1, 114), search: ['فارس عباد'] },
