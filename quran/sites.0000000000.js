@@ -34,6 +34,7 @@
         compass: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>',
         list: '<svg viewBox="0 0 24 24" ' + G + '><path d="M13 5h8m-8 7h8m-8 7h8M3 17l2 2l4-4M3 7l2 2l4-4"/></svg>',
         travel: '<svg viewBox="0 0 24 24" ' + G + '><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8L4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1l3 2l2 3l1-1v-3l3-2l3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></svg>',
+        calendar: '<svg viewBox="0 0 24 24" ' + G + '><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
         arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
         next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
         share: '<svg viewBox="0 0 24 24" ' + G + '><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/></svg>',
@@ -81,14 +82,15 @@
             { t: 'المساجد', s: 'ومصليات النساء', ic: 'mosque', f: function () { go('mosques', function () { window.initNearbyMosques && window.initNearbyMosques(); }); } },
             { t: 'أذكار الصلاة', s: 'بعد السلام', ic: 'hands', f: function () { adk('بعد الصلاة'); } },
             { t: 'أعمال اليوم', s: 'طاعات وتنبيهات', ic: 'list', f: function () { go('daily', function () { window.renderDaily && window.renderDaily(); }); } },
-            { t: 'وضع السفر', s: 'القصر والجمع', ic: 'travel', f: function () { clickId('travelTile', 'prayer'); } }
+            { t: 'وضع السفر', s: 'القصر والجمع', ic: 'travel', f: function () { clickId('travelTile', 'prayer'); } },
+            { t: 'المناسبات والتقويم', s: 'الهجري والمناسك', ic: 'calendar', f: function () { go('manasik', function () { window.initManasik && window.initManasik(); }); } }
         ]
     };
     /* بلاطات «كل الأقسام» التي صار لها مكان في الصف الجديد تُخفى لئلا تتكرر */
     var DUP = {
         adhkar: /show\('adhkar'\)/,
         quran: /show\('(mushaf107|readers|khatmah|repeatAyah)'\)/,
-        prayer: /show\('(prayer|qibla|mosques|daily)'\)/
+        prayer: /show\('(prayer|qibla|mosques|daily|manasik)'\)/
     };
 
     /* ---------------- أذكار البطاقة (نصوص صحيحة من حصن المسلم) ---------------- */
@@ -194,7 +196,7 @@
                 document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshLr(); });
             }
         }
-        placePray();
+        placePray(); placeVerse();
         fitHero(); window.addEventListener('resize', fitHero);
         markDup();
         return true;
@@ -221,6 +223,63 @@
             if (re.test(oc) || (SITE === 'quran' && t.id === 'qtTile') || (SITE === 'prayer' && (t.id === 'travelTile' || t.id === 'v107TilePr'))) t.setAttribute('data-st-dup', '1');
         });
     }
+
+
+    /* ---------------- دعوة تفعيل إشعارات الخلفية (لكل موقع إذنه الخاص على الجهاز) ---------------- */
+    function pushAsk() {
+        var home = $('home'), P = window.v115Push; if (!home || !P || $('stPush')) return false;
+        var dis = LG('mihrabi-pushask', 0); if (dis && Date.now() - dis < 3 * 864e5) return true;
+        P.status().then(function (s) {
+            if ((s.code !== 'off' && s.code !== 'needs-sync') || $('stPush')) return;
+            var d = document.createElement('section'); d.id = 'stPush'; d.className = 'stPush';
+            d.innerHTML = '<span class="stPi">' + IC.star + '</span><div><b>فعّل الإشعارات</b><small>لتصلك التذكيرات على شاشة القفل حتى والتطبيق مغلق</small></div><button type="button" class="stPb">تفعيل</button><button type="button" class="stPx" aria-label="إخفاء">×</button>';
+            var anchor = $('stHero') || $('nvHero') || home.firstChild; home.insertBefore(d, anchor);
+            d.querySelector('.stPb').onclick = function () { P.enable().then(function (ok) { if (ok) d.remove(); }); };
+            d.querySelector('.stPx').onclick = function () { try { localStorage.setItem('mihrabi-pushask', JSON.stringify(Date.now())); } catch (e) { } d.remove(); };
+        }).catch(function () { });
+        return true;
+    }
+    (function () { var n = 0, iv = setInterval(function () { if (pushAsk() || ++n > 30) clearInterval(iv); }, 1500); })();
+
+
+    /* ---------------- «المزيد» في المواقع الفرعية: أقسام الموقع نفسه فقط ---------------- */
+    window.stMoreItems = function () {
+        if (SITE === 'root' || !TILES[SITE]) return null;
+        return TILES[SITE].map(function (x) { return { t: esc(x.t), ic: IC[x.ic], f: x.f }; });
+    };
+
+    /* ---------------- ترتيب الصفحة الرئيسية وإزالة ما لا يخص الموقع ---------------- */
+    function placeVerse() {
+        if (SITE !== 'quran') return;
+        var v = document.querySelector('.nvVerse'), after = $('stCard') || $('stTiles');
+        if (v && after && after.nextSibling !== v) after.parentNode.insertBefore(v, after.nextSibling);
+    }
+    /* الإعدادات: نُخفي فئات وصفوفًا لا علاقة لها بهذا الموقع */
+    var SET_OFF = {
+        adhkar: ['prayer', 'hadith', 'mushaf', 'reader', 'repeat', 'calendar', 'daily', 'place', 'travel'],
+        quran: ['prayer', 'hadith', 'adhkar', 'modes', 'calendar', 'daily', 'place', 'travel'],
+        prayer: ['hadith', 'mushaf', 'reader', 'adhkar', 'modes', 'repeat']
+    };
+    function trimSettings() {
+        var off = SET_OFF[SITE]; if (!off) return;
+        off.forEach(function (k) {
+            var c = $('stgcat-' + k); if (!c) return;
+            var sm = c.querySelector('summary'), t = ''; if (sm) [].forEach.call(sm.childNodes, function (n) { if (n.nodeType === 3) t += n.textContent; }); t = t.trim();
+            c.remove();
+            if (t) [].forEach.call(document.querySelectorAll('#settings .nvSetGrid button'), function (b) { var bb = b.querySelector('b'); if (bb && bb.textContent.trim() === t) b.remove(); });
+        });
+        if (SITE === 'prayer') return;
+        var body = document.querySelector('#stgcat-alerts .stgCatBody'); if (!body) return;
+        var grp = body.querySelector('.stgGroup') || body, kids = [].slice.call(grp.children), hide = false;
+        kids.forEach(function (n) {
+            var t = (n.textContent || '').trim();
+            if (n.tagName === 'H4') hide = /الأذان|الإقامة|التذكيرات/.test(t) && !/الأذكار/.test(t);
+            if (/الصلوات التي تُنبَّه لها/.test(t.slice(0, 40))) n.setAttribute('data-st-off', '1');
+            if (hide) n.setAttribute('data-st-off', '1'); else if (n.tagName === 'H4') n.removeAttribute('data-st-off');
+        });
+    }
+    document.addEventListener('click', function () { setTimeout(trimSettings, 60); setTimeout(trimSettings, 500); }, true);
+    (function () { var n = 0, iv = setInterval(function () { trimSettings(); placeVerse(); if (++n > 40) clearInterval(iv); }, 800); })();
 
     /* ---------------- من مشاريعنا ---------------- */
     var PROJ = [
@@ -272,6 +331,22 @@
 
     /* ---------------- الأنماط ---------------- */
     var css = '' +
+        '[data-st-off]{display:none!important}' +
+        'html[data-site=adhkar] #home .menu,html[data-site=quran] #home .menu,html[data-site=prayer] #home .menu{display:none!important}' +
+        'html[data-site=adhkar] .nvVerse,html[data-site=prayer] .nvVerse,html[data-site=adhkar] #deedsNow,html[data-site=quran] #deedsNow,html[data-site=prayer] #deedsNow.dnQuiet{display:none!important}' +
+        'html[data-site=adhkar],html[data-site=quran],html[data-site=prayer],html[data-site=adhkar] body,html[data-site=quran] body,html[data-site=prayer] body{overscroll-behavior-y:none}' +
+        '.stTiles.n7 .stTile:nth-child(n+4){grid-column:span 3}' +
+        'html[data-site=quran] body.nova .nvVerse{position:relative;margin:12px 0;padding:20px 18px 16px;border-radius:24px;background:radial-gradient(circle at 88% 0,rgba(241,207,114,.24),transparent 46%),linear-gradient(160deg,#0f5c46,#083b2d);color:#fff;border:1px solid rgba(241,207,114,.5);box-shadow:0 10px 28px rgba(8,50,38,.28),inset 0 0 0 4px #0a4535,inset 0 0 0 5px rgba(241,207,114,.28);overflow:hidden}' +
+        'html[data-site=quran] body.nova .nvVerse .nvQp{display:none}html[data-site=quran] body.nova .nvVerse .nvVb{display:block;position:relative}' +
+        'html[data-site=quran] body.nova .nvVerse .nvVh{display:flex;align-items:center;justify-content:center;gap:8px;color:#f1cf72;font-weight:700;position:relative}html[data-site=quran] body.nova .nvVerse .nvVh svg{width:22px;height:22px}' +
+        'html[data-site=quran] body.nova .nvVerse .nvShare{position:absolute;left:0;top:-4px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:34px;height:34px}' +
+        'html[data-site=quran] body.nova .nvVerse .nvV{font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;font-size:1.4em;line-height:2.1;text-align:center;color:#fff;margin:12px 4px 6px}html[data-site=quran] body.nova .nvVerse .nvV i{color:#f1cf72;font-style:normal}' +
+        'html[data-site=quran] body.nova .nvVerse small{display:block;text-align:center;color:#e8d89c;margin-top:4px}' +
+        'html[data-site=quran] body.nova .nvVerse .nvV{text-align:center!important;display:block;width:100%;font-size:1.5em!important;text-shadow:0 2px 10px rgba(0,0,0,.25)}html[data-site=quran] body.nova .nvVerse .nvV i{display:none}html[data-site=quran] body.nova .nvVerse .nvV:before{content:"\\FD3F";color:#f1cf72;margin-inline-start:6px}html[data-site=quran] body.nova .nvVerse .nvV:after{content:"\\FD3E";color:#f1cf72;margin-inline-end:6px}' +
+        'html[data-site=quran] body.nova .nvVerse .nvVh{justify-content:center!important;width:100%;padding:0 40px}html[data-site=quran] body.nova .nvVerse .nvVh span{color:#f1cf72;font-weight:700}html[data-site=quran] body.nova .nvVerse .nvVh svg{color:#f1cf72}' +
+        'html[data-site=quran] body.nova .nvVerse button.nvShare{position:absolute!important;left:0;top:-6px;width:32px!important;height:32px!important;min-width:0;padding:0;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(241,207,114,.4)!important;border-radius:50%;display:grid;place-items:center;box-shadow:none}html[data-site=quran] body.nova .nvVerse button.nvShare svg{width:16px;height:16px;color:#fff}' +
+        'html[data-site=quran] body.nova .nvVerse small{text-align:center!important;color:#e8d89c!important}' +
+        '.stPush{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff}.stPush b{display:block}.stPush small{display:block;color:#d9efe6}.stPush>div{flex:1}.stPi{width:24px;height:24px;color:#f1cf72}.stPi svg{width:100%;height:100%}.stPb{border:0;border-radius:12px;padding:8px 14px;background:#f1cf72;color:#3b2d00;font-weight:700;cursor:pointer}.stPx{border:0;background:none;color:#fff;font-size:1.4em;cursor:pointer}' +
         '.stPjOpen{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff;cursor:pointer;text-align:right;box-shadow:0 6px 18px rgba(8,50,38,.2)}.stPjOi{width:30px;height:30px;color:#f1cf72}.stPjOi svg,.stPjOg svg{width:100%;height:100%}.stPjOt{flex:1}.stPjOt b{display:block;color:#fff}.stPjOt small{display:block;color:#d9efe6;margin-top:2px}.stPjOg{width:22px;height:22px;color:#fff}' +
         '.stPjSheet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.stPjSheet[hidden]{display:none}.stPjIn{position:relative;width:100%;max-width:760px;max-height:88vh;overflow:auto;background:var(--bg,#f7f3ea);color:var(--text,#1c2b25);border-radius:24px 24px 0 0;padding:44px 16px 24px}.stNoScroll{overflow:hidden}' +
         '.stProj{margin:18px 0 8px}.stPjHd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.stPjHd h3{margin:0}.stPjHd span{opacity:.7;font-size:.86em}' +
@@ -305,7 +380,7 @@
         '.stIc{width:40px;height:40px;color:#f3d27a}.stTile.gold .stIc{color:#fff6d8}.stIc svg{width:100%;height:100%}' +
         '.stTile b{font-size:.95em;line-height:1.3;color:#fff}.stTile small{font-size:.72em;color:#cfe6da;opacity:1}.stTile.gold small{color:#fff3cf}' +
         '.stGo{margin-top:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}.stGo svg{width:15px;height:15px}' +
-        '@media (min-width:640px){.stTiles{grid-template-columns:repeat(var(--stn,6),1fr)}.stTiles .stTile,.stTiles.n5 .stTile:nth-child(n+4){grid-column:auto}.stTiles.n5{--stn:5}}' +
+        '@media (min-width:640px){.stTiles{grid-template-columns:repeat(var(--stn,6),1fr)}.stTiles .stTile,.stTiles.n5 .stTile:nth-child(n+4){grid-column:auto}.stTiles.n5{--stn:5}.stTiles.n7 .stTile:nth-child(n+4){grid-column:auto}.stTiles.n7{--stn:7}}' +
         'html[data-site=adhkar] .stTile{background:linear-gradient(165deg,#2b8a6e,#13664d)}' +
         'html[data-site=quran] .stTile{background:linear-gradient(165deg,#17654f,#0b4434)}' +
         /* بطاقة الأذكار — ذكر/دعاء فقط بلا عدّاد */

@@ -356,7 +356,7 @@ a.v103Go{display:inline-block;text-decoration:none}
 .t120X{border:0;background:transparent;color:inherit;font-size:1.1rem;min-width:40px;min-height:40px;cursor:pointer;opacity:.6}
 
 /* أداء: العناصر خارج الشاشة لا تُحسب ولا تُرسم حتى تقترب */
-.readerGrid>*,.v80RuqyahReader,.schCard,.t120Dua,#favList>*,.hadItem,.hadith,.adhkarCard{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.hadItem,.hadith{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .tile,.stgRow,.schCard,button{-webkit-tap-highlight-color:transparent}
 .tile:active,.schCard:active{transform:scale(.98);transition:transform .06s}
 #kidsSalah .ksRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:10px 0}

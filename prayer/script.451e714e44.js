@@ -545,16 +545,15 @@
                     }
                     return j.reciters || [];
                 };
-                if (cached && age < 7 * DAY) {
-                    if (age > DAY)
-                        setTimeout(function () { fresh().catch(function () { }); }, 2000 + Math.random() * 20000);
+                if (cached && age < 6 * 3600e3) {
                     try {
                         return (await cached.json()).reciters || [];
                     }
                     catch (e) { }
                 }
                 try {
-                    return await fresh();
+                    /* أقدم من 6 ساعات: نجلب الجديد (مهلة قصيرة إن وُجدت نسخة محفوظة) فلا تبقى قائمة قديمة */
+                    return await Promise.race([fresh(), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('slow')); }, cached ? 6000 : 30000); })]);
                 }
                 catch (e) {
                     if (cached) {
@@ -2341,7 +2340,7 @@
         }
         return fetchRecNet();
     }
-    window.v200PrimeReaders = function () { try { if (!fromSnapshot()) loadRec(); } catch (e) { } };
+    window.v200PrimeReaders = function () { try { var q = fromSnapshot(); if (!q || q.old) loadRec(); } catch (e) { } };
     function fetchRecNet() {
         var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
         return fetch('https://www.mp3quran.net/api/v3/reciters?language=ar', { signal: ctl.signal }).then(function (r) { clearTimeout(t); if (!r.ok)
@@ -2351,6 +2350,7 @@
         if (loading)
             return loading;
         var snap = fromSnapshot(), host = $('readerList');
+        if (snap && snap.old) snap = null;   /* لقطة من نسخة أقدم: لا تُعرض، تُجلب الأحدث */
         if (snap) {
             finalize(snap.list);
             renderAfterLoad();
@@ -2360,7 +2360,7 @@
             try { finalize([]); renderAfterLoad(); } catch (e) { }
             host.insertAdjacentHTML('afterbegin', '<div class="notice recLate" style="opacity:0;animation:recLate .3s 2.5s forwards">' + ic('loader', 'vi-spin') + ' نُكمل تحميل بقية القرّاء…</div>');
         }
-        var stale = !snap || force || snap.old || (Date.now() - snap.t > 12 * 3600e3);
+        var stale = !snap || force || (Date.now() - snap.t > 12 * 3600e3);
         if (!stale) {
             loading = Promise.resolve();
             return loading;
@@ -2379,12 +2379,11 @@
             } })
                 .then(function () { loading = null; });
         };
-        loading = (snap && !snap.old) ? new Promise(function (res) { (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { go().then(res); }, { timeout: 6000 }); }) : go();
+        loading = snap ? new Promise(function (res) { (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { go().then(res); }, { timeout: 6000 }); }) : go();
         return loading;
     }
     window.loadReciters = function (force) { return loadRec(force === true); };
-    if (!fromSnapshot())
-        finalize([]);
+    (function () { var q = fromSnapshot(); if (!q || q.old) finalize([]); })();
     var DL = new Set(), DLSIZE = {};
     function dlKey(rid, n) { return DLP + rid + ':' + n; }
     function refreshDL() {

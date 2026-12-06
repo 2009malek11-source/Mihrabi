@@ -242,7 +242,7 @@
         var sub = await getSub();
         try {
             if (sub && api())
-                await post('/unsubscribe', { subscription: sub.toJSON() });
+                await post('/unsubscribe', { subscription: sub.toJSON(), endpoint: sub.endpoint });
         }
         catch (e) { }
         try {
@@ -293,8 +293,11 @@
     window.v115PushSync = schedSync;
     function boot() {
         refreshUI();
-        setTimeout(function () { status().then(function (s) { if (s.code === 'on' || s.code === 'needs-sync')
-            doSync(false); }); }, 4000);
+        setTimeout(function () { status().then(function (s) {
+            if (s.code === 'on' || s.code === 'needs-sync') doSync(false);
+            /* الإذن ممنوح لكن لا اشتراك (نسخة قديمة أو موقع آخر على نفس الجهاز): نشترك بصمت دون أي نافذة */
+            else if (s.code === 'off' && Notification.permission === 'granted') enable();
+        }); }, 4000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') {
             refreshUI();
             schedSync();

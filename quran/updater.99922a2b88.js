@@ -232,6 +232,7 @@
                 /* ما دامت المقدمة ظاهرة فالموقع لم يُعرض بعد: نحدّث قبل إظهاره (لا يرى المستخدم النسخة القديمة أبدًا) */
                 var ie = $('v6Intro'), inWindow = (ie && !/\bout\b/.test(ie.className)) || document.documentElement.classList.contains('v6-intro') || (window.performance && performance.now ? performance.now() : 0) < 3600;
                 if (inWindow && allowed(v.b) && !playing() && !busy) { busy = true; note(v.b); reloadTo(v.b); window.__mChecking = true; }
+                else if (!playing() && !busy && allowed(v.b) && (window.performance && performance.now ? performance.now() : 0) < 180000) { busy = true; note(v.b); toast('جارٍ التحديث إلى آخر نسخة…'); reloadTo(v.b); window.__mChecking = true; }   /* الشبكة بطيئة: وصل الجواب بعد فتح الموقع — نحدّث تلقائيًا بدل إبقاء النسخة القديمة */
                 else { pending(v); fin(); }
             });
         })();

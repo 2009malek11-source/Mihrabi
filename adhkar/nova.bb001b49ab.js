@@ -274,7 +274,9 @@
         if (box.classList.contains('open')) { closeAll(); return; }
         closeAll();
         var g = $('nvMGrid'); g.innerHTML = '';
-        [].forEach.call(document.querySelectorAll('#home .menu > .tile'), function (t) {
+        var sm = window.stMoreItems && window.stMoreItems();
+        if (sm) sm.forEach(function (x) { var a = document.createElement('button'); a.type = 'button'; a.innerHTML = '<span>' + x.ic + '</span><b>' + x.t + '</b>'; a.onclick = function () { closeAll(); x.f(); }; g.appendChild(a); });
+        else [].forEach.call(document.querySelectorAll('#home .menu > .tile'), function (t) {
             var k = t.dataset.nv || 'info', b = t.querySelector('b'), a = document.createElement('button');
             a.type = 'button'; a.innerHTML = '<span>' + ic(k === 'info' ? 'info' : k) + '</span><b>' + (b ? b.textContent.replace(/اختبارك|اختبارات ومراجعات/, 'اختبار القرآن') : '') + '</b>';
             a.onclick = function () { closeAll(); t.click(); }; g.appendChild(a);
