@@ -11,7 +11,7 @@
  *  4) لا يُخزَّن أي رد غير 200، ولا الردود المعتمة. المدير (admin*) وملفات الإصدار (version/build/sw) وكل الطلبات الخارجية الديناميكية
  *     (Supabase وغيرها) تذهب للشبكة مباشرة ولا يعترضها الـ SW. الصوت والفيديو وطلبات Range تُترك للمتصفح.
  *  5) النسخة الجديدة تُفعَّل فورًا بعد اكتمال تنزيلها؛ والصفحة تُعيد التحميل أثناء المقدمة أو عند العودة إليها (updater.js). */
-const BID = '061fa5b935', BT = 1796626034;
+const BID = '061fa5b935', BT = 1796626676;
 /* هوية مستقلة: اسم الكاش يحمل مسار الموقع، فلا يلمس أي موقع آخر على نفس github.io (ولا نسخة الاختبار/الإنتاج بعضها) */
 const SITE = (function () { try { return new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'root'; } catch (_) { return 'root'; } })();
 const CACHE = 'muslim-shell-' + SITE + '-' + BID;
