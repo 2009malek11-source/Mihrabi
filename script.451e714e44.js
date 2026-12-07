@@ -2142,7 +2142,8 @@
         o.push(i); return o; };
     var AR = 'حفص عن عاصم - مرتل', KH = 'خلف عن حمزة - رواية خلاد';
     var QL = 'قالون عن نافع';
-    var EXTRA = [
+    /* قراء أُوقف عرضهم بقرار المالك (7 ديسمبر 2026): QuranicAudio (شروطه: استعمال شخصي غير تجاري)، archive.org (رفع طرف ثالث بلا ترخيص)، qrl.ly وway2quran (لم تُثبت شروط إعادة البث). لا يُعرضون ولا يُجلب منهم شيء؛ الأرشيف محفوظ هنا لإعادتهم إن ثبت ترخيص. */
+    var EXTRA_PAUSED = [
         { id: 'ia-masad', name: 'عبد الرحمن مسعد', rewaya: AR, server: 'https://archive.org/download/010_20221110/', surahList: [10, 19, 23, 29, 32, 49, 73, 78, 87, 88, 100, 107], search: ['عبد الرحمن مسعد', 'عبدالرحمن مسعد'] },
         { id: 'ia-abbadi', name: 'حسام الدين عبادي', rewaya: AR, server: 'https://archive.org/download/Abbadi-Houssem-Eddine/', surahList: [1, 12, 14, 15, 17, 18, 19, 31, 32, 36, 38, 44, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 74, 75, 76, 77, 78, 81, 85, 86, 88, 93, 99], search: ['حسام الدين عبادي', 'حسام عبادي'] },
         { id: 'ia-khedr', name: 'أحمد خضر', rewaya: AR, server: 'https://archive.org/download/012_20221105_202211/', surahList: [1, 7, 12, 15, 18, 19, 20, 21, 22, 24, 25, 27, 29, 30, 31, 32, 36, 38, 43, 44, 45, 46, 47, 48, 49, 52, 53, 54, 55, 56, 61, 64, 67, 68, 69, 70, 71, 72, 75, 76, 78, 79, 80, 81, 83, 84, 86, 88, 89, 90, 91, 97, 110], search: ['أحمد خضر', 'احمد خضر'] },
@@ -2242,6 +2243,7 @@
         ,{ id: 'qa-209', name: 'إبراهيم ووك', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ibrahim_walk/', surahList: rng(1, 114), search: ['إبراهيم ووك'] }
         ,{ id: 'wq-qaryo', name: 'عبد الحميد القريو', rewaya: QL, server: 'https://media.way2quran.com/abdul-hamid-al-qryw/qalun-an-nafi/', surahList: rng(1, 114), search: ['عبد الحميد القريو', 'عبدالحميد القريو', 'القريو', 'Abdul Hamid Al Qaryo'] }
     ];
+    var EXTRA = [];
     EXTRA.forEach(function (r) { r.edition = 'mp3quran'; r.ext = 1; });
     window.V106_EXTRA = EXTRA;
     function purgeOld() {
