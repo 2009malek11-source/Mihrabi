@@ -1,7 +1,8 @@
 (function () {
     'use strict';
     var $ = function (i) { return document.getElementById(i); };
-    var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+    /* خادم Overpass: private.coffee فقط — سياسته المنشورة تسمح بأي مشروع (حتى التجاري) بلا تسجيل مع تقليل الطلبات المتزامنة. لا نسابق بقية الخوادم العامة كي لا نخالف سياساتها. */
+    var EP = ['https://overpass.private.coffee/api/interpreter'];
     var NOMI = 'https://nominatim.openstreetmap.org';
     var RADII = [1500, 4000, 10000, 25000];
     var type = localStorage.getItem('muslimMosqueType') === 'women' ? 'women' : 'mosques';
@@ -36,27 +37,43 @@
     function fetchOne(ep, q, ctl) { return fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal, cache: 'no-store' }).then(function (r) { if (!r.ok)
         throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) { if (!j || !j.elements)
         throw new Error('bad'); return j; }); }
+    var ovCache = {};
     function overpass(q) {
-        return new Promise(function (res, rej) {
-            var ctl = new AbortController(), fail = 0, done = false, to = setTimeout(function () { ctl.abort(); }, 30000);
-            EP.forEach(function (ep) { fetchOne(ep, q, ctl).then(function (j) { if (!done) {
-                done = true;
-                clearTimeout(to);
-                ctl.abort();
-                res(j.elements || []);
-            } }).catch(function () { fail++; if (fail === EP.length && !done) {
-                clearTimeout(to);
-                rej(new Error('overpass'));
-            } }); });
-        });
+        if (ovCache[q] && Date.now() - ovCache[q].t < 10 * 60e3) return Promise.resolve(ovCache[q].v);
+        var i = 0;
+        function next() {
+            if (i >= EP.length) return Promise.reject(new Error('overpass'));
+            var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 30000);
+            return fetchOne(EP[i++], q, ctl).then(function (j) { clearTimeout(to); var v = j.elements || []; ovCache[q] = { t: Date.now(), v: v }; return v; }, function () { clearTimeout(to); return next(); });
+        }
+        return next();
+    }
+    /* سياسة Nominatim العامة: طلب واحد في الثانية كحدٍّ أقصى، وتخزين النتائج مؤقتًا. نُرسل الطلبات تباعًا بفاصل ≥ 1.1 ثانية ونحفظ النتيجة 24 ساعة. */
+    var nomChain = Promise.resolve(), nomLast = 0;
+    function nomGet(url) {
+        var key = 'mNomC2:' + url;
+        try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 864e5) return Promise.resolve(c.v); } catch (e) { }
+        var p = nomChain.then(function () {
+            var wait = Math.max(0, nomLast + 1100 - Date.now());
+            return new Promise(function (ok) { setTimeout(ok, wait); });
+        }).then(function () {
+            nomLast = Date.now();
+            return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+        }).then(function (v) {
+            try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { try { Object.keys(localStorage).filter(function (k) { return k.indexOf('mNomC2:') === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e2) { } }
+            return v;
+        }).catch(function () { return null; });
+        nomChain = p.then(function () { }, function () { });
+        return p;
     }
     function nominatim(la, lo, R, women) {
         var d = R / 111320, dl = d / Math.max(.2, Math.cos(la * R_)), vb = [lo - dl, la + d, lo + dl, la - d].join(',');
         var qs = women ? ['مصلى نساء', 'مصلى النساء', 'مصلى سيدات'] : ['مسجد', 'جامع'];
-        return Promise.all(qs.map(function (q) {
-            return fetch(NOMI + '/search?format=jsonv2&limit=40&bounded=1&addressdetails=1&extratags=1&namedetails=1&accept-language=ar&viewbox=' + vb + '&q=' + encodeURIComponent(q)).then(function (r) { if (!r.ok)
-                throw 0; return r.json(); }).catch(function () { return null; });
-        })).then(function (rs) {
+        return qs.reduce(function (chain, q) {
+            return chain.then(function (acc) {
+                return nomGet(NOMI + '/search?format=jsonv2&limit=40&bounded=1&addressdetails=1&extratags=1&namedetails=1&accept-language=ar&viewbox=' + vb + '&q=' + encodeURIComponent(q)).then(function (r) { acc.push(r); return acc; });
+            });
+        }, Promise.resolve([])).then(function (rs) {
             var out = [], ok = false;
             rs.forEach(function (r) { if (r) {
                 ok = true;

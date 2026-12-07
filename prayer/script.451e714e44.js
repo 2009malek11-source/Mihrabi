@@ -2311,7 +2311,9 @@
     function finalize(list) {
         var nk = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
         var have = {}; list.forEach(function (r) { have[nk(r.name)] = 1; });
-        var ex = EXTRA.filter(function (x) { return !/^qa-/.test(x.id) || !have[nk(x.name)]; }).map(function (x) { return Object.assign({}, x); });
+        /* قراء QuranicAudio الذين لهم تسجيل مرتل (حفص) في MP3Quran يُعرضون من MP3Quran فقط (شروط QuranicAudio: استعمال شخصي غير تجاري) */
+        var QA_ALIAS = { 'qa-9': 'توفيق الصايغ', 'qa-25': 'حاتم فريد الواعر', 'qa-21': 'مصطفى رعد العزاوي', 'qa-38': 'بندر بليله', 'qa-206': 'بندر بليله', 'qa-39': 'محمد خليل القارئ', 'qa-60': 'نورين محمد صديق' };
+        var ex = EXTRA.filter(function (x) { return !/^qa-/.test(x.id) || !(have[nk(x.name)] || (QA_ALIAS[x.id] && have[nk(QA_ALIAS[x.id])])); }).map(function (x) { return Object.assign({}, x); });
         var all = list.concat(ex);
         all.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar') || String(a.rewaya).localeCompare(String(b.rewaya), 'ar'); });
         RECITERS.splice.apply(RECITERS, [0, RECITERS.length].concat(all));
@@ -2787,7 +2789,7 @@
     }
     catch (e) { } };
     var ic = function (n, c) { return window.v106Icon ? window.v106Icon(n, c) : ''; };
-    var EPS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter'];
+    var EPS = ['https://overpass.private.coffee/api/interpreter'];
     var RADII = [1, 3, 5, 10, 25];
     var st = { type: LG('muslimMosqueType', 'mosques') === 'women' ? 'women' : 'mosques', rad: +LG('muslim-v106-mrad', '5') || 5, pos: null, items: [], seq: 0, busy: false };
     if (RADII.indexOf(st.rad) < 0)

@@ -43,7 +43,7 @@ html.v6-intro #updToast{display:none!important}
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = 'abedae24dd'; window.__t = 1796643935;
+window.__b = '43c8b07845'; window.__t = 1796644321;
 </script><script>
 (function () {
     try {
@@ -1569,7 +1569,7 @@ async function findMosques() {
     }
     list.innerHTML = '';
     st.textContent = '⏳ يبحث عن الأقرب ثم يوسع البحث تلقائيًا…';
-    const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+    const endpoints = ['https://overpass.private.coffee/api/interpreter'];
     const radii = [1000, 3000, 7000, 15000];
     const all = [];
     const seen = new Set();
@@ -2472,7 +2472,7 @@ catch (e) {
         try {
             const { lat, lon } = loc;
             const q = `[out:json][timeout:90];(node[amenity=place_of_worship][religion=muslim](around:30000,${lat},${lon});way[amenity=place_of_worship][religion=muslim](around:30000,${lat},${lon});relation[amenity=place_of_worship][religion=muslim](around:30000,${lat},${lon});node[building=mosque](around:30000,${lat},${lon});way[building=mosque](around:30000,${lat},${lon});relation[building=mosque](around:30000,${lat},${lon});node[place_of_worship=musalla](around:30000,${lat},${lon});way[place_of_worship=musalla](around:30000,${lat},${lon});node[name~"مسجد|جامع|زاوية|مصلى|mosque|masjid|musalla|mushalla",i](around:30000,${lat},${lon});way[name~"مسجد|جامع|زاوية|مصلى|mosque|masjid|musalla|mushalla",i](around:30000,${lat},${lon}););out center tags;`;
-            const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+            const endpoints = ['https://overpass.private.coffee/api/interpreter'];
             const responses = await Promise.allSettled(endpoints.map(ep => fetch(ep + '?data=' + encodeURIComponent(q), { cache: 'no-store' }).then(r => { if (!r.ok)
                 throw new Error('HTTP ' + r.status); return r.json(); })));
             const elements = [];
@@ -2854,7 +2854,7 @@ catch (e) {
     function v44Distance(a, b, c, d) { const R = 6371, rad = Math.PI / 180, da = (c - a) * rad, db = (d - b) * rad; const q = Math.sin(da / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin(db / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(q)); }
     function v44Women(t) { const s = Object.values(t || {}).join(' ').toLowerCase(); return ['yes', 'designated', 'only', 'women', 'female', 'نساء', 'للنساء', 'مصلى نساء', 'نساء فقط'].some(x => s.includes(x)); }
     async function v44Overpass(query, ms = 12000) { const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), ms); try {
-        const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+        const endpoints = ['https://overpass.private.coffee/api/interpreter'];
         const req = ep => fetch(ep + '?data=' + encodeURIComponent(query), { signal: ctrl.signal, cache: 'no-store' }).then(r => { if (!r.ok)
             throw new Error('HTTP ' + r.status); return r.json(); });
         const results = await Promise.allSettled(endpoints.map(req));
@@ -3203,7 +3203,7 @@ catch (e) {
     }
     function womenPlace(t, isMusalla) { const all = Object.values(t || {}).join(' ').toLowerCase(); return isMusalla || ['female', 'women', 'women only', 'female only', 'designated', 'yes', 'نساء', 'للنساء', 'نساء فقط'].some(x => all.includes(x)); }
     async function queryOverpass(q) {
-        const eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+        const eps = ['https://overpass.private.coffee/api/interpreter'];
         const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 18000);
         try {
             const req = ep => fetch(ep + '?data=' + encodeURIComponent(q), { signal: ctrl.signal, cache: 'no-store' }).then(r => { if (!r.ok)
@@ -3723,7 +3723,7 @@ catch (e) {
         list.innerHTML = '';
         const all = [], seen = new Set();
         const radii = [500, 1000, 2000, 3000, 5000, 7000, 10000, 15000, 30000, 50000];
-        const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+        const endpoints = ['https://overpass.private.coffee/api/interpreter'];
         const dist = (la, lo) => { const R = 6371, rad = Math.PI / 180, a = Math.sin((la - loc.lat) * rad / 2) ** 2 + Math.cos(loc.lat * rad) * Math.cos(la * rad) * Math.sin((lo - loc.lon) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); };
         const add = (e) => { const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon; if (la == null || lo == null)
             return; const t = e.tags || {}, amen = String(t.amenity || '').toLowerCase(), rel = String(t.religion || '').toLowerCase(), pow = String(t.place_of_worship || '').toLowerCase(), bld = String(t.building || '').toLowerCase(), name = String(t.name || '') + ' ' + String(t['name:ar'] || '') + ' ' + String(t['name:en'] || ''); const muslim = (amen === 'place_of_worship' && (rel === 'muslim' || rel === 'islam' || !rel)) || bld === 'mosque' || pow === 'musalla' || /مسجد|جامع|مصلى|زاوية|mosque|masjid|musalla|mushalla/i.test(name); if (!muslim)
@@ -6611,7 +6611,7 @@ window.renderFavorites = function (type = 'readers') { const box = document.getE
         setSelectedLocation(lat, lon, 'موقع الجهاز • دقة ' + acc + 'م', pos.coords.accuracy);
         updateLocationLabels();
         st.textContent = '📍 تم تحديد موقعك. جارٍ البحث الدقيق عن المساجد…';
-        const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+        const endpoints = ['https://overpass.private.coffee/api/interpreter'];
         const radii = [2000, 5000, 10000];
         const seen = new Set(), all = [];
         const R = 6371;
@@ -7427,7 +7427,7 @@ catch (e) { } document.querySelectorAll('#v103BankTabs button').forEach(b => b.c
         updateLocationLabels();
         list.innerHTML = '';
         st.textContent = `📍 تم تحديد موقعك (دقة تقريبية ${acc}م)… يبحث عن المساجد الأقرب الآن`;
-        const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+        const endpoints = ['https://overpass.private.coffee/api/interpreter'];
         const radii = [1500, 5000, 12000];
         const all = [];
         const seen = new Set();
@@ -7629,7 +7629,7 @@ catch (e) { } document.querySelectorAll('#v103BankTabs button').forEach(b => b.c
         }
         const lat = p.coords.latitude, lon = p.coords.longitude;
         const q = `[out:json][timeout:18];(nwr[amenity=place_of_worship][religion=muslim](around:12000,${lat},${lon});nwr[building=mosque](around:12000,${lat},${lon});nwr[place_of_worship=musalla](around:12000,${lat},${lon});nwr[name~"مسجد|جامع|مصلى|mosque|masjid|musalla|mushalla",i](around:12000,${lat},${lon}););out center tags;`;
-        const endpoints = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+        const endpoints = ['https://overpass.private.coffee/api/interpreter'];
         async function ask(ep) { const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 6500); try {
             const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: ctl.signal });
             if (!r.ok)
@@ -7728,7 +7728,7 @@ catch (e) { } document.querySelectorAll('#v103BankTabs button').forEach(b => b.c
     catch {
         return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     } };
-    const V78_ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+    const V78_ENDPOINTS = ['https://overpass.private.coffee/api/interpreter'];
     let v78MosqueType = localStorage.getItem('muslimMosqueType') || 'mosques';
     window.setMosqueType = function (type) { v78MosqueType = type === 'women' ? 'women' : 'mosques'; localStorage.setItem('muslimMosqueType', v78MosqueType); document.querySelectorAll('#mosqueTypeChooser .pill').forEach(b => b.classList.toggle('active', b.dataset.mtype === v78MosqueType)); const st = document.getElementById('mosqueStatus'); if (st)
         st.textContent = v78MosqueType === 'women' ? 'سيظهر ما تشير بيانات الخرائط إلى أنه مناسب للنساء أو مصلى نساء.' : 'سيظهر كل مسجد/جامع إسلامي يمكن العثور عليه.'; };
@@ -12267,7 +12267,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
             }
         };
     })();
-    const OVP = ['https://overpass-api.de/api/interpreter', 'https://z.overpass-api.de/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+    const OVP = ['https://overpass.private.coffee/api/interpreter'];
     let mosqAll = [], mosqPos = null;
     const hav = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
     function womenTag(t) { const v = [t.female, t.women, t['female:access'], t['female:only'], t.gender].map(x => String(x || '').toLowerCase()); const tx = [t.name, t['name:ar'], t.description].map(x => x || '').join(' '); return v.some(x => ['yes', 'designated', 'only', 'female'].includes(x)) || /نساء|للنساء|women|female/i.test(tx); }
@@ -12810,9 +12810,9 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 })();
 </script>
 
-<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="script.451e714e44.js?h=b957d7674b" defer></script>
+<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="script.451e714e44.js?h=d0134e5715" defer></script>
 <script src="assistant-cmd.2559bdf697.js?h=89def5db19" defer></script>
-<script src="travel.575fe86c2d.js?h=575fe86c2d" defer></script>
+<script src="travel.575fe86c2d.js?h=da8c2db4ae" defer></script>
 <script src="reciters-nationality.7cebd14c9a.js?h=7cebd14c9a" defer></script><script src="playlist.29cb6d27a9.js?h=29cb6d27a9" defer></script>
 
 <link rel="stylesheet" href="app107.1f84abe846.css?h=9387e2ae84">
@@ -12832,7 +12832,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <script src="sites.0000000000.js?h=8184ae0106" defer></script>
 <script src="occasions.0000000000.js?h=e2247991cc"></script>
 <script src="cards.0000000000.js?h=e9961fa5cd"></script>
-<script src="mosques.01cef142c6.js?h=01cef142c6"></script>
+<script src="mosques.01cef142c6.js?h=0f8747d8a3"></script>
 <script src="abloop.aa1b7fb463.js?h=aa1b7fb463"></script>
 <script src="qibla.07d4df4660.js?h=07d4df4660"></script>
 <script src="app107.6c65c03db4.js?h=852e7834a4"></script>

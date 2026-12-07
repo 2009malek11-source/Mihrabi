@@ -236,7 +236,7 @@
             return { route: route, dist: rt.distance / 1000, drivingMin: rt.duration / 60, estimated: false };
         }).catch(function () { return fallback('network'); });
     }
-    var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+    var OVERPASS = ['https://overpass.private.coffee/api/interpreter'];
     var KINDS = {
         mosque: { t: '🕌 مساجد ومصلّيات', f: '["amenity"="place_of_worship"]["religion"="muslim"]' },
         fuel: { t: '⛽ محطات وقود', f: '["amenity"="fuel"]' },
