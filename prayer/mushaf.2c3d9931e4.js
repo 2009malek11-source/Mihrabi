@@ -232,7 +232,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         if (dl.run) { dl.run = false; return; }
         if (!window.caches) { updDl(0, 'هذا المتصفح لا يدعم الحفظ دون إنترنت.'); return; }
         if (navigator.onLine === false) { updDl(0, 'يلزم اتصال بالإنترنت لإتمام التحميل.'); return; }
-        dl.run = true; $('mpDlBtn').textContent = 'إيقاف'; $('mpDlBtn').disabled = !!juz;
+        dl.run = true; $('mpDlBtn').textContent = '⏸ إيقاف مؤقت'; $('mpDlBtn').disabled = !!juz;
         try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
         var i = from, done = 0, fail = 0, total = to - from + 1, last = 0;
         getJSON('index.json').then(function (j) { chapters = j; fillSurahs(); }).catch(function () { });
@@ -249,11 +249,12 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             });
         }
         Promise.all([one(), one(), one(), one()]).then(function () { return (!juz && dl.run) ? dlText().catch(function () { }) : null; }).then(function () {
-            var ok = dl.run; dl.run = false; $('mpDlBtn').textContent = 'حفظ المصحف كاملًا'; $('mpDlBtn').disabled = false;
+            var ok = dl.run; dl.run = false; $('mpDlBtn').disabled = false;
             refreshJuz(0).then(function (o) {
-                var k = Object.keys(o).length;
+                var k = Object.keys(o).length; try { localStorage.setItem('mp-saved-n', String(k)); } catch (e) { }
+                $('mpDlBtn').textContent = k >= 604 ? 'المصحف محفوظ ✔' : (k ? '▶ استئناف التنزيل' : 'حفظ المصحف كاملًا');
                 if (juz) { var r = juzRange(juz), g = 0, p; for (p = r[0]; p <= r[1]; p++) if (o[p]) g++; updDl(g * 604 / (r[1] - r[0] + 1), g >= r[1] - r[0] + 1 ? 'تم حفظ الجزء ' + juz : (ok ? 'تم حفظ ' + g + ' صفحة — أعد الضغط لإكمال الباقي' : 'أُوقف التحميل')); }
-                else updDl(k, k >= 604 && !fail ? 'المصحف محفوظ بالكامل — يعمل بلا إنترنت' : (ok ? 'تم حفظ ' + k + ' من 604 — أعد الضغط لإكمال الباقي' : 'أُوقف عند ' + k + ' من 604'));
+                else updDl(k, k >= 604 && !fail ? 'المصحف محفوظ بالكامل — يعمل بلا إنترنت' : (ok ? 'تم حفظ ' + k + ' من 604 — أعد الضغط لإكمال الباقي' : '⏸ تم الإيقاف مؤقتًا عند ' + k + ' من 604 — اضغط «استئناف» لإكمال الباقي'));
             });
         });
     }
@@ -311,7 +312,18 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             if (b.dataset.jd) { var n = +b.dataset.jd, r = juzRange(n); dlRange(r[0], r[1], n); }
             else if (b.dataset.jr) rmJuz(+b.dataset.jr);
         };
-        migrate().then(function () { refreshJuz(0); savedCount().then(function (k) { updDl(k, k ? 'محفوظ على الجهاز: ' + k + ' من 604 صفحة' : 'لم يُحفظ شيء بعد'); if (k) try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { } }); });
+        migrate().then(function () { refreshJuz(0); savedCount().then(function (k) {
+            var prev = 0; try { prev = +localStorage.getItem('mp-saved-n') || 0; } catch (e) { }
+            var db = $('mpDlBtn'); if (db) db.textContent = k >= 604 ? 'المصحف محفوظ ✔' : (k ? '▶ استئناف التنزيل' : 'حفظ المصحف كاملًا');
+            if (prev > k + 2) {
+                updDl(k, '⚠️ المتصفح حذف جزءًا مما حُفظ (كان ' + prev + ' صفحة والآن ' + k + ') — اضغط «استئناف التنزيل» لإكمال الباقي. لتقليل ذلك: ثبّت محرابي على الشاشة الرئيسية ولا تمسح «بيانات الموقع».');
+                try { localStorage.setItem('mp-saved-n', String(k)); } catch (e) { }
+            } else {
+                updDl(k, k ? 'محفوظ على الجهاز: ' + k + ' من 604 صفحة' : 'لم يُحفظ شيء بعد');
+                try { if (k >= prev) localStorage.setItem('mp-saved-n', String(k)); } catch (e) { }
+            }
+            try { if (k && navigator.storage && navigator.storage.persist) navigator.storage.persist().then(function (g) { if (!g && prev <= k) { var t = $('mpDlTxt'); if (t) t.textContent += ' — (المتصفح لم يمنح تخزينًا دائمًا؛ ثبّت التطبيق على الشاشة الرئيسية لحماية المحفوظ)'; } }); } catch (e) { }
+        }); });
     }
     function surahName(id) { var c = chapters && chapters.chapters[id - 1]; return c ? c.name_arabic : ''; }
     function reading(on, fromFs) {

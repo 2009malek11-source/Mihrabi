@@ -63,6 +63,15 @@
     catch (e) {
         return '';
     } }
+    function userOff() { try { return localStorage.getItem('muslim-notif-off') === '1'; } catch (e) { return false; } }
+    async function setOffFlag(on) {
+        try { if (on) localStorage.setItem('muslim-notif-off', '1'); else localStorage.removeItem('muslim-notif-off'); } catch (e) { }
+        try {
+            if (!window.caches) return;
+            var ca = await caches.open(CFG_CACHE);
+            if (on) await ca.put('./__off.json', new Response('1')); else await ca.delete('./__off.json');
+        } catch (e) { }
+    }
     async function status() {
         if (!supported()) {
             if (isIOS() && !standalone())
@@ -71,6 +80,8 @@
         }
         if (!api() || !vkey())
             return { code: 'unconfigured', text: '' };
+        if (userOff())
+            return { code: 'user-off', text: '🔕 الإشعارات متوقفة بطلبك على هذا الجهاز — لن يصلك أي تنبيه حتى تضغط «تفعيل الإشعارات».' };
         if (Notification.permission === 'denied')
             return { code: 'denied', text: 'الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات المتصفح ثم أعد المحاولة.' };
         var sub = await getSub(), s = st();
@@ -91,6 +102,9 @@
                 els[i].textContent = s.text;
                 els[i].setAttribute('data-code', s.code);
             }
+            var act = s.code === 'on' || s.code === 'needs-sync', onB = document.querySelector('#pushCard [data-pc=on]'), offB = document.querySelector('#pushCard [data-pc=off]');
+            if (onB) onB.style.display = act ? 'none' : '';
+            if (offB) offB.style.display = act || (Notification.permission === 'granted' && !userOff()) ? '' : 'none';
         }
         catch (e) { }
     }
@@ -188,6 +202,7 @@
         timer = setTimeout(function () { doSync(false); }, 2500);
     }
     async function enable() {
+        await setOffFlag(false);
         if (!supported()) {
             var s0 = await status();
             toast(s0.text);
@@ -255,6 +270,34 @@
         refreshUI();
         toast('أُلغي اشتراك الإشعارات على هذا الجهاز وحُذفت بياناته من الخدمة.');
     }
+    /* إيقاف كل الإشعارات على هذا الجهاز (كل مواقع محرابي): اشتراكات الخلفية + التذكيرات والأذان المحلية + المجدولة */
+    async function stopAll() {
+        await setOffFlag(true);
+        try {
+            var regs = navigator.serviceWorker && navigator.serviceWorker.getRegistrations ? await navigator.serviceWorker.getRegistrations() : [];
+            for (var i = 0; i < regs.length; i++) {
+                try {
+                    var sb = regs[i].pushManager && await regs[i].pushManager.getSubscription();
+                    if (sb) {
+                        try { if (api()) await post('/unsubscribe', { subscription: sb.toJSON(), endpoint: sb.endpoint }); } catch (e) { }
+                        try { await sb.unsubscribe(); } catch (e) { }
+                    }
+                    var ns = await regs[i].getNotifications({ includeTriggered: true });
+                    ns.forEach(function (n) { try { n.close(); } catch (e) { } });
+                } catch (e) { }
+            }
+        } catch (e) { }
+        try {
+            if (window.caches) {
+                var ca = await caches.open(CFG_CACHE);
+                await Promise.all(['./__push.json', './__prayer.json', './__reminders.json', './__greet.json'].map(function (k) { return ca.delete(k); }));
+            }
+        } catch (e) { }
+        setSt({ on: false });
+        try { document.dispatchEvent(new Event('muslimNotifOff')); } catch (e) { }
+        refreshUI();
+        toast('أُوقفت كل الإشعارات (الأذان والإقامة والأذكار والورد والرسائل) على هذا الجهاز. يمكنك إعادة تفعيلها متى شئت.');
+    }
     async function test(delay) {
         if (!api() || !vkey()) {
             toast('تنبيهات الخلفية غير متاحة حاليًا.');
@@ -288,7 +331,7 @@
         }
         refreshUI();
     }
-    window.v115Push = { enable: enable, disable: disable, test: test, status: status, sync: function (f) { return doSync(!!f); }, refreshUI: refreshUI,
+    window.v115Push = { enable: enable, disable: disable, stopAll: stopAll, userOff: userOff, test: test, status: status, sync: function (f) { return doSync(!!f); }, refreshUI: refreshUI,
         active: function () { var s = st(); return !!(s.on && Date.now() - (s.syncedAt || 0) < 8 * 864e5); } };
     window.v115PushSync = schedSync;
     function boot() {
@@ -319,7 +362,7 @@
         var d = document.createElement('div'); d.id = 'pushCard'; d.className = 'stgGroup open';
         d.innerHTML = '<div class="pcH">🔔 إشعارات تصل والتطبيق مغلق</div>' +
             '<div class="pcS">الحالة: <b data-v115-state>…</b></div>' +
-            '<div class="pcB"><button type="button" class="btn" data-pc="on">تفعيل الإشعارات</button><button type="button" class="btn" data-pc="t0">اختبار الآن</button><button type="button" class="btn" data-pc="t30">اختبار بعد 30 ثانية</button></div>' +
+            '<div class="pcB"><button type="button" class="btn" data-pc="on">🔔 تفعيل الإشعارات</button><button type="button" class="btn" data-pc="off">🔕 إيقاف كل الإشعارات</button><button type="button" class="btn" data-pc="t0">اختبار الآن</button><button type="button" class="btn" data-pc="t30">اختبار بعد 30 ثانية</button></div>' +
             '<p class="pcN">اضغط «اختبار بعد 30 ثانية» ثم أغلق التطبيق أو اقفل الشاشة: يجب أن يصلك الإشعار على شاشة القفل. الأذان والإقامة والأذكار ورسائل الإدارة تُرسل من خادم محرابي فتصل حتى والتطبيق مغلق.</p>' +
             (ios ? '<details class="pcI"><summary>لم يصل الإشعار على iPhone؟</summary><ol>' +
                 (sa ? '' : '<li><b>أضف محرابي إلى الشاشة الرئيسية</b> من زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ثم افتحه من الأيقونة وفعّل الإشعارات من داخله (آبل لا تسمح بالإشعارات لمواقع Safari العادية).</li>') +
@@ -332,7 +375,7 @@
         d.addEventListener('click', function (e) {
             var b = e.target.closest('[data-pc]'); if (!b) return;
             var a = b.getAttribute('data-pc');
-            if (a === 'on') enable(); else test(a === 't30' ? 30 : 0);
+            if (a === 'on') enable(); else if (a === 'off') { if (confirm('إيقاف كل الإشعارات على هذا الجهاز (الأذان والإقامة والأذكار والورد)؟ يمكنك تفعيلها لاحقًا.')) stopAll(); } else test(a === 't30' ? 30 : 0);
         });
         var st = document.createElement('style');
         st.textContent = '#pushCard{padding:12px;border-radius:16px;background:var(--card2,rgba(15,92,70,.06));border:1px solid var(--line,rgba(0,0,0,.08));margin-bottom:10px}#pushCard .pcH{font-weight:800;margin-bottom:6px}#pushCard .pcS{font-size:.9em;margin-bottom:8px}#pushCard .pcB{display:flex;flex-wrap:wrap;gap:8px}#pushCard .pcB .btn{flex:1 1 30%;min-width:120px}#pushCard .pcN{font-size:.82em;opacity:.85;line-height:1.7;margin:8px 0 4px}#pushCard .pcI summary{cursor:pointer;font-weight:700;font-size:.88em}#pushCard .pcI ol{font-size:.82em;line-height:1.8;padding-inline-start:18px;margin:6px 0}';

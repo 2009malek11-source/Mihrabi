@@ -396,6 +396,7 @@
     }
     var timers = [];
     async function persistForSW(ev) {
+        if ((function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})()) return;
         try {
             var ca = await caches.open('muslim-config-v1');
             await ca.put('./__prayer.json', new Response(JSON.stringify({ gen: Date.now(), until: Date.now() + 3 * 864e5, events: ev, fired: {} }), { headers: { 'Content-Type': 'application/json' } }));
@@ -409,6 +410,7 @@
         return null;
     } }
     async function notify(e) {
+        if ((function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})()) return;
         if (e.adhan)
             adhanOnce(e.key, e.t);
         else if (document.visibilityState === 'visible')
@@ -455,7 +457,7 @@
                 if (dt > 0 && dt < 2147e3 * 1000 / 1000 && dt < 36 * 3600e3)
                     timers.push(setTimeout(function () { notify(e); }, dt));
             });
-            if (c.notif && 'Notification' in window && Notification.permission === 'granted' && window.TimestampTrigger) {
+            if (c.notif && !(function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})() && 'Notification' in window && Notification.permission === 'granted' && window.TimestampTrigger) {
                 var reg = await getReg();
                 if (reg && reg.showNotification) {
                     ev.filter(function (e) { return e.t > now; }).slice(0, 60).forEach(function (e) {
@@ -550,7 +552,18 @@
         }
         catch (x) { }
         $('prRef').onclick = async function () { await locate(true); render(); schedule(); };
-        $('prNot').onclick = window.v107AskNotif;
+        (function () {
+            var b = $('prNot'), P = window.v115Push;
+            function lab() { if (!P || !P.status) return; P.status().then(function (s) { b.textContent = s.code === 'on' ? '🔕 إيقاف كل الإشعارات' : '🔔 تفعيل الإشعارات'; }).catch(function () { }); }
+            b.onclick = function () {
+                if (!P || !P.status) return window.v107AskNotif();
+                P.status().then(function (s) {
+                    if (s.code === 'on') { if (confirm('إيقاف كل الإشعارات على هذا الجهاز (الأذان والإقامة والأذكار والورد)؟ يمكنك تفعيلها لاحقًا.')) return P.stopAll().then(lab); }
+                    else return Promise.resolve(window.v107AskNotif()).then(function () { setTimeout(lab, 1500); });
+                });
+            };
+            lab(); document.addEventListener('muslimNotifOff', lab);
+        })();
         $('prSet').onclick = function () { show('settings'); setTimeout(function () { var d = $('stgcat-prayer'); if (d) {
             d.open = true;
             d.scrollIntoView({ behavior: 'smooth' });

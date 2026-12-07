@@ -2217,7 +2217,7 @@
         { id: 'qa-101', name: 'عبد الله علي جابر', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ali_jaber/', surahList: rng(1, 114), search: ['عبد الله علي جابر'] },
         { id: 'qa-102', name: 'ماهر المعيقلي (1440)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/', surahList: rng(1, 114), search: ['ماهر المعيقلي (1440)'] },
         { id: 'qa-103', name: 'عبد الرشيد صوفي (حفص)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (حفص)'] },
-        { id: 'qa-104', name: 'عبد الرشيد صوفي (السوسي 2020)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_soosi_2020/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (السوسي 2020)'] },
+        { id: 'qa-104', name: 'عبد الرشيد صوفي (السوسي 2020)', rewaya: 'السوسي عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_soosi_2020/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (السوسي 2020)'] },
         { id: 'qa-105', name: 'عبد الله عبدل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdallah_abdal/', surahList: rng(1, 114), search: ['عبد الله عبدل'] },
         { id: 'qa-106', name: 'محمد سليمان باتيل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_patel/', surahList: rng(1, 114), search: ['محمد سليمان باتيل'] },
         { id: 'qa-107', name: 'محمود خليل الحصري (المعلّم)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/husary_muallim/', surahList: rng(1, 114), search: ['محمود خليل الحصري (المعلّم)'] },
@@ -3212,6 +3212,7 @@
     } return out; }
     function fmt(t) { var p = t.split(':'), h = +p[0], m = p[1], ap = h >= 12 ? 'م' : 'ص'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
     function pushConfig() {
+        if ((function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})()) return;
         try {
             var OPEN = { 'fajr-adhkar': 'adhkar-morning', 'asr-adhkar': 'adhkar-evening', 'sleep-adhkar': 'adhkar', 'qiyam': 'adhkar', 'duha': 'adhkar', 'istighfar': 'adhkar', 'wird': 'quran', 'tadabbur': 'quran', 'mulk': 'quran', 'kahf': 'quran' };
             var list = all().map(function (d) { var p = pref(d); return p.on && S.master ? { id: d.id, t: d.t, b: d.d, time: p.time, days: d.days || null } : null; }).filter(Boolean);
@@ -3242,7 +3243,7 @@
     }
     function perm() { return ('Notification' in window) ? Notification.permission : 'unsupported'; }
     function notify(title, body, tag) {
-        if (perm() !== 'granted')
+        if (perm() !== 'granted' || (function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})())
             return Promise.resolve(false);
         try {
             if (window.v115Chime)

@@ -598,7 +598,7 @@
         $('v107GrOk').onclick = function () { el.remove(); };
         setTimeout(function () { el.remove(); }, 20000);
         try {
-            if ('Notification' in window && Notification.permission === 'granted')
+            if ('Notification' in window && Notification.permission === 'granted' && !(function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})())
                 navigator.serviceWorker.ready.then(function (r) { r.showNotification(g[0], { body: g[1], tag: 'greet-' + key, icon: './ic-192.png', lang: 'ar', dir: 'rtl' }); });
         }
         catch (e) { }
@@ -620,6 +620,7 @@
         catch (e) { }
     };
     async function refreshReminders() {
+        if ((function(){try{return localStorage.getItem('muslim-notif-off')==='1'}catch(e){return false}})()) return;
         var last = LG('muslim-v107-rem-refresh', 0);
         if (Date.now() - last < 3 * 864e5)
             return;
