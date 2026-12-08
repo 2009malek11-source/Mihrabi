@@ -2542,6 +2542,29 @@
             b.innerHTML = ic('download') + ' ' + n + ' محمّلة';
         });
     }
+
+    /* المصدر بجانب اسم القارئ عند فتحه (شرط مصادر التلاوة: ذكر المصدر) */
+    (function () {
+        var _or = window.openReader;
+        if (typeof _or !== 'function' || _or.__src) return;
+        function srcOf(r) {
+            var u = String((r && (r.server || r.edition || r.mp3Id)) || '');
+            if (r && r.server && /everyayah/i.test(r.server)) return 'EveryAyah';
+            if (r && r.server && /islamic\.network/i.test(r.server)) return 'Islamic Network (AlQuran Cloud)';
+            if (r && r.edition && r.edition !== 'mp3quran') return 'Islamic Network (AlQuran Cloud)';
+            return 'MP3Quran';
+        }
+        function mark() {
+            try {
+                var h = document.getElementById('readerTitle'); var cr = (typeof currentReader !== 'undefined') ? currentReader : null; if (!h || !cr) return;
+                var b = document.getElementById('readerSrcTag');
+                if (!b) { b = document.createElement('small'); b.id = 'readerSrcTag'; b.style.cssText = 'display:block;opacity:.8;font-size:.7em;font-weight:400;margin-top:4px'; h.parentNode.insertBefore(b, h.nextSibling); }
+                b.textContent = 'المصدر: ' + srcOf(cr);
+            } catch (e) { }
+        }
+        window.openReader = function () { var r = _or.apply(this, arguments); mark(); try { Promise.resolve(r).then(mark); } catch (e) { } return r; };
+        window.openReader.__src = 1;
+    })();
     var _lrc = window.loadReciterCards;
     window.loadReciterCards = function () { var r = _lrc.apply(this, arguments); decorateCards(); return r; };
     var _or = window.openReader;
