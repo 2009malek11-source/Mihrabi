@@ -288,6 +288,14 @@
     MN.show = async function (e, o) {
         if (MN.permission() !== 'granted') return false;
         var p = MN.payload(e, o), reg = await swReady(3500);
+        try {   // نفس مفتاح منع التكرار المستخدم في sw.js (الذاكرة مشتركة بين كل المواقع)
+            var km = { adhan: 'adhan', before: 'before', iqama: 'iqama', after: 'after' }[e.kind];
+            if (km && (e.prayer || e.key)) {
+                var cn = km + ':' + (e.prayer || e.key) + ':' + MN.ymd(e.t || Date.now()), ca = await caches.open('muslim-shown-v1'), u = './__shown/' + encodeURIComponent(cn), hit = await ca.match(u);
+                if (hit && Date.now() - (+(await hit.text()) || 0) < 6 * 3600e3) return true;
+                await ca.put(u, new Response(String(Date.now()))); p.opts.tag = cn;
+            }
+        } catch (z) { }
         try {
             if (reg && reg.showNotification) { await reg.showNotification(p.title, p.opts); return true; }
             new Notification(p.title, p.opts); return true;
