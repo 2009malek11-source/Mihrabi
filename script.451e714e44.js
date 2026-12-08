@@ -2364,7 +2364,7 @@
         else if (host) {
             /* لا لقطة محفوظة: نعرض القرّاء المضمّنين فورًا بلا مؤشّر تحميل، ويظهر تنبيه خفيف فقط إن تأخّرت الشبكة أكثر من 2.5ث */
             try { finalize([]); renderAfterLoad(); } catch (e) { }
-            host.insertAdjacentHTML('afterbegin', '<div class="notice recLate" style="opacity:0;animation:recLate .3s 2.5s forwards">' + ic('loader', 'vi-spin') + ' نُكمل تحميل بقية القرّاء…</div>');
+            /* لا مؤشّر تحميل: تُعرض البيانات المخزَّنة فورًا وتُحدَّث بصمت */
         }
         var stale = !snap || force || (Date.now() - snap.t > 12 * 3600e3);
         if (!stale) {
