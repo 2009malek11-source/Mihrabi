@@ -43,7 +43,7 @@ html.v6-intro #updToast{display:none!important}
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = 'eea8d40454'; window.__t = 1796711271;
+window.__b = '366232088e'; window.__t = 1796714748;
 </script><script>
 (function () {
     try {
@@ -750,6 +750,12 @@ async function getMp3QuranReciters() {
     return mp3QuranRecitersPromise;
 }
 async function resolveAudioUrl(num) {
+    if (currentReader.edition === 'qf') {   /* Quran.com عبر الوسيط (المصدر: Quran.com) */
+        const r = await fetch('https://eriawmjzdfbiszklhfrx.supabase.co/functions/v1/quran-proxy?p=chapter_recitations/' + currentReader.qfId + '/' + num), j = await r.json();
+        const u = j && j.ok && j.data && j.data.audio_file && j.data.audio_file.audio_url;
+        if (!u) throw new Error('qf_audio');
+        return /^https?:/i.test(u) ? u : 'https://verses.quran.com/' + u.replace(/^\/+/, '');
+    }
     if (currentReader.edition !== 'mp3quran') {
         const bitrate = currentReader.bitrate || 128;
         return `https://cdn.islamic.network/quran/audio-surah/${bitrate}/${currentReader.edition}/${String(num)}.mp3`;
@@ -759,13 +765,15 @@ async function resolveAudioUrl(num) {
     throw new Error('reciter_not_found');
 }
 function audioUrl(num) {
+    if (currentReader?.edition === 'qf')
+        return currentReader._resolvedUrls?.[num] || '';
     if (currentReader?.edition === 'mp3quran')
         return currentReader._resolvedUrls?.[num] || '';
     const bitrate = currentReader?.bitrate || 128;
     return `https://cdn.islamic.network/quran/audio-surah/${bitrate}/${currentReader.edition}/${String(num)}.mp3`;
 }
 async function ensureAudioUrl(num) {
-    if (currentReader?.edition !== 'mp3quran')
+    if (currentReader?.edition !== 'mp3quran' && currentReader?.edition !== 'qf')
         return audioUrl(num);
     currentReader._resolvedUrls = currentReader._resolvedUrls || {};
     if (currentReader._resolvedUrls[num])
@@ -12801,7 +12809,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 })();
 </script>
 
-<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="script.451e714e44.js?h=03dcb7fb36" defer></script>
+<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="script.451e714e44.js?h=4979a80509" defer></script>
 <script src="assistant-cmd.2559bdf697.js?h=89def5db19" defer></script>
 <script src="travel.575fe86c2d.js?h=da8c2db4ae" defer></script>
 <script src="reciters-nationality.7cebd14c9a.js?h=7cebd14c9a" defer></script><script src="playlist.29cb6d27a9.js?h=29cb6d27a9" defer></script>
