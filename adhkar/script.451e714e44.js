@@ -2577,7 +2577,7 @@
                 var add = 0;
                 j.data.recitations.forEach(function (q) {
                     var nm = (q.translated_name && q.translated_name.name) || q.reciter_name; if (!nm || have[nk(nm)]) return;
-                    RECITERS.push({ id: 'qf-' + q.id, name: nm, rewaya: 'حفص' + (q.style ? ' — ' + q.style : ''), edition: 'qf', qfId: q.id, surahList: all, search: [q.reciter_name] }); add++;
+                    RECITERS.push({ id: 'qf-' + q.id, name: nm, rewaya: 'حفص' + (q.style ? ' — ' + ({ Mujawwad: 'مجوّد', Murattal: 'مرتّل', Muallim: 'معلّم' }[q.style] || q.style) : ''), edition: 'qf', qfId: q.id, surahList: all, search: [q.reciter_name] }); add++;
                 });
                 if (add) { try { loadReciterCards(($('readerSearch') || {}).value || ''); } catch (e) { } }
             }).catch(function () { });
