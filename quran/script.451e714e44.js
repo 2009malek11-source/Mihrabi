@@ -2551,6 +2551,7 @@
             var u = String((r && (r.server || r.edition || r.mp3Id)) || '');
             if (r && r.server && /everyayah/i.test(r.server)) return 'EveryAyah';
             if (r && r.server && /islamic\.network/i.test(r.server)) return 'Islamic Network (AlQuran Cloud)';
+            if (r && r.srcName) return r.srcName;
             if (r && r.edition === 'qf') return 'Quran.com';
             if (r && r.edition && r.edition !== 'mp3quran') return 'Islamic Network (AlQuran Cloud)';
             return 'MP3Quran';

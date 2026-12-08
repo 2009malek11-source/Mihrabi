@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "_note": "الفهرس المنشور لمكتبة محرابي. لا يظهر للمستخدمين إلا من كان status=approved وrights_verified=true. تُعدَّل عبر لوحة التحكم ثم يُصدَّر هذا الملف ويُرفع إلى المستودع.",
+  "_fields": {
+    "id": "معرّف فريد",
+    "name_ar": "الاسم العربي (لا يُخمَّن)",
+    "name_en": "الاسم الإنجليزي",
+    "country": "الدولة (لا تُخمَّن)",
+    "rewaya": "الرواية (لا تُخمَّن)",
+    "quality": "مثل 128kbps",
+    "source": "اسم المصدر الظاهر بجانب القارئ",
+    "source_url": "رابط شروط المصدر أو دليل الإذن",
+    "rights": "وصف الحقوق",
+    "play_mode": "direct-only | download-allowed | rehost-allowed | needs-permission | unverified",
+    "rights_verified": "true فقط بعد التحقق من الإذن/الرخصة",
+    "server": "رابط الخادم ينتهي بـ / ثم NNN.mp3",
+    "edition": "معرّف إصدار Islamic Network إن وُجد",
+    "surahs": "أرقام السور المتاحة فعلًا",
+    "status": "draft | review | approved | hidden"
+  },
+  "reciters": []
+}
