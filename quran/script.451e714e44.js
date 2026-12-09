@@ -2567,18 +2567,23 @@
         window.openReader = function () { var r = _or.apply(this, arguments); mark(); try { Promise.resolve(r).then(mark); } catch (e) { } return r; };
         window.openReader.__src = 1;
     })();
-    /* قرّاء Quran.com: يُضافون فقط عند توفّر مفتاح الإنتاج (البيئة التجريبية تغطي سورتين فقط فلا تُعرض) */
+    /* قرّاء السور الكاملة من API مؤسسة القرآن (Quran Foundation) عبر الوسيط: بث مباشر عند النقر فقط، بلا تحميل ولا تخزين.
+       المعرّفات من resources/chapter_reciters (وليست معرّفات «آية بآية»)، والرواية تُؤخذ من الـAPI نفسه ولا تُخمَّن. يُعرض فقط مع مفتاح الإنتاج. */
     (function () {
         var nk = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
+        var SN = { Mujawwad: 'مجوّد', Murattal: 'مرتّل', Muallim: 'معلّم' };
         function go() {
-            fetch('https://eriawmjzdfbiszklhfrx.supabase.co/functions/v1/quran-proxy?p=resources/recitations&language=ar').then(function (r) { return r.json(); }).then(function (j) {
-                if (!j || !j.ok || j.env !== 'production' || !j.data || !Array.isArray(j.data.recitations)) return;
+            fetch('https://eriawmjzdfbiszklhfrx.supabase.co/functions/v1/quran-proxy?p=resources/chapter_reciters&language=ar').then(function (r) { return r.json(); }).then(function (j) {
+                if (!j || !j.ok || j.env !== 'production' || !j.data || !Array.isArray(j.data.reciters)) return;
                 var have = {}; RECITERS.forEach(function (r) { have[nk(r.name)] = 1; });
                 var all = []; for (var i = 1; i <= 114; i++) all.push(i);
                 var add = 0;
-                j.data.recitations.forEach(function (q) {
-                    var nm = (q.translated_name && q.translated_name.name) || q.reciter_name; if (!nm || have[nk(nm)]) return;
-                    RECITERS.push({ id: 'qf-' + q.id, name: nm, rewaya: 'حفص' + (q.style ? ' — ' + ({ Mujawwad: 'مجوّد', Murattal: 'مرتّل', Muallim: 'معلّم' }[q.style] || q.style) : ''), edition: 'qf', qfId: q.id, surahList: all, search: [q.reciter_name] }); add++;
+                j.data.reciters.forEach(function (q) {
+                    var nm = (q.translated_name && q.translated_name.name) || q.name; if (!nm || q.beta) return;
+                    var st = q.style && q.style.name, plain = !st || st === 'Murattal';
+                    if (plain && have[nk(nm)]) return;
+                    var rw = (q.qirat && q.qirat.name) || 'غير متحقق';
+                    RECITERS.push({ id: 'qf-' + q.id, name: nm, rewaya: rw + (st ? ' — ' + (SN[st] || st) : ''), edition: 'qf', qfId: q.id, srcName: 'Quran Foundation / QuranicAudio', surahList: all, search: [q.name, nm] }); add++;
                 });
                 if (add) { try { loadReciterCards(($('readerSearch') || {}).value || ''); } catch (e) { } }
             }).catch(function () { });
