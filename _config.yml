@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): ملفات المسودات لا تُنشر للعامة — تبقى في المستودع فقط
+exclude:
+  - library-draft
+  - rights-draft.html
