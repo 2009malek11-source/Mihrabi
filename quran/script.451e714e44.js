@@ -2138,114 +2138,6 @@
     var DLP = 'quran-m09-download:', META = 'quran-m09-download-meta:';
     var REC_KEY = 'muslim-v106-rec', DLR_KEY = 'muslim-v106-dlr';
     var all114 = Array.from({ length: 114 }, function (_, i) { return i + 1; });
-    var rng = function (a, b) { var o = []; for (var i = a; i <= b; i++)
-        o.push(i); return o; };
-    var AR = 'حفص عن عاصم - مرتل', KH = 'خلف عن حمزة - رواية خلاد';
-    var QL = 'قالون عن نافع';
-    /* قراء أُوقف عرضهم بقرار المالك (7 ديسمبر 2026): QuranicAudio (شروطه: استعمال شخصي غير تجاري)، archive.org (رفع طرف ثالث بلا ترخيص)، qrl.ly وway2quran (لم تُثبت شروط إعادة البث). لا يُعرضون ولا يُجلب منهم شيء؛ الأرشيف محفوظ هنا لإعادتهم إن ثبت ترخيص. */
-    var EXTRA_PAUSED = [
-        { id: 'ia-masad', name: 'عبد الرحمن مسعد', rewaya: AR, server: 'https://archive.org/download/010_20221110/', surahList: [10, 19, 23, 29, 32, 49, 73, 78, 87, 88, 100, 107], search: ['عبد الرحمن مسعد', 'عبدالرحمن مسعد'] },
-        { id: 'ia-abbadi', name: 'حسام الدين عبادي', rewaya: AR, server: 'https://archive.org/download/Abbadi-Houssem-Eddine/', surahList: [1, 12, 14, 15, 17, 18, 19, 31, 32, 36, 38, 44, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 74, 75, 76, 77, 78, 81, 85, 86, 88, 93, 99], search: ['حسام الدين عبادي', 'حسام عبادي'] },
-        { id: 'ia-khedr', name: 'أحمد خضر', rewaya: AR, server: 'https://archive.org/download/012_20221105_202211/', surahList: [1, 7, 12, 15, 18, 19, 20, 21, 22, 24, 25, 27, 29, 30, 31, 32, 36, 38, 43, 44, 45, 46, 47, 48, 49, 52, 53, 54, 55, 56, 61, 64, 67, 68, 69, 70, 71, 72, 75, 76, 78, 79, 80, 81, 83, 84, 86, 88, 89, 90, 91, 97, 110], search: ['أحمد خضر', 'احمد خضر'] },
-        { id: 'ia-musalati', name: 'نور الدين المسلاتي', rewaya: QL, server: 'https://archive.org/download/20230906/', surahList: [2, 6, 7, 8, 11, 12, 14, 17, 18, 19, 20, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 60, 61, 62, 63, 64, 67, 70, 71, 72, 73, 76, 77, 87, 98, 109, 112, 113, 114], search: ['نور الدين المسلاتي', 'نورالدين المسلاتي', 'المسلاتي'] },
-        { id: 'ia-baji', name: 'صلاح الباجي', rewaya: QL, server: 'https://archive.org/download/Salah-Al-Baji/', surahList: [8, 12, 15, 18, 19, 32, 46, 50, 54, 63, 71, 73, 74, 75, 76, 79, 82, 83, 87, 90, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114], search: ['صلاح الباجي', 'صلاح باجي'] },
-        { id: 'ia-saltani', name: 'مفتاح السلطني', rewaya: KH, server: 'https://archive.org/download/khalladsaltani/', surahList: rng(1, 79), search: ['مفتاح السلطني'] },
-        { id: 'ia-ynouh', name: 'يوسف نوح أحمد', rewaya: KH, server: 'https://archive.org/download/reeding-of--khallad-an--hamzah----------------by_______yousef-nouh-ahmad-mp3--/Khallad_', surahList: rng(3, 57), search: ['يوسف نوح أحمد'] },
-        { id: 'ql-rajab', name: 'أحمد صالح رجب', rewaya: QL, server: 'https://audio.qrl.ly/s/ahmed_saleh_rajab/', surahList: rng(1, 114), search: ['أحمد صالح رجب', 'احمد صالح رجب'] },
-        { id: 'ql-fitouri', name: 'حذيفة الفيتوري', rewaya: QL, server: 'https://audio.qrl.ly/s/hudhaifa_alfitouri/', surahList: [1, 3, 4, 7, 8, 9, 11, 12, 14], search: ['حذيفة الفيتوري'] },
-        { id: 'qa-0', name: 'نبيل الرفاعي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/nabil_rifa3i/', surahList: rng(1, 114), search: ['نبيل الرفاعي'] },
-        { id: 'qa-1', name: 'عبد المحسن القاسم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdul_muhsin_alqasim/', surahList: rng(1, 114), search: ['عبد المحسن القاسم'] },
-        { id: 'qa-2', name: 'فارس عباد', rewaya: AR, server: 'https://download.quranicaudio.com/quran/fares/', surahList: rng(1, 114), search: ['فارس عباد'] },
-        { id: 'qa-3', name: 'عبد الباري الثبيتي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/thubaity/', surahList: rng(1, 114), search: ['عبد الباري الثبيتي'] },
-        { id: 'qa-4', name: 'سهل ياسين', rewaya: AR, server: 'https://download.quranicaudio.com/quran/sahl_yaaseen/', surahList: rng(1, 114), search: ['سهل ياسين'] },
-        { id: 'qa-5', name: 'صلاح بو خاطر', rewaya: AR, server: 'https://download.quranicaudio.com/quran/salaah_bukhaatir/', surahList: rng(1, 114), search: ['صلاح بو خاطر'] },
-        { id: 'qa-6', name: 'أحمد بن علي العجمي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ahmed_ibn_3ali_al-3ajamy/', surahList: rng(1, 114), search: ['أحمد بن علي العجمي'] },
-        { id: 'qa-7', name: 'عبد العزيز الأحمد', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulazeez_al-ahmad/', surahList: rng(1, 114), search: ['عبد العزيز الأحمد'] },
-        { id: 'qa-8', name: 'محمد أيوب', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_ayyoob/', surahList: rng(1, 114), search: ['محمد أيوب'] },
-        { id: 'qa-9', name: 'توفيق الصائغ', rewaya: AR, server: 'https://download.quranicaudio.com/quran/tawfeeq_bin_saeed-as-sawaaigh/', surahList: rng(1, 114), search: ['توفيق الصائغ'] },
-        { id: 'qa-10', name: 'محمد المحيسني', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mehysni/', surahList: rng(1, 114), search: ['محمد المحيسني'] },
-        { id: 'qa-11', name: 'هاني الرفاعي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/rifai/', surahList: rng(1, 114), search: ['هاني الرفاعي'] },
-        { id: 'qa-12', name: 'إبراهيم الجبرين', rewaya: AR, server: 'https://download.quranicaudio.com/quran/jibreen/', surahList: rng(1, 114), search: ['إبراهيم الجبرين'] },
-        { id: 'qa-13', name: 'صالح الطالب', rewaya: AR, server: 'https://download.quranicaudio.com/quran/saleh_al_taleb/', surahList: rng(1, 114), search: ['صالح الطالب'] },
-        { id: 'qa-14', name: 'عبد الودود حنيف', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulwadood_haneef/', surahList: rng(1, 114), search: ['عبد الودود حنيف'] },
-        { id: 'qa-15', name: 'صلاح البدير', rewaya: AR, server: 'https://download.quranicaudio.com/quran/salahbudair/', surahList: rng(1, 114), search: ['صلاح البدير'] },
-        { id: 'qa-16', name: 'عزيز عليلي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/aziz_alili/', surahList: rng(1, 114), search: ['عزيز عليلي'] },
-        { id: 'qa-17', name: 'محمد اللحيدان', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_alhaidan/', surahList: rng(1, 114), search: ['محمد اللحيدان'] },
-        { id: 'qa-18', name: 'حمد سنان', rewaya: AR, server: 'https://download.quranicaudio.com/quran/hamad_sinan/', surahList: rng(1, 114), search: ['حمد سنان'] },
-        { id: 'qa-19', name: 'عبد الرزاق الدليمي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulrazaq_bin_abtan_al_dulaimi/', surahList: rng(1, 114), search: ['عبد الرزاق الدليمي'] },
-        { id: 'qa-20', name: 'محمد عبد الكريم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_abdulkareem/', surahList: rng(1, 114), search: ['محمد عبد الكريم'] },
-        { id: 'qa-21', name: 'مصطفى العزاوي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mustafa_al3azzawi/', surahList: rng(1, 114), search: ['مصطفى العزاوي'] },
-        { id: 'qa-22', name: 'عبد الله خياط', rewaya: AR, server: 'https://download.quranicaudio.com/quran/khayat/', surahList: rng(1, 114), search: ['عبد الله خياط'] },
-        { id: 'qa-23', name: 'صلاح الهاشم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/salah_alhashim/', surahList: rng(1, 114), search: ['صلاح الهاشم'] },
-        { id: 'qa-24', name: 'عادل الكلباني', rewaya: AR, server: 'https://download.quranicaudio.com/quran/adel_kalbani/', surahList: rng(1, 114), search: ['عادل الكلباني'] },
-        { id: 'qa-25', name: 'حاتم فريد', rewaya: AR, server: 'https://download.quranicaudio.com/quran/hatem_farid/collection/', surahList: rng(1, 114), search: ['حاتم فريد'] },
-        { id: 'qa-26', name: 'مصطفى إسماعيل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mostafa_ismaeel/', surahList: rng(1, 114), search: ['مصطفى إسماعيل'] },
-        { id: 'qa-27', name: 'محمد الطبلاوي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mohammad_altablawi/', surahList: rng(1, 114), search: ['محمد الطبلاوي'] },
-        { id: 'qa-28', name: 'محمد إسماعيل المقدم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mohammad_ismaeel_almuqaddim/', surahList: rng(1, 114), search: ['محمد إسماعيل المقدم'] },
-        { id: 'qa-29', name: 'عماد زهير حافظ', rewaya: AR, server: 'https://download.quranicaudio.com/quran/imad_zuhair_hafez/', surahList: rng(1, 114), search: ['عماد زهير حافظ'] },
-        { id: 'qa-30', name: 'ياسر الدوسري', rewaya: AR, server: 'https://download.quranicaudio.com/quran/yasser_ad-dussary/', surahList: rng(1, 114), search: ['ياسر الدوسري'] },
-        { id: 'qa-31', name: 'إبراهيم الأخضر', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ibrahim_al_akhdar/', surahList: rng(1, 114), search: ['إبراهيم الأخضر'] },
-        { id: 'qa-32', name: 'ناصر القطامي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/nasser_bin_ali_alqatami/', surahList: rng(1, 114), search: ['ناصر القطامي'] },
-        { id: 'qa-33', name: 'خالد الغامدي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/khalid_alghamdi/', surahList: rng(1, 114), search: ['خالد الغامدي'] },
-        { id: 'qa-34', name: 'عبد الكريم الحازمي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulkareem_al_hazmi/', surahList: rng(1, 114), search: ['عبد الكريم الحازمي'] },
-        { id: 'qa-35', name: 'عبد المنعم عبد المبدي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/', surahList: rng(1, 114), search: ['عبد المنعم عبد المبدي'] },
-        { id: 'qa-36', name: 'أحمد الحذيفي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ahmad_alhuthayfi/', surahList: rng(1, 114), search: ['أحمد الحذيفي'] },
-        { id: 'qa-37', name: 'إدريس أبكر', rewaya: AR, server: 'https://download.quranicaudio.com/quran/idrees_abkar/', surahList: rng(1, 114), search: ['إدريس أبكر'] },
-        { id: 'qa-38', name: 'بندر بليلة', rewaya: AR, server: 'https://download.quranicaudio.com/quran/bandar_baleela/complete/', surahList: rng(1, 114), search: ['بندر بليلة'] },
-        { id: 'qa-39', name: 'محمد خليل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_khaleel/', surahList: rng(1, 114), search: ['محمد خليل'] },
-        { id: 'qa-40', name: 'عبد الله مطرود', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdullah_matroud/', surahList: rng(1, 114), search: ['عبد الله مطرود'] },
-        { id: 'qa-41', name: 'أحمد نعينع', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ahmad_nauina/', surahList: rng(1, 114), search: ['أحمد نعينع'] },
-        { id: 'qa-42', name: 'أكرم العلاقمي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/akram_al_alaqmi/', surahList: rng(1, 114), search: ['أكرم العلاقمي'] },
-        { id: 'qa-43', name: 'علي حجاج السويسي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ali_hajjaj_alsouasi/', surahList: rng(1, 114), search: ['علي حجاج السويسي'] },
-        { id: 'qa-44', name: 'محمود علي البنا', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mahmood_ali_albana/', surahList: rng(1, 114), search: ['محمود علي البنا'] },
-        { id: 'qa-45', name: 'وديع اليمني', rewaya: AR, server: 'https://download.quranicaudio.com/quran/wadee_hammadi_al-yamani/', surahList: rng(1, 114), search: ['وديع اليمني'] },
-        { id: 'qa-46', name: 'عاصم عبد العليم', rewaya: AR, server: 'https://download.quranicaudio.com/quran/asim_abdulaleem/', surahList: rng(1, 114), search: ['عاصم عبد العليم'] },
-        { id: 'qa-47', name: 'خليفة الطنيجي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/khalifah_taniji/', surahList: rng(1, 114), search: ['خليفة الطنيجي'] },
-        { id: 'qa-48', name: 'عبد الرحمن الشحات', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulrahman_al_shahat/', surahList: rng(1, 114), search: ['عبد الرحمن الشحات'] },
-        { id: 'qa-49', name: 'عبد العزيز الزهراني', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulaziz_bin_saleh_alzahrani/', surahList: rng(1, 114), search: ['عبد العزيز الزهراني'] },
-        { id: 'qa-50', name: 'أبو بكر الشاطري', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abu_bakr_ash-shaatree/', surahList: rng(1, 114), search: ['أبو بكر الشاطري'] },
-        { id: 'qa-51', name: 'سعد الغامدي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/', surahList: rng(1, 114), search: ['سعد الغامدي'] },
-        { id: 'qa-52', name: 'عبد الرشيد صوفي (السوسي)', rewaya: 'السوسي عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_soosi_rec/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (السوسي)'] },
-        { id: 'qa-53', name: 'عبد الرشيد صوفي (خلف)', rewaya: 'خلف عن حمزة', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_-_khalaf_3an_7amza_recitation/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (خلف)'] },
-        { id: 'qa-54', name: 'عبد الرشيد صوفي (الدوري)', rewaya: 'الدوري عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_doori/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (الدوري)'] },
-        { id: 'qa-55', name: 'عبد الرشيد صوفي (شعبة)', rewaya: 'شعبة عن عاصم', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_shu3ba/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (شعبة)'] },
-        { id: 'qa-56', name: 'عبد الرشيد صوفي (الكسائي)', rewaya: 'أبو الحارث عن الكسائي', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_abi_al7arith/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (الكسائي)'] },
-        { id: 'qa-57', name: 'علي الحذيفي (قالون)', rewaya: QL, server: 'https://download.quranicaudio.com/quran/huthayfi_qaloon/', surahList: rng(1, 114), search: ['علي الحذيفي (قالون)'] },
-        { id: 'qa-58', name: 'محمود خليل الحصري (الدوري)', rewaya: 'الدوري عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree_doori/', surahList: rng(1, 114), search: ['محمود خليل الحصري (الدوري)'] },
-        { id: 'qa-59', name: 'عبد الباسط عبد الصمد (ورش)', rewaya: 'ورش عن نافع', server: 'https://download.quranicaudio.com/quran/abdulbaset_warsh/', surahList: rng(1, 114), search: ['عبد الباسط عبد الصمد (ورش)'] },
-        { id: 'qa-60', name: 'نورين محمد صديق (الدوري)', rewaya: 'الدوري عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/noreen_siddiq/', surahList: rng(1, 114), search: ['نورين محمد صديق (الدوري)'] },
-        { id: 'qa-100', name: 'محمد حسان', rewaya: AR, server: 'https://download.quranicaudio.com/quran/mu7ammad_7assan/', surahList: rng(1, 114), search: ['محمد حسان'] },
-        { id: 'qa-101', name: 'عبد الله علي جابر', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ali_jaber/', surahList: rng(1, 114), search: ['عبد الله علي جابر'] },
-        { id: 'qa-102', name: 'ماهر المعيقلي (1440)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/', surahList: rng(1, 114), search: ['ماهر المعيقلي (1440)'] },
-        { id: 'qa-103', name: 'عبد الرشيد صوفي (حفص)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (حفص)'] },
-        { id: 'qa-104', name: 'عبد الرشيد صوفي (السوسي 2020)', rewaya: 'السوسي عن أبي عمرو', server: 'https://download.quranicaudio.com/quran/abdurrashid_sufi_soosi_2020/', surahList: rng(1, 114), search: ['عبد الرشيد صوفي (السوسي 2020)'] },
-        { id: 'qa-105', name: 'عبد الله عبدل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdallah_abdal/', surahList: rng(1, 114), search: ['عبد الله عبدل'] },
-        { id: 'qa-106', name: 'محمد سليمان باتيل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_patel/', surahList: rng(1, 114), search: ['محمد سليمان باتيل'] },
-        { id: 'qa-107', name: 'محمود خليل الحصري (المعلّم)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/husary_muallim/', surahList: rng(1, 114), search: ['محمود خليل الحصري (المعلّم)'] },
-        { id: 'qa-108', name: 'محمود خليل الحصري (مجوّد)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/generated/husary_mujawwad/', surahList: rng(1, 114), search: ['محمود خليل الحصري (مجوّد)'] },
-        { id: 'qa-109', name: 'الحسيني العزازي (مع الأطفال)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/alhusaynee_al3azazee_with_children/', surahList: rng(1, 114), search: ['الحسيني العزازي (مع الأطفال)'] },
-        { id: 'qa-110', name: 'د. شوقي حامد (مرتّل)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/dr.shawqy_7amed/murattal/', surahList: rng(1, 114), search: ['د. شوقي حامد (مرتّل)'] },
-        { id: 'qa-111', name: 'د. شوقي حامد (مجوّد)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/dr.shawqy_7amed/mujawwad/', surahList: rng(1, 114), search: ['د. شوقي حامد (مجوّد)'] },
-        { id: 'qa-112', name: 'محمد صديق المنشاوي (مجوّد)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/minshawi_mujawwad/', surahList: rng(1, 114), search: ['محمد صديق المنشاوي (مجوّد)'] },
-        { id: 'qa-113', name: 'عبد الباسط عبد الصمد (مجوّد)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdulbaset_mujawwad/', surahList: rng(1, 114), search: ['عبد الباسط عبد الصمد (مجوّد)'] },
-        { id: 'qa-114', name: 'عبد الباسط عبد الصمد (مرتّل)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdul_basit_murattal/', surahList: rng(1, 114), search: ['عبد الباسط عبد الصمد (مرتّل)'] },
-        { id: 'qa-115', name: 'محمد جبريل', rewaya: AR, server: 'https://download.quranicaudio.com/quran/muhammad_jibreel/complete/', surahList: rng(1, 114), search: ['محمد جبريل'] },
-        { id: 'qa-116', name: 'عبد الله علي جابر (استوديو)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/abdullaah_alee_jaabir_studio/', surahList: rng(1, 114), search: ['عبد الله علي جابر (استوديو)'] }
-        ,{ id: 'qa-200', name: 'بدر التركي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/badr_al_turki/mp3/', surahList: rng(1, 114), search: ['بدر التركي'] }
-        ,{ id: 'qa-201', name: 'أحمد طاهون', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ahmad_tahoun/mp3/', surahList: rng(1, 114), search: ['أحمد طاهون'] }
-        ,{ id: 'qa-202', name: 'رعد محمد الكردي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/raad_mohammad_al_kurdi/mp3/', surahList: rng(1, 114), search: ['رعد محمد الكردي'] }
-        ,{ id: 'qa-203', name: 'بيشوا قادر الكردي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/peshawa_qadir_al-kurdi/mp3/', surahList: rng(1, 114), search: ['بيشوا قادر الكردي'] }
-        ,{ id: 'qa-204', name: 'فرمان شواني', rewaya: AR, server: 'https://download.quranicaudio.com/quran/farman_shawani/mp3/', surahList: rng(1, 114), search: ['فرمان شواني'] }
-        ,{ id: 'qa-205', name: 'عليجون قاري', rewaya: AR, server: 'https://download.quranicaudio.com/quran/alijon_qari/mp3/', surahList: rng(1, 114), search: ['عليجون قاري'] }
-        ,{ id: 'qa-206', name: 'بندر بليلة', rewaya: AR, server: 'https://download.quranicaudio.com/quran/bandar_baleela/', surahList: rng(1, 114), search: ['بندر بليلة'] }
-        ,{ id: 'qa-207', name: 'صداقت علي', rewaya: AR, server: 'https://download.quranicaudio.com/quran/sadaqat_ali/', surahList: rng(1, 114), search: ['صداقت علي'] }
-        ,{ id: 'qa-208', name: 'الحصري مع الأطفال (معلّم)', rewaya: AR, server: 'https://download.quranicaudio.com/quran/husary_muallim_kids_repeat/', surahList: rng(1, 114), search: ['الحصري مع الأطفال (معلّم)'] }
-        ,{ id: 'qa-209', name: 'إبراهيم ووك', rewaya: AR, server: 'https://download.quranicaudio.com/quran/ibrahim_walk/', surahList: rng(1, 114), search: ['إبراهيم ووك'] }
-        ,{ id: 'wq-qaryo', name: 'عبد الحميد القريو', rewaya: QL, server: 'https://media.way2quran.com/abdul-hamid-al-qryw/qalun-an-nafi/', surahList: rng(1, 114), search: ['عبد الحميد القريو', 'عبدالحميد القريو', 'القريو', 'Abdul Hamid Al Qaryo'] }
-    ];
-    var EXTRA = [];
-    EXTRA.forEach(function (r) { r.edition = 'mp3quran'; r.ext = 1; });
-    window.V106_EXTRA = EXTRA;
     function purgeOld() {
         if (LG('muslim-v106-purged', '0') === '1')
             return;
@@ -2312,11 +2204,7 @@
     }
     function finalize(list) {
         var nk = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
-        var have = {}; list.forEach(function (r) { have[nk(r.name)] = 1; });
-        /* قراء QuranicAudio الذين لهم تسجيل مرتل (حفص) في MP3Quran يُعرضون من MP3Quran فقط (شروط QuranicAudio: استعمال شخصي غير تجاري) */
-        var QA_ALIAS = { 'qa-9': 'توفيق الصايغ', 'qa-25': 'حاتم فريد الواعر', 'qa-21': 'مصطفى رعد العزاوي', 'qa-38': 'بندر بليله', 'qa-206': 'بندر بليله', 'qa-39': 'محمد خليل القارئ', 'qa-60': 'نورين محمد صديق' };
-        var ex = EXTRA.filter(function (x) { return !/^qa-/.test(x.id) || !(have[nk(x.name)] || (QA_ALIAS[x.id] && have[nk(QA_ALIAS[x.id])])); }).map(function (x) { return Object.assign({}, x); });
-        var all = list.concat(ex);
+        var all = list.concat(window.__QFR || []); /* قرّاء Quran Foundation يبقون عند كل إعادة بناء للقائمة */
         all.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar') || String(a.rewaya).localeCompare(String(b.rewaya), 'ar'); });
         RECITERS.splice.apply(RECITERS, [0, RECITERS.length].concat(all));
         try { relinkCurrentReader(); } catch (e) { }
@@ -2583,7 +2471,7 @@
                     var st = q.style && q.style.name, plain = !st || st === 'Murattal';
                     if (plain && have[nk(nm)]) return;
                     var rw = (q.qirat && q.qirat.name) || 'غير متحقق';
-                    RECITERS.push({ id: 'qf-' + q.id, name: nm, rewaya: rw + (st ? ' — ' + (SN[st] || st) : ''), edition: 'qf', qfId: q.id, srcName: 'Quran Foundation / QuranicAudio', surahList: all, search: [q.name, nm] }); add++;
+                    var _qr = { id: 'qf-' + q.id, name: nm, rewaya: rw + (st ? ' — ' + (SN[st] || st) : ''), edition: 'qf', qfId: q.id, srcName: 'Quran Foundation / QuranicAudio', surahList: all, search: [q.name, nm] }; RECITERS.push(_qr); (window.__QFR = window.__QFR || []).push(_qr); add++;
                 });
                 if (add) { try { loadReciterCards(($('readerSearch') || {}).value || ''); } catch (e) { } }
             }).catch(function () { });

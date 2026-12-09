@@ -22,9 +22,9 @@
         [['v', 'عرض الآيات مع الترجمة'], ['t', 'عرض التفسير']].forEach(function (a) { var o = el('option', '', a[1]); o.value = a[0]; ui.mode.appendChild(o); });
         row.appendChild(ui.mode); row.appendChild(ui.ch); row.appendChild(ui.tr); row.appendChild(ui.tf);
         ui.out = el('div'); ui.more = el('button', 'primary', 'المزيد'); ui.more.type = 'button'; ui.more.style.display = 'none';
-        ui.note = el('div', 'notice', 'جاري التحميل…');
+        ui.note = el('div', 'notice', 'جاري التحميل…'); ui.note.style.margin = '10px 0';
         sec.appendChild(row); sec.appendChild(ui.note); sec.appendChild(ui.out); sec.appendChild(ui.more);
-        var host = document.querySelector('main') || document.body; host.appendChild(sec);
+        var rd = document.getElementById('readers'), host = (rd && rd.parentNode) || document.querySelector('.app') || document.body; host.appendChild(sec); /* نفس حاوية بقية الصفحات (حشوة جانبية وسفلية) */
         ui.ch.onchange = function () { state.ch = +ui.ch.value; state.page = 1; render(true); };
         ui.tr.onchange = ui.tf.onchange = ui.mode.onchange = function () { state.page = 1; sync(); render(true); };
         ui.more.onclick = function () { state.page++; render(false); };

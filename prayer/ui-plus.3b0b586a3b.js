@@ -141,7 +141,7 @@
         var r = document.createElement('div'); r.className = 'stgRow'; r.id = 'srcRow';
         var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
         r.innerHTML = '<div><b>حقوق المحتوى — «محرابي» كمصدر</b><small></small></div>';
-        r.querySelector('small').textContent = 'للجميع أخذ قائمة القرّاء (' + base + 'muslim-readers.json) والأحاديث والأذكار والأدعية والصور من موقع محرابي وإعادة استخدامها مجانًا دون الحاجة إلى التواصل معنا، بشرط ذكر «المصدر: موقع محرابي» بشكل ظاهر. الملفات الصوتية ملك لأصحابها وتُحمَّل من مصادرها الأصلية.';
+        r.querySelector('small').textContent = 'للجميع أخذ الأحاديث والأذكار والأدعية والصور من موقع محرابي وإعادة استخدامها مجانًا دون الحاجة إلى التواصل معنا، بشرط ذكر «المصدر: موقع محرابي» بشكل ظاهر. الملفات الصوتية ملك لأصحابها وتُحمَّل من مصادرها الأصلية.';
         g.appendChild(r); return true;
     }
     var tries = 0, iv = setInterval(function () { if (rows() || ++tries > 40) clearInterval(iv); }, 500);
