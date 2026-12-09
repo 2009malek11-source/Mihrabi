@@ -138,92 +138,14 @@
             a.__v105u = 0;
         }
     }
-    var AR_META = {};
-    function arItem(server) { var m = /archive\.org\/download\/([^\/]+)\/?(.*)$/.exec(String(server || '')); return m ? { id: m[1], prefix: m[2] || '' } : null; }
     function hostOf(u) { var m = /^https?:\/\/([^\/]+)/.exec(String(u)); return m ? m[1] : String(u).slice(0, 30); }
-    function arMetaLS(id, v) {
-        try {
-            if (v === undefined) { var raw = localStorage.getItem('muslim-ar:' + id); return raw ? JSON.parse(raw) : null; }
-            localStorage.setItem('muslim-ar:' + id, JSON.stringify(v));
-        } catch (e) { } return null;
-    }
-    async function arMeta(id) {
-        if (AR_META[id])
-            return AR_META[id];
-        var saved = arMetaLS(id);                                   // قائمة الملفات محفوظة من مرة سابقة → لا انتظار شبكة
-        if (saved && saved.files && saved.files.length) { AR_META[id] = saved; return saved; }
-        var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 15000);
-        try {
-            var r = await fetch('https://archive.org/metadata/' + encodeURIComponent(id), { signal: ctl.signal });
-            if (!r.ok)
-                throw new Error('meta ' + r.status);
-            var j = await r.json();
-            var files = (j.files || []).filter(function (f) { return /\.mp3$/i.test(f.name || ''); }).map(function (f) { return f.name; });
-            var alts = [];
-            try {
-                (j.workable_servers || []).forEach(function (h) { if (h && alts.indexOf(h) < 0) alts.push(h); });
-                ((j.alternate_locations && j.alternate_locations.servers) || []).forEach(function (o) { if (o && o.server && alts.indexOf(o.server) < 0) alts.push(o.server); });
-            } catch (e) { }
-            var meta = { files: files, d1: j.d1 || j.server || '', dir: j.dir || '', alts: alts.slice(0, 4) };
-            if (files.length) {
-                AR_META[id] = meta;
-                arMetaLS(id, meta);
-            }
-            return meta;
-        }
-        finally {
-            clearTimeout(tm);
-        }
-    }
-    function arPick(files, num) {
-        var T = files.map(function (f) { return { f: f, t: (f.split('/').pop().replace(/\.mp3$/i, '').match(/\d+/g) || []).map(Number) }; }).filter(function (x) { return x.t.length; });
-        if (T.length < 2)
-            return null;
-        var maxLen = Math.max.apply(null, T.map(function (x) { return x.t.length; }));
-        for (var k = 1; k <= maxLen; k++) {
-            var part = T.filter(function (x) { return x.t.length >= k; });
-            var vals = part.map(function (x) { return x.t[x.t.length - k]; });
-            if (new Set(vals).size < 2)
-                continue;
-            var hit = part.filter(function (x) { return x.t[x.t.length - k] === num; });
-            if (hit.length)
-                return hit[0].f;
-        }
-        return null;
-    }
+    function arItem() { return null; }
+    async function arMeta() { return null; }
     async function arCandidates(server, num, guess) {
-        var it = arItem(server), meta = null;
-        if (it) {
-            try {
-                meta = await Promise.race([arMeta(it.id), new Promise(function (r) { setTimeout(function () { r(null); }, 14000); })]);
-            }
-            catch (e) { }
-        }
-        var name = (meta && meta.files && meta.files.length) ? arPick(meta.files, num) : null;
-        var enc = name ? name.split('/').map(encodeURIComponent).join('/') : null;
-        var dl = enc ? ('https://archive.org/download/' + encodeURIComponent(it.id) + '/' + enc) : null;
-        var direct = (enc && meta.d1 && meta.dir) ? ('https://' + meta.d1 + meta.dir + '/' + enc) : null;
-        // عدة مضيفات لنفس الملف: بعض إصدارات iOS القديمة لا تتصل ببعض مضيفات archive.org فنجرّب غيرها
-        var alts = (enc && meta && meta.dir && meta.alts) ? meta.alts.map(function (h) { return h && h !== meta.d1 ? 'https://' + h + meta.dir + '/' + enc : null; }) : [];
-        var list = [dl, direct].concat(alts, [guess]);
-        var uniq = [];
-        list.forEach(function (u) { if (u && uniq.indexOf(u) < 0)
-            uniq.push(u); });
+        var uniq = guess ? [guess] : [];
         if (window.AUDIO_PROXY && IOS)
             uniq = uniq.map(function (u) { return window.AUDIO_PROXY + '?u=' + encodeURIComponent(u); }).concat(uniq);
         return uniq;
-    }
-    var _or = window.openReader;
-    if (typeof _or === 'function') {
-        window.openReader = async function () { var r = await _or.apply(this, arguments); try {
-            var rc = (typeof currentReader !== 'undefined') ? currentReader : null;
-            if (rc && rc.server && /archive\.org\/download\//.test(rc.server)) {
-                var it = arItem(rc.server);
-                if (it)
-                    arMeta(it.id).catch(function () { });
-            }
-        }
-        catch (e) { } return r; };
     }
     var _res = window.resolveAudioUrl;
     if (typeof _res === 'function') {
@@ -443,7 +365,7 @@
             catch (e) {
                 var n = $('now');
                 if (n)
-                    n.textContent = '❌ تعذّر تشغيل هذا القارئ الآن (الخادم الخارجي archive.org لا يستجيب). جرّب لاحقًا.';
+                    n.textContent = '❌ تعذّر تشغيل هذا القارئ الآن (الخادم الخارجي لا يستجيب). جرّب لاحقًا.';
             }
         });
     })();
@@ -1228,7 +1150,7 @@
         return unknownReply(q);
     };
     window.loadHadith = window.initHadith = window.openHadithCollection = function () { };
-    window.__v105 = { chat: chat, outReply: outReply, unknownReply: unknownReply, understand: understand, reply: reply, findReciters: findReciters, findSurah: findSurah, arPick: arPick, norm: norm };
+    window.__v105 = { chat: chat, outReply: outReply, unknownReply: unknownReply, understand: understand, reply: reply, findReciters: findReciters, findSurah: findSurah, norm: norm };
 })();
 (function () {
     'use strict';
