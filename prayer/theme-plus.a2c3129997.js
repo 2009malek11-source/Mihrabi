@@ -109,7 +109,7 @@
         var oldAcc = rowByTitle('لون التطبيق'), oldCus = rowByTitle('لون مخصص');
         if (oldAcc) { oldAcc.classList.add('stgHide'); cg.appendChild(oldAcc); }
         if (oldCus) { oldCus.classList.add('stgHide'); cg.appendChild(oldCus); }
-        cg.appendChild(buildAccentRow()); paintSwatches();
+        var ip = document.createElement('div'); ip.id = 'idPalRow'; cg.appendChild(ip); if (window.mihrabiIdentity) window.mihrabiIdentity.mount();  /* ألوان الهوية: identity.js */
         var tc = $('v105TcRow'); if (tc) cg.appendChild(tc);
         /* الوضع الدافئ — يعمل فعلًا الآن */
         var w = document.createElement('input'); w.type = 'checkbox'; w.id = 'plusWarm'; w.checked = warmOn();

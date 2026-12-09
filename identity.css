@@ -1,0 +1,33 @@
+/* هوية محرابي: ألوان دليل الهوية. الخلفية ثابتة ولا تتبع لون التطبيق؛ يتغيّر فقط الأساسي واللمسة. */
+html body.nova:not(.dark),html body:not(.dark){--bg:#FAF8F5;--bg2:#F2EFE9;--card:#F2EFE9;--green:#24533C;--green2:#2F6A4D;--gold:#C59B27;--gold2:#E3C265;--ink:#FAF8F5;--hbg:rgba(250,248,245,.86);--text:#1C1E1D;--muted:#5C6360;--line:rgba(28,30,29,.12);--shadow:0 12px 34px rgba(28,30,29,.08);--glow:0 0 0 1px rgba(197,155,39,.2),0 14px 40px rgba(28,30,29,.08)}
+html body.nova.dark,html body.dark{--bg:#111614;--bg2:#18221F;--card:#18221F;--green:#2A8563;--green2:#2A8563;--gold:#D9B34C;--gold2:#EBCB7A;--ink:#111614;--hbg:rgba(17,22,20,.82);--text:#EAE6DF;--muted:#A6AEA9;--line:rgba(234,230,223,.12);--shadow:0 14px 40px rgba(0,0,0,.28);--glow:0 0 0 1px rgba(217,179,76,.16),0 14px 40px rgba(0,0,0,.25)}
+html,html:has(body.nova:not(.dark)){background:#FAF8F5!important}
+html:has(body.dark),html:has(body.nova.dark){background:#111614!important}
+html body,html body.nova{background-color:var(--bg)!important;background-image:none!important;color:var(--text)}
+/* ثيمات جاهزة: تغيّر الأساسي واللمسة فقط */
+html[data-pal=teal]{--p:#0F5C54;--pd:#2FA396}
+html[data-pal=navy]{--p:#1F3A5F;--pd:#5B8FD6}
+html[data-pal=honey]{--p:#8F5F12;--pd:#D9A441;--a:#B8821F;--ad:#E3B65A}
+html[data-pal=sand]{--p:#6F5238;--pd:#C9A27A;--a:#A07C3B;--ad:#D2B27A}
+html[data-pal]:not([data-pal=default]) body:not(.dark){--green:var(--p);--green2:var(--p)}
+html[data-pal]:not([data-pal=default]) body.dark{--green:var(--pd);--green2:var(--pd)}
+html[data-pal=honey] body:not(.dark),html[data-pal=sand] body:not(.dark){--gold:var(--a)}
+html[data-pal=honey] body.dark,html[data-pal=sand] body.dark{--gold:var(--ad)}
+/* لون حر */
+html[data-pal=custom]{--p:var(--idp);--pd:var(--idpd);--a:var(--ida,#C59B27);--ad:var(--idad,#D9B34C)}
+html[data-pal=custom] body:not(.dark){--gold:var(--a)}
+html[data-pal=custom] body.dark{--gold:var(--ad)}
+/* انتقال ناعم عند تبديل الوضع */
+html.idFade body,html.idFade body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+/* الحركة: هادئة */
+html.idCalm *,html.idCalm *::before,html.idCalm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.idCalm #v6Intro *{animation-duration:revert!important}
+.idRow{display:grid;gap:10px;padding:12px 0}.idRow b{display:block}.idRow small{color:var(--muted)}
+.idSw{display:flex;flex-wrap:wrap;gap:8px}
+.idSw button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit}
+.idSw button[aria-pressed=true]{outline:2px solid var(--gold)}
+.idSw i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.idHex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.idHex input[type=text]{width:110px;direction:ltr;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px}
+.idHex input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px}
+.idHex .bad{border-color:#b3261e}

@@ -44,7 +44,7 @@ html.v6-intro #updToast{display:none!important}
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = '75aa7465b2'; window.__t = 1796851690;
+window.__b = '1ae012e84a'; window.__t = 1796852222;
 </script><script>
 (function () {
     try {
@@ -371,8 +371,6 @@ html{--mushaf-font:28px}
 <div class="stgRow"><div><b>اللغة</b><small>لغة الواجهة فقط؛ المصحف يبقى بالعربية</small></div><select id="appLanguage" class="field stgSel" onchange="setAppLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="nl">Nederlands</option></select></div>
 <label class="stgRow stgSw"><div><b>تكبير عناصر الواجهة</b><small>أزرار وبطاقات أكبر</small></div><input type="checkbox" onchange="document.body.classList.toggle('largeUI',this.checked);saveLocalSetting('largeUI',this.checked)"></label>
 <label class="stgRow stgSw"><div><b>تقليل الحركة</b><small>إيقاف التأثيرات المتحركة</small></div><input type="checkbox" onchange="document.body.classList.toggle('reduceMotion',this.checked);saveLocalSetting('reduceMotion',this.checked)"></label>
-<div class="stgRow"><div><b>لون التطبيق</b><small>اللون الرئيسي للأزرار والعناوين</small></div><select id="stgAccent" class="field stgSel"><option value="green">أخضر</option><option value="teal">فيروزي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="brown">بني</option><option value="rose">وردي داكن</option></select></div>
-<div class="stgRow stgCol"><div><b>لون مخصص</b><small>اختر أي لون تريده بنفسك</small></div><div style="display:flex;gap:8px;align-items:center"><input type="color" id="v107ColorIn" value="#1d624f" aria-label="اختيار اللون" style="width:48px;height:40px;border:0;background:none;padding:0"><input id="v107ColorHex" class="field" placeholder="#1d624f" maxlength="7" style="width:92px;direction:ltr"><button type="button" class="stgBtn" onclick="v107ResetColor()">افتراضي</button></div></div>
 <label class="stgRow stgSw"><div><b>الوضع الدافئ</b><small>ألوان أدفأ لتقليل إجهاد العين</small></div><input type="checkbox" id="stgWarm"></label>
 <label class="stgRow stgSw"><div><b>إيقاف حركات الواجهة</b><small>انتقالات أسرع وأخف</small></div><input type="checkbox" id="stgNoAnim"></label>
 <div class="stgRow"><div><b>استدارة البطاقات</b><small>شكل زوايا البطاقات</small></div><select id="stgRadius" class="field stgSel"><option value="s">حادة</option><option value="m">متوسطة</option><option value="l">دائرية</option></select></div>
@@ -10805,8 +10803,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
             st.id = 'v100Accent';
             document.head.appendChild(st);
         }
-        const c = ACCENTS[k] || '';
-        st.textContent = c ? `:root,body:not(.dark){--green:${c}}` : '';
+        st.textContent = '';  /* الألوان صارت من identity.js */
     }
     function applyAdkFont(v) { document.documentElement.style.setProperty('--adk-font', ({ s: '17px', m: '20px', l: '24px', xl: '28px' })[v] || '20px'); }
     function bindSel(id, key, def, cb) { const e = document.getElementById(id); if (!e)
@@ -12815,7 +12812,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 
 <link rel="stylesheet" href="app107.1f84abe846.css?h=9387e2ae84">
 <link rel="stylesheet" href="nova.a8cedecdf9.css?h=a8cedecdf9">
-<link rel="stylesheet" href="plus.94730487f9.css?h=34d7f5b380">
+<link rel="stylesheet" href="plus.94730487f9.css?h=34d7f5b380"><link rel="stylesheet" href="identity.css?h=c2fe74cf2f">
 <script src="adhan-config.6ae52d635c.js?h=faf2bc7356"></script>
 <script src="prayer.c5beb1abed.js?h=75e6aa4ced"></script>
 <script src="push-client.4214f64b48.js?h=320cb72679"></script><script src="pushprompt.0000000000.js?h=5ff1d44364"></script><script src="audio-manager.6c123ab5bd.js?h=6a49ac1d15"></script><script src="notifications.05589a9a61.js?h=19c9fdcd40"></script><script src="notification-settings.bc601aaa58.js?h=bc601aaa58"></script><script src="prayer-notifications.610021a76a.js?h=610021a76a"></script><script src="iqama-notifications.8e8180306f.js?h=8e8180306f"></script><script src="adhkar-notifications.a924207814.js?h=a924207814"></script><script src="backgrounds.a7c6d115bb.js?h=b6c10c7ad8"></script>
@@ -12835,9 +12832,9 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <script src="qibla.07d4df4660.js?h=07d4df4660"></script>
 <script src="app107.6c65c03db4.js?h=8b335ae5c5"></script>
 <script src="fuzzy.e42b2ec543.js?h=8b1f0dcc2e"></script><script src="seo.26f37a5ced.js?h=771a37e0b4" defer></script><script src="player-bar.1a69d47bc7.js?h=1a69d47bc7"></script><script src="assistant-kb.75f239c22f.js?h=be0c1ab844" defer></script><script src="perf120.037c390b1c.js?h=037c390b1c" defer></script><script src="kids-salah.2911d944ed.js?h=2911d944ed" defer></script><script src="repeat-plus.00f1fcf10d.js?h=00f1fcf10d" defer></script><script src="quran-test.a105d75e53.js?h=fb1bbaf640" defer></script><script src="whatsnew.562cec4c22.js?h=562cec4c22" defer></script><script src="nova.bb001b49ab.js?h=ec0069e65c" defer></script>
-<script src="theme-plus.a2c3129997.js?h=a2c3129997" defer></script>
+<script src="theme-plus.a2c3129997.js?h=fc8818c683" defer></script>
 <script src="mushaf-plus.c979ad5995.js?h=ffa99cc1a7" defer></script>
-<script src="ui-plus.3b0b586a3b.js?h=7d420ae92f" defer></script>
+<script src="identity.js?h=26f3895de6"></script><script src="ui-plus.3b0b586a3b.js?h=7d420ae92f" defer></script>
 <script src="site-control.bc98139727.js?h=9c20569342" defer></script>
 <script src="support.166ac2135b.js?h=75be9dab09" defer></script><script>/*v200PrimeIdle*/(function(){function go(){try{window.v200PrimeReaders&&window.v200PrimeReaders()}catch(e){}}window.addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})})})();</script></body>
 </html>
