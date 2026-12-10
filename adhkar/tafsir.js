@@ -8,7 +8,7 @@
   function api(path, q) {
     var u = P + '?p=' + encodeURIComponent(path); for (var k in q) u += '&' + k + '=' + encodeURIComponent(q[k]);
     /* text()+JSON.parse عمدًا: Response.json مرشَّح عامًّا ويحذف وسوم HTML؛ التعقيم هنا بقائمة سماح */
-    return fetch(u).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'fail'); return j.data; });
+    return fetch(u).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); }).then(function (j) { if (!j || !j.ok) { var er = new Error((j && j.error) || 'fail'); er.detail = j && j.detail; throw er; } return j.data; });
   }
   function chapters() {
     if (CH) return Promise.resolve(CH);
@@ -90,9 +90,10 @@
         else for (var v = 1; v <= c.n; v++) { if (!T[v] && v > 1) continue; var h = document.createElement('div'); h.className = 'tfH'; h.textContent = 'الآية ' + v; body.appendChild(h); body.appendChild(item(v)); }
         body.scrollTop = 0;
       });
-    }).catch(function () {
+    }).catch(function (e) {
       if (my !== tok) return;
-      body.innerHTML = '<div class="tfErr">تعذّر جلب التفسير الآن. تحقّق من الاتصال ثم أعد المحاولة.<br><button type="button" id="tfRetry">إعادة المحاولة</button></div>';
+      var up = e && /^upstream-(\d+)/.exec(e.message || ''), why = up ? 'مصدر التفسير (Quran Foundation) رفض الطلب (رمز ' + up[1] + ') — الأمر متعلق بصلاحيات الخدمة وليس بجهازك أو اتصالك.' : 'تعذّر جلب التفسير الآن. تحقّق من الاتصال ثم أعد المحاولة.';
+      body.innerHTML = '<div class="tfErr">' + why + '<br><button type="button" id="tfRetry">إعادة المحاولة</button></div>';
       $('tfRetry').onclick = render;
     });
   }

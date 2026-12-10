@@ -63,3 +63,10 @@ body.dark .mpIcL{color:#7DB3DC!important}body.dark .mpIcC{color:#D2A877!importan
 body.mkOff .mkb:not(.mkDemo){display:none}
 .mkTip{position:fixed;z-index:100001;max-width:min(300px,90vw);background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:12px;padding:9px 12px;font-size:.92rem;line-height:1.7;box-shadow:var(--shadow)}
 .mkSw{display:flex;gap:8px;align-items:center;margin:6px 0}.mkLeg{line-height:2.2}
+/* زر كتب التفسير تحت متابعة القراءة */
+.mpTafHome{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:transparent!important;color:var(--green)!important;border:1.5px solid var(--green)!important}
+.mpTafHome svg{flex:none}
+/* المواقع الفرعية: بطاقة المناسبة لا تُغطّى بالرأس الثابت */
+#home:has(> #stHero) > #occHome{margin-top:calc(76px + env(safe-area-inset-top))}
+/* المواقع الفرعية: بطاقة المناسبة لا تُغطّى بالرأس الثابت */
+#home:has(> #stHero) > #occHome{margin-top:calc(76px + env(safe-area-inset-top))}

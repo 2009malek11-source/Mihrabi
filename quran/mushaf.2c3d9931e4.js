@@ -58,6 +58,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             '<div class="mpHero"><div class="mpOrn" aria-hidden="true">﷽</div><h1>القرآن الكريم</h1><p>اختر المصحف الذي تريد قراءته</p></div>' +
             '<div class="mpEds" id="mpEds"></div>' +
             '<button class="mpContinue" id="mpContinue"></button>' +
+            '<button class="mpContinue mpTafHome" id="mpTafHome" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg> كتب التفسير</button>' +
             '<div class="mpWird" id="mpWird"></div>' +
             '</div>' +
             '<div class="mpRead">' +
@@ -85,6 +86,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         $('mpEds').innerHTML = '<button class="mpEd on" id="mpEdHafs"><span class="mpEdT">مصحف المدينة النبوية</span><span class="mpEdS">رواية حفص عن عاصم • ٦٠٤ صفحة</span></button>';
         $('mpEdHafs').onclick = function () { view('read'); go(cfg().page || 1); };
         $('mpContinue').onclick = $('mpEdHafs').onclick;
+        $('mpTafHome').onclick = function () { if (window.MushafTafsir) MushafTafsir.open('1:1'); };
         $('mpHomeBack').onclick = function () { show('home'); };
         $('mpBack').onclick = function () { if (document.body.classList.contains('mpReading')) { reading(false); return; } view('pick'); };
         $('mpBm').onclick = bmToggle; bmMark();
