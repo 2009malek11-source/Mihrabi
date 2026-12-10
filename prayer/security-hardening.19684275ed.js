@@ -31,6 +31,7 @@
             var url = ''; try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) { }
             var host = ''; try { host = new URL(url, location.href).hostname; } catch (e) { }
             var p = _fetch.apply(this, arguments);
+            if (/[?&]p=tafsirs(%2F|\/)/.test(url)) return p; /* نص التفسير يحوي وسوم HTML؛ tafsir.js يعقّمه بقائمة سماح صارمة */
             if (!host || host === location.hostname || !HOSTS.test(host)) return p;
             return p.then(function (r) {
                 var ct = (r.headers && r.headers.get && r.headers.get('content-type')) || '';

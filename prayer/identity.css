@@ -38,3 +38,15 @@ html.idCalm #v6Intro *{animation-duration:revert!important}
 .mpIcL{color:#2F6B9A!important}.mpIcC{color:#8A5A2B!important}.mpIcS{color:#2F7D5B!important}
 body.dark .mpIcL{color:#7DB3DC!important}body.dark .mpIcC{color:#D2A877!important}body.dark .mpIcS{color:#6CC49D!important}
 .idStar{color:#C59B27;vertical-align:-.12em;margin-inline-end:.2em}body.dark .idStar{color:#D9B34C}
+
+.mpIcT{color:#8E3B3B!important}body.dark .mpIcT{color:#D98C8C!important}
+.tfOv{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}.tfOv.show{display:flex}
+.tfBox{width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);border-radius:20px 20px 0 0;border:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.tfHd{display:flex;justify-content:space-between;align-items:center;gap:8px}.tfHd b{font-size:1.05rem}.tfHd button{font-size:1.6rem;line-height:1;border:0;background:transparent;color:inherit;width:40px;height:40px;cursor:pointer}
+.tfCtl{display:grid;gap:8px;margin:8px 0}.tfCtl select,.tfF input{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.tfF{display:flex;gap:8px}.tfF button,.tfNav button,.tfErr button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer;min-height:40px}
+.tfNav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tfNav button{flex:1}
+.tfBody{overflow:auto;flex:1;min-height:120px;line-height:2;font-size:1.05rem}
+.tfVerse{font-family:"KFGQPC Uthmanic Script HAFS","Amiri Quran",serif;font-size:1.35rem;line-height:2.1;color:var(--gold);margin-bottom:6px}
+.tfAy{color:var(--green);font-weight:600}.tfNote{color:var(--muted);font-size:.9rem}.tfH{margin-top:14px;font-weight:700;color:var(--green);border-top:1px solid var(--line);padding-top:8px}
+.tfLoad,.tfErr{padding:24px 8px;text-align:center;color:var(--muted)}.tfSrc{margin-top:8px;font-size:.8rem;color:var(--muted);text-align:center}
