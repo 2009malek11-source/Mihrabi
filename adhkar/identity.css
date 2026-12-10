@@ -70,3 +70,4 @@ body.mkOff .mkb:not(.mkDemo){display:none}
 #home:has(> #stHero) > #occHome{margin-top:calc(76px + env(safe-area-inset-top))}
 /* المواقع الفرعية: بطاقة المناسبة لا تُغطّى بالرأس الثابت */
 #home:has(> #stHero) > #occHome{margin-top:calc(76px + env(safe-area-inset-top))}
+.dlAllBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;border:1px dashed var(--gold,#C59B27);border-radius:14px}

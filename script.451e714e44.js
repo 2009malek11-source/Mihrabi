@@ -2309,7 +2309,36 @@
                 + (d ? '<button type="button" class="downloadBtn danger" onclick="event.stopPropagation();v106DelSurah(' + n + ')" aria-label="حذف التنزيل">' + ic('trash') + ' حذف</button>'
                     : '<button type="button" class="downloadBtn" onclick="event.stopPropagation();downloadSurah(' + n + ')">' + ic('download') + ' تحميل</button>') + '</div>';
         }
-        host.innerHTML = h || '<div class="notice">لا توجد سورة مطابقة.</div>';
+        var bar = '';
+        if (h && !q && currentReader.edition !== 'qf')
+            bar = '<div class="dlAllBar" id="dlAllBar"><button type="button" class="downloadBtn" id="dlAllBtn" onclick="v108DownloadAll()">' + ic('download') + ' تحميل الكل</button><span class="mini" id="dlAllSt">تحميل كل سور هذا القارئ للاستماع بلا إنترنت</span></div>';
+        host.innerHTML = bar + (h || '<div class="notice">لا توجد سورة مطابقة.</div>');
+    };
+    var DLALL = { run: false };
+    window.v108DownloadAll = async function () {
+        var st = $('dlAllSt'), btn = $('dlAllBtn');
+        if (DLALL.run) { DLALL.run = false; if (st) st.textContent = 'جارٍ الإيقاف بعد السورة الحالية…'; return; }
+        if (!currentReader || currentReader.edition === 'qf') return;
+        if (!navigator.onLine) { if (st) st.textContent = 'لا يوجد اتصال بالإنترنت الآن.'; return; }
+        var rd = currentReader, avail = rd.surahList && rd.surahList.length ? rd.surahList : all114;
+        var todo = avail.filter(function (n) { return !DL.has(dlKey(rd.id, n)); });
+        if (!todo.length) { if (st) st.textContent = 'كل السور محمّلة مسبقًا.'; return; }
+        if (!confirm('سيتم تحميل ' + todo.length + ' سورة بالتتابع من مصدرها مباشرة، وقد تستهلك مئات الميغابايت من باقة الإنترنت ومساحة الجهاز. هل تريد المتابعة؟')) return;
+        DLALL.run = true; if (btn) btn.innerHTML = ic('trash') + ' إيقاف';
+        var done = 0, fail = 0;
+        for (var i = 0; i < todo.length && DLALL.run; i++) {
+            if (currentReader !== rd) break;
+            var n = todo[i], el = $('dlAllSt');
+            if (el) el.textContent = 'جارٍ تحميل ' + (S[n - 1] || n) + ' (' + (i + 1) + ' من ' + todo.length + ')';
+            try { await Promise.resolve(window.downloadSurah(n)); } catch (e) { }
+            var t0 = Date.now();
+            while (!DL.has(dlKey(rd.id, n)) && DLALL.run && Date.now() - t0 < 240000) await new Promise(function (r) { setTimeout(r, 250); });
+            if (DL.has(dlKey(rd.id, n))) done++; else { fail++; if (fail >= 3) break; }
+        }
+        var was = DLALL.run; DLALL.run = false;
+        var el2 = $('dlAllSt'), b2 = $('dlAllBtn');
+        if (el2) el2.textContent = 'تم تحميل ' + done + ' سورة' + (fail ? ' — تعذّر ' + fail + (fail >= 3 ? ' (توقف لتكرار الفشل، تحقق من الاتصال)' : '') : '') + (was ? '' : ' — أُوقف');
+        if (b2) b2.innerHTML = ic('download') + ' تحميل الكل';
     };
     function decorateProfile() {
         var p = $('readerProfile');
