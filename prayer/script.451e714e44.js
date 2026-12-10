@@ -2126,7 +2126,7 @@
     }
     function finalize(list) {
         var nk = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
-        var all = list.concat(window.__QFR || []); /* قرّاء Quran Foundation يبقون عند كل إعادة بناء للقائمة */
+        var all = list.concat(window.__QFR || [], window.__W2Q || []); /* قرّاء Quran Foundation يبقون عند كل إعادة بناء للقائمة */
         all.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar') || String(a.rewaya).localeCompare(String(b.rewaya), 'ar'); });
         RECITERS.splice.apply(RECITERS, [0, RECITERS.length].concat(all));
         try { relinkCurrentReader(); } catch (e) { }
@@ -2310,7 +2310,7 @@
                     : '<button type="button" class="downloadBtn" onclick="event.stopPropagation();downloadSurah(' + n + ')">' + ic('download') + ' تحميل</button>') + '</div>';
         }
         var bar = '';
-        if (h && !q && currentReader.edition !== 'qf')
+        if (h && !q && currentReader.edition !== 'qf' && currentReader.edition !== 'w2q')
             bar = '<div class="dlAllBar" id="dlAllBar"><button type="button" class="downloadBtn" id="dlAllBtn" onclick="v108DownloadAll()">' + ic('download') + ' تحميل الكل</button><span class="mini" id="dlAllSt">تحميل كل سور هذا القارئ للاستماع بلا إنترنت</span></div>';
         host.innerHTML = bar + (h || '<div class="notice">لا توجد سورة مطابقة.</div>');
     };
@@ -2318,7 +2318,7 @@
     window.v108DownloadAll = async function () {
         var st = $('dlAllSt'), btn = $('dlAllBtn');
         if (DLALL.run) { DLALL.run = false; if (st) st.textContent = 'جارٍ الإيقاف بعد السورة الحالية…'; return; }
-        if (!currentReader || currentReader.edition === 'qf') return;
+        if (!currentReader || currentReader.edition === 'qf' || currentReader.edition === 'w2q') return;
         if (!navigator.onLine) { if (st) st.textContent = 'لا يوجد اتصال بالإنترنت الآن.'; return; }
         var rd = currentReader, avail = rd.surahList && rd.surahList.length ? rd.surahList : all114;
         var todo = avail.filter(function (n) { return !DL.has(dlKey(rd.id, n)); });
