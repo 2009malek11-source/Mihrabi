@@ -31,3 +31,10 @@ html.idCalm #v6Intro *{animation-duration:revert!important}
 .idHex input[type=text]{width:110px;direction:ltr;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px}
 .idHex input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px}
 .idHex .bad{border-color:#b3261e}
+
+/* أزرار الآية: أيقونات SVG صغيرة بألوان هادئة (التكرار يبقى كما هو) */
+.mpSheet button.mpIc{min-height:0;width:38px;height:38px;padding:0;display:inline-grid;place-items:center;border-radius:11px;border:1px solid currentColor!important;background:color-mix(in srgb,currentColor 12%,var(--card))!important;box-shadow:none!important}
+.mpSheet button.mpIc svg{display:block;width:18px!important;height:18px!important;min-width:18px}
+.mpIcL{color:#2F6B9A!important}.mpIcC{color:#8A5A2B!important}.mpIcS{color:#2F7D5B!important}
+body.dark .mpIcL{color:#7DB3DC!important}body.dark .mpIcC{color:#D2A877!important}body.dark .mpIcS{color:#6CC49D!important}
+.idStar{color:#C59B27;vertical-align:-.12em;margin-inline-end:.2em}body.dark .idStar{color:#D9B34C}
