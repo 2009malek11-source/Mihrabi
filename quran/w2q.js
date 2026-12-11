@@ -15,10 +15,10 @@
     }
     var nk = function (t) { return String(t || '').replace(/[ً-ْـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
     function list() {
-        var c = lsGet('mihrabi-w2q:list'); if (c) return Promise.resolve(c);
+        var c = lsGet('mihrabi-w2q:list2'); if (c) return Promise.resolve(c);
         var out = [];
         function pg(p) { return call('/reciters?page=' + p + '&pageSize=100').then(function (j) { out = out.concat(j.data || []); var t = j.pagination || {}; return p < (t.totalPages || 1) && p < 10 ? pg(p + 1) : out; }); }
-        return pg(1).then(function (a) { var ly = a.filter(function (r) { return r.countryCode === 'LY'; }).map(function (r) { return { slug: r.slug, nameAr: r.nameAr, nameEn: r.nameEn, pageUrl: r.pageUrl }; }); lsSet('mihrabi-w2q:list', ly); return ly; });
+        return pg(1).then(function (a) { var ly = a.map(function (r) { return { slug: r.slug, nameAr: r.nameAr, nameEn: r.nameEn, pageUrl: r.pageUrl, cc: r.countryCode }; }); lsSet('mihrabi-w2q:list2', ly); return ly; });
     }
     function detail(slug) {
         var c = lsGet('mihrabi-w2q:d:' + slug); if (c) return Promise.resolve(c);
@@ -37,7 +37,10 @@
         if (typeof RECITERS === 'undefined' || !Array.isArray(RECITERS)) return;
         list().then(function (ly) {
             var have = {}; RECITERS.forEach(function (r) { if (r.edition !== 'w2q') have[nk(r.name)] = 1; });
-            var todo = ly.filter(function (r) { return !have[nk(r.nameAr)]; }), i = 0, added = [];
+            var fresh = ly.filter(function (r) { return !have[nk(r.nameAr)]; }), todo = fresh.filter(function (r) { return r.cc === 'LY'; }), i = 0, added = [];
+            var all114 = []; for (var q = 1; q <= 114; q++) all114.push(q);
+            var eager = {}; todo.forEach(function (r) { eager[r.slug] = 1; });
+            fresh.forEach(function (r) { if (!eager[r.slug]) added.push({ id: 'w2q-' + r.slug + '-lazy', name: r.nameAr, rewaya: 'تُحدَّد عند فتح القارئ', edition: 'w2q', w2q: { slug: r.slug, pageUrl: r.pageUrl, lazy: true }, srcName: SRC, surahList: all114, search: [r.nameAr, r.nameEn] }); });
             function next() {
                 if (i >= todo.length) { if (added.length) { window.__W2Q = (window.__W2Q || []).concat(added); added.forEach(function (r) { RECITERS.push(r); }); try { loadReciterCards((document.getElementById('readerSearch') || {}).value || ''); } catch (e) { } } return; }
                 var rc = todo[i++];
@@ -79,7 +82,7 @@
         var _efr = window.ensureAudioUrlForReader; window.ensureAudioUrlForReader = async function (r, num) { if (isW(r)) { r._resolvedUrls = r._resolvedUrls || {}; if (!r._resolvedUrls[num]) { var a = await audioFor(r, num); r._resolvedUrls[num] = a.url; } return r._resolvedUrls[num]; } return _efr.apply(this, arguments); };
         var _ds = window.downloadSurah; window.downloadSurah = function (n) { if (isW(currentReader)) { try { window.showToast ? showToast('تلاوات Way2Quran للبثّ المباشر فقط، ولا يُسمح بتحميلها.') : alert('تلاوات Way2Quran للبثّ المباشر فقط، ولا يُسمح بتحميلها.'); } catch (e) { } return; } return _ds.apply(this, arguments); };
         var _rs = window.renderSongs; window.renderSongs = function () { var r = _rs.apply(this, arguments); if (isW(currentReader)) document.querySelectorAll('#songList [onclick*="downloadSurah"]').forEach(function (b) { b.remove(); }); return r; };
-        var _or = window.openReader; window.openReader = async function () { var r = await _or.apply(this, arguments); try { showCredit(currentReader); } catch (e) { } return r; };
+        var _or = window.openReader; window.openReader = async function (i) { var rd = RECITERS[i]; if (rd && rd.edition === 'w2q' && rd.w2q.lazy) { try { var d = await detail(rd.w2q.slug), bl = build({ slug: rd.w2q.slug, nameAr: rd.name, nameEn: (rd.search || [])[1], pageUrl: rd.w2q.pageUrl }, d); if (bl.length) { Object.assign(rd, bl[0]); bl.slice(1).forEach(function (x) { RECITERS.push(x); (window.__W2Q = window.__W2Q || []).push(x); }); } else { rd.rewaya = 'غير متاحة حاليًا'; rd.surahList = []; } rd.w2q.lazy = false; } catch (e) { } } var r = await _or.apply(this, arguments); try { showCredit(currentReader); } catch (e) { } return r; };
         return true;
     }
     var n = 0, iv = setInterval(function () { if (hook() || ++n > 60) { clearInterval(iv); if (n <= 60) (window.requestIdleCallback || function (f) { setTimeout(f, 3500); })(function () { setTimeout(boot, 2500); }, { timeout: 9000 }); } }, 250);
