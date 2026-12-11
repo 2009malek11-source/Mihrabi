@@ -1612,8 +1612,10 @@
         mkPage('install', 'تثبيت التطبيق والمشاركة', 'ثبّته كتطبيق مستقل وشاركه بسهولة', body);
         var img = $('vQrImg');
         var qv = '?r=' + Math.floor(Date.now() / 600000), QRD = 'data:image/png;base64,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';
-        img.src = QRD; /* الرمز مضمَّن في الكود فلا يعتمد ظهوره على رفع ملف qr.png */
-        $('vQrDl').href = QRD; $('vQrMissing').hidden = true;
+        /* الرمز الجديد المصمَّم (qr-main.png) من المجلد الحالي أو الأب، وإن تعذّر فالرمز المضمَّن */
+        var qrTry = ['qr-main.png', '../qr-main.png'], qrI = 0;
+        img.onerror = function () { qrI++; if (qrI < qrTry.length) { img.src = qrTry[qrI]; $('vQrDl').href = qrTry[qrI]; } else { img.onerror = null; img.src = QRD; $('vQrDl').href = QRD; } };
+        img.src = qrTry[0]; $('vQrDl').href = qrTry[0]; $('vQrMissing').hidden = true;
         var url = appUrl(), enc = encodeURIComponent;
         $('vSocial').innerHTML = [['واتساب', 'https://wa.me/?text=' + enc(SHARE_TXT + ' ' + url)], ['تليجرام', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(SHARE_TXT)], ['فيسبوك', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)], ['X', 'https://twitter.com/intent/tweet?text=' + enc(SHARE_TXT) + '&url=' + enc(url)]]
             .map(function (x) { return '<a class="vSoc" href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '</a>'; }).join('');
@@ -2430,7 +2432,23 @@
         (window.requestIdleCallback || function (f) { setTimeout(f, 3000); })(function () { setTimeout(go, 1500); }, { timeout: 8000 });
     })();
     var _lrc = window.loadReciterCards;
-    window.loadReciterCards = function () { var r = _lrc.apply(this, arguments); decorateCards(); return r; };
+    /* رسم بطاقات القرّاء على دفعات: أول دفعة صغيرة تظهر فورًا ثم يُكمَل الباقي أثناء الخمول (القائمة صارت طويلة) */
+    var LRC = 0;
+    window.loadReciterCards = function (q) {
+        var host = $('readerList'); if (!host) return _lrc.apply(this, arguments);
+        var query = String(q || '').trim().toLowerCase(), tok = ++LRC;
+        var items = RECITERS.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return readerMatchesFilter(o.r) && (!query || MSH(o.r.name, query) || (o.r.search || []).some(function (x) { return MSH(x, query); })); });
+        var card = function (o) { var fav = isFavReader(o.r); return '<div class="reader" data-reciter-index="' + o.i + '" onclick="openReader(' + o.i + ')"><div class="readerTop"><button class="favBtn ' + (fav ? 'active' : '') + '" onclick="event.stopPropagation();toggleFavReader(' + o.i + ')">' + (fav ? '★ مفضل' : '☆ مفضل') + '</button></div><b>' + xSafe(o.r.name) + '</b><small>' + xSafe(o.r.rewaya) + ' • ' + o.r.surahList.length + ' سورة</small></div>'; };
+        if (!items.length) { host.innerHTML = '<div class="favEmpty" style="grid-column:1/-1">لا يوجد قارئ/رواية مطابقة.</div>'; decorateCards(); return; }
+        host.innerHTML = items.slice(0, 40).map(card).join(''); decorateCards();
+        var pos = 40;
+        (function more() {
+            if (tok !== LRC || pos >= items.length) return;
+            var h = ''; for (var k = 0; k < 60 && pos < items.length; k++, pos++) h += card(items[pos]);
+            host.insertAdjacentHTML('beforeend', h); decorateCards();
+            setTimeout(more, 40);
+        })();
+    };
     var _or = window.openReader;
     window.openReader = async function () { var r = await _or.apply(this, arguments); decorateProfile(); return r; };
     var _ps = window.playSurah;

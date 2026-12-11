@@ -143,10 +143,11 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         pg.addEventListener('click', function (e) {
             if (!document.body.classList.contains('mpReading'))
                 return;
-            if (e.target.closest('.w'))
-                return;
-            document.body.classList.toggle('mpShowBars');
+            if (e.target.closest('.w')) { barsShow(); return; }
+            barsShow();
         });
+        ['mpOv'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('click', function () { barsShow(); }, true); });
+        var tb = document.querySelector('#mushaf107 .mpTopBar'); if (tb) tb.addEventListener('click', function () { barsShow(); }, true);
         pg.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
         pg.addEventListener('touchend', function (e) { if (sx === null)
             return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) {
@@ -328,7 +329,16 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         }); });
     }
     function surahName(id) { var c = chapters && chapters.chapters[id - 1]; return c ? c.name_arabic : ''; }
+    /* الأزرار مخفية في وضع ملء الشاشة؛ تظهر عند اللمس 6 ثوانٍ ثم تختفي، وكل لمسة جديدة تُظهرها 6 ثوانٍ أخرى */
+    var barsT = 0;
+    function barsShow() {
+        if (!document.body.classList.contains('mpReading')) return;
+        document.body.classList.add('mpShowBars');
+        clearTimeout(barsT);
+        barsT = setTimeout(function () { document.body.classList.remove('mpShowBars'); }, 6000);
+    }
     function reading(on, fromFs) {
+        clearTimeout(barsT);
         document.body.classList.toggle('mpReading', on);
         document.body.classList.remove('mpShowBars');
         if (on) {
@@ -427,7 +437,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         html += '<p class="mpTxtP mpSurahP">';
         ays.forEach(function (a, i) {
             var an = i + 1, pg = +a.page || 0;
-            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + esc(stripBsm(a.text, sn, an)) + ' <span class="mpEnd" aria-hidden="true">﴿' + arNum(an) + '﴾</span></span> ';
+            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + esc(stripBsm(a.text, sn, an)) + ' <span class="mpEnd" aria-hidden="true" data-n="﴿' + arNum(an) + '﴾"></span></span> ';
         });
         html += '</p>';
         var prev = sn > 1 ? '<button type="button" id="mpSurPrev">◀ ' + esc(surahName(sn - 1)) + '</button>' : '<span></span>';
@@ -563,7 +573,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         document.querySelectorAll('#mpLines .w[data-vk="' + vk + '"]').forEach(function (w) { w.classList.add('hl'); });
         var p = vk.split(':');
         $('mpSheetT').textContent = 'سورة ' + surahName(+p[0]) + ' — آية ' + p[1];
-        $('mpSheet').classList.add('show');
+        $('mpSheet').classList.add('show'); barsShow();
         $('mpPlay').onclick = function () { playAyah(+p[0], +p[1]); };
         $('mpTaf').onclick = function () { if (window.MushafTafsir) MushafTafsir.open(vk); };
         $('mpCopy').onclick = function () { if (window.MushafPlus) MushafPlus.copy(vk); };

@@ -11,8 +11,20 @@
     root.style.setProperty('--idp', c.p); root.style.setProperty('--idpd', lighten(c.p));
     if (c.a && OK.test(c.a)) { root.style.setProperty('--ida', c.a); root.style.setProperty('--idad', lighten(c.a)); } else { root.style.removeProperty('--ida'); root.style.removeProperty('--idad'); }
   }
+  /* يحوّل اللون الأساسي إلى درجة/كثافة تتبعها كل أسطح الواجهة المبنية بـ hsl(var(--ah)) (الهيرو والبطاقات والتنقل) */
+  function hueOf(hex) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+    if (d) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); if (mx === r) h = (g - b) / d + (g < b ? 6 : 0); else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; }
+    return { h: h, s: s };
+  }
+  function surf(hex) {
+    if (!hex || !OK.test(hex)) { root.style.removeProperty('--ah'); root.style.removeProperty('--as'); return; }
+    var c = hueOf(hex); root.style.setProperty('--ah', c.h.toFixed(1)); root.style.setProperty('--as', Math.max(.25, Math.min(1.7, c.s / .55)).toFixed(3));
+  }
   function apply(p) {
-    if (p === 'custom') { var c; try { c = JSON.parse(ls(KC) || 'null'); } catch (e) { } if (c && OK.test(c.p)) { setCustom(c); root.setAttribute('data-pal', 'custom'); return; } p = 'default'; }
+    if (p === 'custom') { var c; try { c = JSON.parse(ls(KC) || 'null'); } catch (e) { } if (c && OK.test(c.p)) { setCustom(c); surf(c.p); root.setAttribute('data-pal', 'custom'); return; } p = 'default'; }
+    var hit = PALS.filter(function (x) { return x[0] === p; })[0];
+    surf(p && p !== 'default' && hit ? hit[2] : '');
     root.setAttribute('data-pal', p || 'default');
   }
   function motion(v) { root.classList.toggle('idCalm', v === 'calm'); }

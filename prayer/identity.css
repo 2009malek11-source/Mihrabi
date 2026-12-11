@@ -72,3 +72,17 @@ body.mkOff .mkb:not(.mkDemo){display:none}
 #home:has(> #stHero) > #occHome{margin-top:calc(76px + env(safe-area-inset-top))}
 .dlAllBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;border:1px dashed var(--gold,#C59B27);border-radius:14px}
 .w2qN::after{content:attr(data-t);direction:ltr;unicode-bidi:isolate}
+/* رقم نهاية الآية يُرسم بمحتوى CSS حتى لا يتأثر بأي معالجة نصية للأرقام */
+.mpEnd::after{content:attr(data-n);unicode-bidi:isolate;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic','Scheherazade New',Tahoma,system-ui,sans-serif;font-variant-numeric:normal;font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0,'calt' 0,'rlig' 0,'ccmp' 0,'locl' 0,'ss01' 0,'ss02' 0;font-synthesis:none}
+
+/* ملء الشاشة في المصحف: لا أزرار إلا عند اللمس (6 ثوانٍ) */
+body.mpReading #mushaf107 .mpTopBar,body.mpReading #mpOv,body.mpReading #mpAuto{opacity:0;pointer-events:none;transform:translateY(0);transition:opacity .25s ease}
+body.mpReading.mpShowBars #mushaf107 .mpTopBar,body.mpReading.mpShowBars #mpOv,body.mpReading.mpShowBars #mpAuto{opacity:1;pointer-events:auto}
+body.mpReading #mpOv{display:flex!important}
+body.mpReading .mpSheet{z-index:98600;bottom:calc(72px + env(safe-area-inset-bottom))}
+
+/* أسطح كانت بألوان ثابتة: تتبع الآن لون التطبيق من الإعدادات (--ah/--as؛ الافتراضي يطابق الأخضر الحالي) */
+#occHome .occC{background:linear-gradient(160deg,hsl(var(--ah,166) min(100%,calc(66% * var(--as,1))) 18%),hsl(var(--ah,166) min(100%,calc(56% * var(--as,1))) 26%))!important}
+button.stPjOpen{background:linear-gradient(160deg,hsl(var(--ah,163) min(100%,calc(74% * var(--as,1))) 20%),hsl(var(--ah,163) min(100%,calc(70% * var(--as,1))) 13%))!important}
+body:not(.dark) .nvCard.nvVerse,body:not(.dark) #nvPray.nvCard{background:linear-gradient(hsla(var(--ah,163) min(100%,calc(55% * var(--as,1))) 96%/.95),hsla(var(--ah,163) min(100%,calc(45% * var(--as,1))) 89%/.93))!important}
+body:not(.dark) #nvMore,body:not(.dark) #nvNotif{background:linear-gradient(hsl(var(--ah,163) min(100%,calc(55% * var(--as,1))) 97%),hsl(var(--ah,163) min(100%,calc(45% * var(--as,1))) 90%))!important}
