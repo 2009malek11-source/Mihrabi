@@ -104,8 +104,9 @@
         quiz: '<rect x="12" y="9" width="40" height="48" rx="6" fill="url(#G)" stroke="#fff3c9" stroke-width="1.8"/><rect x="24" y="5" width="16" height="9" rx="3" fill="#0f4a3a" stroke="#fff3c9" stroke-width="1.6"/><path d="M19 25l3 3 5-6M19 38l3 3 5-6" stroke="#0f4a3a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 26h14M32 39h14" stroke="#0f4a3a" stroke-width="2.6" stroke-linecap="round"/><path d="M19 50h26" stroke="#8a5d17" stroke-width="2" stroke-linecap="round" opacity=".6"/>',
         dua: '<path d="M32 10c1.4 7 4 10 10 12-6 2-8.6 5-10 12-1.4-7-4-10-10-12 6-2 8.6-5 10-12z" fill="url(#G)" stroke="#fff3c9" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 40c3-2 7-1.4 10 1.6l8 8c1.4 1.4 3.4 2 6 2s4.6-.6 6-2l8-8c3-3 7-3.6 10-1.6-1 8-8 17-24 17S9 48 8 40z" fill="url(#G)" stroke="#fff3c9" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 52c-4 0-6-1-8-3M32 52c4 0 6-1 8-3" stroke="#8a5d17" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/>'
     };
+    var nvGc = 0;
     function img(n) {
-        var id = 'nvG' + n;
+        var id = 'nvG' + n + '_' + (++nvGc);
         return '<svg class="nvPic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".55" stop-color="#f0c25a"/><stop offset="1" stop-color="#c8902f"/></linearGradient></defs>' + (PIC[n] || '').replace(/url\(#G\)/g, 'url(#' + id + ')') + '</svg>';
     }
 

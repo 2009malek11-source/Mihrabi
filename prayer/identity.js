@@ -63,3 +63,16 @@
   new MutationObserver(mount).observe(document.documentElement, { childList: true, subtree: true });
   window.mihrabiIdentity = { apply: apply, mount: mount };
 })();
+
+/* سلاسة فتح الأقسام: رسم محتوى القسم الثقيل يُؤجَّل إلى ما بعد ظهور الصفحة (إطار واحد) بدل أن يحجب أول رسم */
+(function () {
+  var NAMES = ['renderRuqyah', 'renderKhatmah', 'loadHadith', 'initChildren', 'initModes', 'initManasik', 'renderDaily', 'initAdhkarV27', 'initNearbyMosques', 'initRepeatAyah'];
+  function wrap() {
+    NAMES.forEach(function (n) {
+      var f = window[n]; if (typeof f !== 'function' || f.__defer) return;
+      var w = function () { var a = arguments, self = this; requestAnimationFrame(function () { setTimeout(function () { try { f.apply(self, a); } catch (e) { } }, 0); }); };
+      w.__defer = 1; window[n] = w;
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(wrap, 400); else window.addEventListener('load', function () { setTimeout(wrap, 400); });
+})();

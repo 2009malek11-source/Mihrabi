@@ -111,7 +111,7 @@
     function round2(x) { return Math.round(x * 100) / 100; }
     function evs() { try {
         var P = window.v107Prayer, now = Date.now(), list = P && P.events ? P.events() : [];
-        return list.filter(function (e) { return e && e.t > now - 600000 && e.t < now + 3.2 * 864e5; }).slice(0, 80).map(function (e) { return { t: e.t, kind: e.kind, key: e.key, title: String(e.title || '').slice(0, 80), body: String(e.body || '').slice(0, 160), tag: e.tag, adhan: !!e.adhan }; });
+        return list.filter(function (e) { return e && e.t > now - 600000 && e.t < now + 7 * 864e5; }).slice(0, 80).map(function (e) { return { t: e.t, kind: e.kind, key: e.key, title: String(e.title || '').slice(0, 80), body: String(e.body || '').slice(0, 160), tag: e.tag, adhan: !!e.adhan }; });
     }
     catch (e) { return []; } }
     function collect() {

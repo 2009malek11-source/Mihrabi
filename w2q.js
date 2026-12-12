@@ -46,8 +46,9 @@
                 var rc = todo[i++];
                 detail(rc.slug).then(function (d) { build(rc, d).forEach(function (r) { added.push(r); }); }).catch(function (e) { if (e && e.message === 'w2q_limit') { i = todo.length; } }).then(next);
             }
+            window.__w2qState = 'ok:' + fresh.length;
             next();
-        }).catch(function () { });
+        }).catch(function (e) { window.__w2qState = 'err:' + ((e && e.message) || 'w2q'); if (!boot.retried && !(e && e.message === 'w2q_limit')) { boot.retried = 1; setTimeout(boot, 30000); } });
     }
     /* ---- التشغيل: رابط الصوت من الواجهة نفسها (حقل url) ولا نخمّنه ---- */
     var isW = function (r) { return r && r.edition === 'w2q'; };

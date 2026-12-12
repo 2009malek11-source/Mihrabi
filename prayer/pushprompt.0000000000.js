@@ -51,35 +51,55 @@
         P.enable = async function (force) {
             var st = null; try { st = await P.status(); } catch (e) { }
             if (st && st.code === 'ios-install') { sheet('ios'); return false; }
-            if (!force && st && st.code === 'off' && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-                sheet('ask', function () { orig.call(P, true); }); return false;
-            }
-            return orig.call(P);
+            var r = await orig.call(P, true); try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') { var o = rd(); o.done = 1; wr(o); } } catch (e) { } return r;
         };
         return true;
     }
+    /* بطاقة صغيرة داخل الرئيسية (تحت الصورة وفوق الأعمال المستحبة) بدل نافذة عائمة؛ تظهر مرة واحدة، ولا تعود إن فُعِّلت الإشعارات أو إن أُغلقت إلا بعد أسبوعين */
+    var pending = false;
+    function userOff() { try { return localStorage.getItem('muslim-notif-off') === '1'; } catch (e) { return false; } }
+    function cardCss() {
+        if (document.getElementById('mPPcardCss')) return;
+        var s = document.createElement('style'); s.id = 'mPPcardCss';
+        s.textContent = '#mPPcard{display:flex;align-items:center;gap:10px;margin:10px 14px;padding:10px 12px;border-radius:16px;background:var(--card,#10241d);color:var(--text,#f4f1e6);border:1px solid rgba(217,180,90,.35);direction:rtl;position:relative;z-index:1}#mPPcard .tx{flex:1;font-size:13.5px;line-height:1.6}#mPPcard .go{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;background:var(--gold,#d9b45a);color:#1b1608;cursor:pointer}#mPPcard .no{border:0;background:transparent;color:inherit;opacity:.7;font-size:18px;padding:6px 8px;cursor:pointer}';
+        document.head.appendChild(s);
+    }
+    function tryMount() {
+        if (!pending) return;
+        var home = document.getElementById('home'); if (!home || !home.classList.contains('active') || document.getElementById('mPPcard')) return;
+        if (document.getElementById('v6Intro') || document.getElementById('wnCard') || document.getElementById('mPP')) { setTimeout(tryMount, 4000); return; }
+        var anchor = document.getElementById('occHome') || home.querySelector('.menu'); if (!anchor || !anchor.parentNode) return;
+        pending = false; cardCss();
+        var c = document.createElement('div'); c.id = 'mPPcard'; c.setAttribute('role', 'region'); c.setAttribute('aria-label', 'تفعيل الإشعارات');
+        c.innerHTML = '<span aria-hidden="true">🔔</span><span class="tx">فعّل الإشعارات ليصلك تنبيه كل صلاة والأعمال المستحبة في وقتها.</span><button type="button" class="go">تفعيل</button><button type="button" class="no" aria-label="لاحقًا">✕</button>';
+        anchor.parentNode.insertBefore(c, anchor);
+        var o = rd(); o.later = Date.now(); wr(o);   /* تُحتسب مرة واحدة حتى لو تجاهلها المستخدم */
+        c.querySelector('.go').onclick = function () { c.remove(); try { window.v115Push.enable(); } catch (e) { } };
+        c.querySelector('.no').onclick = function () { c.remove(); };
+    }
     function soft() {
-        var P = window.v115Push; if (!P) return;
-        var o = rd(); if (o.later && Date.now() - o.later < 864e5) return;
-        if (document.getElementById('v6Intro') || document.getElementById('mPP')) { setTimeout(soft, 3000); return; }
+        var P = window.v115Push; if (!P || !window.Notification) return;
+        var o = rd(); if (o.done || userOff()) return;
+        if (Notification.permission === 'granted') { o.done = 1; wr(o); return; }
+        if (Notification.permission !== 'default') return;
+        if (o.later && Date.now() - o.later < 14 * 864e5) return;
         P.status().then(function (s) {
-            if (!s) return;
-            if (s.code === 'needs-sync' && Notification.permission === 'granted') { try { P.enable(true); } catch (e) { } return; }   /* الإذن ممنوح لكن الاشتراك غير مسجّل: نسجّله بصمت */
-            if (s.code === 'off' && Notification.permission === 'default') sheet('ask', function () { P.enable(true); });
+            if (s && s.code === 'off') { pending = true; tryMount(); }
         }).catch(function () { });
     }
     var n = 0, t = setInterval(function () { if (install() || ++n > 40) { clearInterval(t); } }, 250);
     /* لا نافذة عند الدخول: يُعرض طلب الإشعارات عند فتح «مواقيت الصلاة» أو بعد 3 دقائق من الاستخدام.
        (الاشتراك الممنوح مسبقًا يُزامَن بصمت فورًا كي تصل إشعارات الأذان والإقامة دون أي نافذة) */
-    function silentSync() { var P = window.v115Push; if (!P || !window.Notification || Notification.permission !== 'granted') return; P.status().then(function (s) { if (s && s.code === 'needs-sync') { try { P.enable(true); } catch (e) { } } }).catch(function () { }); }
+    function silentSync() { var P = window.v115Push; if (!P || !window.Notification || Notification.permission !== 'granted' || userOff()) return; var o = rd(); if (!o.done) { o.done = 1; wr(o); } P.status().then(function (s) { if (s && (s.code === 'needs-sync' || s.code === 'off')) { try { P.enable(true); } catch (e) { } } }).catch(function () { }); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(silentSync, 1500); });
     setTimeout(silentSync, 6000);
     var asked = false;
     function askOnce() { if (asked) return; asked = true; soft(); }
-    setTimeout(function () { if (!document.hidden) askOnce(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(askOnce, 20000); } }); }, 180000);
+    setTimeout(function () { if (!document.hidden) askOnce(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(askOnce, 20000); } }); }, 12000);
     (function hook() {
         if (typeof window.show !== 'function') return setTimeout(hook, 500);
         if (window.show.__mPP) return;
-        var o = window.show; var w = function (id) { var r = o.apply(this, arguments); try { if (/^(prayer|prayers|adhan|notif)/i.test(String(id || ''))) setTimeout(askOnce, 1500); } catch (e) { } return r; };
+        var o = window.show; var w = function (id) { var r = o.apply(this, arguments); try { if (/^(prayer|prayers|adhan|notif)/i.test(String(id || ''))) setTimeout(askOnce, 1500); if (id === 'home') setTimeout(tryMount, 600); } catch (e) { } return r; };
         w.__mPP = 1; for (var k in o) { try { w[k] = o[k]; } catch (e) { } } window.show = w;
     })();
     /* فتح قسم الدعم من إشعار «اشتقنا إليك» (?open=support أو رسالة من الـSW) */
