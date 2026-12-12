@@ -86,3 +86,7 @@ body.mpReading .mpSheet{z-index:98600;bottom:calc(72px + env(safe-area-inset-bot
 button.stPjOpen{background:linear-gradient(160deg,hsl(var(--ah,163) min(100%,calc(74% * var(--as,1))) 20%),hsl(var(--ah,163) min(100%,calc(70% * var(--as,1))) 13%))!important}
 body:not(.dark) .nvCard.nvVerse,body:not(.dark) #nvPray.nvCard{background:linear-gradient(hsla(var(--ah,163) min(100%,calc(55% * var(--as,1))) 96%/.95),hsla(var(--ah,163) min(100%,calc(45% * var(--as,1))) 89%/.93))!important}
 body:not(.dark) #nvMore,body:not(.dark) #nvNotif{background:linear-gradient(hsl(var(--ah,163) min(100%,calc(55% * var(--as,1))) 97%),hsl(var(--ah,163) min(100%,calc(45% * var(--as,1))) 90%))!important}
+
+/* ألوان لفظ الجلالة وربّ */
+#mushaf107 .mpDiv{color:#c0281c}
+body.dark #mushaf107 .mpDiv{color:#ff7468}

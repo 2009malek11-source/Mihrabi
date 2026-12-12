@@ -414,6 +414,17 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         j = +k; }); return j; }
     function arNum(x) { try { return Number(x).toLocaleString('ar-EG', { useGrouping: false }); } catch (e) { return String(x); } }
     var BSM = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+    /* تلوين لفظ الجلالة و«ربّ» بالأحمر (تنسيق بصري فقط على نص المصحف المعروض؛ يمكن إيقافه بالمفتاح mp-red=0) */
+    var MD_STRIP = /[\u064B-\u065F\u0670\u0640\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED\u08D3-\u08FF]/g;
+    var MD_ALLAH = /^[وفبتكل]?(?:ا|ٱ)?لله$|^لله$/;
+    var MD_RAB = /^[وفبل]?(?:ا|ٱ)?(?:ل)?رب(?:ي|ى|ك|ه|نا|نآ|كم|هم|ها|هما|كما)?$/;
+    function divine(t) {
+        try { if (localStorage.getItem('mp-red') === '0') return esc(t); } catch (e) { }
+        return String(t).split(' ').map(function (w) {
+            var b = w.replace(MD_STRIP, '');
+            return (MD_ALLAH.test(b) || MD_RAB.test(b)) ? '<span class="mpDiv">' + esc(w) + '</span>' : esc(w);
+        }).join(' ');
+    }
     function stripBsm(t, sn, an) { if (an !== 1 || sn === 1 || sn === 9) return t; var w = String(t).split(' '); return /^بِسْمِ/.test(w[0] || '') && w.length > 4 ? w.slice(4).join(' ') : t; }
 
     /* ===== نمط «نص»: سورة كاملة في صفحة واحدة بتمرير عمودي متصل + نزول تلقائي ===== */
@@ -437,7 +448,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         html += '<p class="mpTxtP mpSurahP">';
         ays.forEach(function (a, i) {
             var an = i + 1, pg = +a.page || 0;
-            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + esc(stripBsm(a.text, sn, an)) + ' <span class="mpEnd" aria-hidden="true" data-n="﴿' + arNum(an) + '﴾"></span></span> ';
+            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + divine(stripBsm(a.text, sn, an)) + ' <span class="mpEnd" aria-hidden="true" data-n="﴿' + arNum(an) + '﴾"></span></span> ';
         });
         html += '</p>';
         var prev = sn > 1 ? '<button type="button" id="mpSurPrev">◀ ' + esc(surahName(sn - 1)) + '</button>' : '<span></span>';
