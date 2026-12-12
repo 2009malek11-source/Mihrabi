@@ -2123,13 +2123,17 @@
                 out.push({ id: 'mp3-' + r.id + '-' + m.id, mp3Id: r.id, name: r.name, edition: 'mp3quran', server: String(m.server).replace(/^http:\/\//i, 'https://'), moshafId: m.id, surahList: String(m.surah_list || '').split(',').filter(Boolean).map(Number), rewaya: m.name || 'رواية غير محددة', search: [r.name, m.name || ''] });
             });
         });
-        out.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar') || a.rewaya.localeCompare(b.rewaya, 'ar'); });
+        out.sort(function (a, b) { return COL.compare(a.name, b.name) || COL.compare(a.rewaya, b.rewaya); });
         return out;
     }
+    var COL = (function () { try { return new Intl.Collator('ar'); } catch (e) { return { compare: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } }; } })();
     function finalize(list) {
         var nk = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\bال/g, '').replace(/\s+/g, ''); };
         var all = list.concat(window.__QFR || [], window.__W2Q || []); /* قرّاء Quran Foundation يبقون عند كل إعادة بناء للقائمة */
-        all.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar') || String(a.rewaya).localeCompare(String(b.rewaya), 'ar'); });
+        all.sort(function (a, b) { return COL.compare(String(a.name), String(b.name)) || COL.compare(String(a.rewaya), String(b.rewaya)); });
+        var sig = all.length + '|' + all.map(function (r) { return r.id; }).join(',').length;
+        if (finalize.__sig === sig) return false;   /* لم تتغير القائمة: لا إعادة ترتيب ولا إعادة رسم */
+        finalize.__sig = sig;
         RECITERS.splice.apply(RECITERS, [0, RECITERS.length].concat(all));
         try { relinkCurrentReader(); } catch (e) { }
     }
@@ -2143,11 +2147,8 @@
             loadReciterCards(($('readerSearch') || {}).value || '');
         }
         catch (e) { }
-        try {
-            if (typeof initRepeatAyah === 'function')
-                initRepeatAyah();
-        }
-        catch (e) { }
+        clearTimeout(renderAfterLoad.__t);
+        renderAfterLoad.__t = setTimeout(function () { try { if (typeof initRepeatAyah === 'function') initRepeatAyah(); } catch (e) { } }, 2500);
         decorateCards();
     }
     var loading = null;
@@ -2170,8 +2171,7 @@
         var snap = fromSnapshot(), host = $('readerList');
         if (snap && snap.old) snap = null;   /* لقطة من نسخة أقدم: لا تُعرض، تُجلب الأحدث */
         if (snap) {
-            finalize(snap.list);
-            renderAfterLoad();
+            if (finalize(snap.list) !== false) renderAfterLoad();
         }
         else if (host) {
             /* لا لقطة محفوظة: نعرض القرّاء المضمّنين فورًا بلا مؤشّر تحميل، ويظهر تنبيه خفيف فقط إن تأخّرت الشبكة أكثر من 2.5ث */
@@ -2186,8 +2186,7 @@
         var go = function () {
             return fetchReciters().then(function (rs) { var l = build(rs); if (l.length > 20) {
                 snapshot(l);
-                finalize(l);
-                renderAfterLoad();
+                if (finalize(l) !== false) renderAfterLoad();
             } })
                 .catch(function () { if (!snap) {
                 finalize([]);
@@ -2444,9 +2443,10 @@
         var pos = 40;
         (function more() {
             if (tok !== LRC || pos >= items.length) return;
-            var h = ''; for (var k = 0; k < 60 && pos < items.length; k++, pos++) h += card(items[pos]);
-            host.insertAdjacentHTML('beforeend', h); decorateCards();
-            setTimeout(more, 40);
+            var h = ''; for (var k = 0; k < 30 && pos < items.length; k++, pos++) h += card(items[pos]);
+            host.insertAdjacentHTML('beforeend', h);
+            if (pos >= items.length) decorateCards();
+            setTimeout(more, 30);
         })();
     };
     var _or = window.openReader;

@@ -359,6 +359,7 @@
         var home = $('home'); if (!home || $('stProj')) return;
         var sec = document.createElement('section'); sec.id = 'stProj'; sec.className = 'stProj'; sec.innerHTML = '<button type="button" class="stPjOpen" aria-haspopup="dialog"><span class="stPjOi">' + IC.star + '</span><span class="stPjOt"><b>من مشاريعنا</b><small>مواقع محرابي وإنجازاتنا</small></span><span class="stPjOg">' + IC.next + '</span></button><div class="stPjSheet" role="dialog" aria-label="من مشاريعنا" hidden><div class="stPjIn"><div class="stPjBar"><button type="button" class="stPjClose stPjBack" aria-label="رجوع">' + IC.next + '<span>رجوع</span></button><b>من مشاريعنا</b></div>' + projHTML() + '</div></div>';
         var sheet = sec.querySelector('.stPjSheet');
+        document.body.appendChild(sheet); /* خارج أي حاوية بها transform حتى يثبت فوق كل شيء ولا يظهر فراغ */
         function pj(o, fromPop) { if (!!o === !sheet.hidden) return; sheet.hidden = !o; document.documentElement.classList.toggle('stNoScroll', o); if (o) { sheet.scrollTop = 0; try { history.pushState({ stPj: 1 }, ''); } catch (e) { } } else if (!fromPop && history.state && history.state.stPj) { try { history.back(); } catch (e) { } } }
         window.addEventListener('popstate', function () { if (!sheet.hidden) pj(false, true); });
         sec.querySelector('.stPjOpen').onclick = function () { pj(true); };
@@ -366,14 +367,15 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) pj(false); });
         var legal = home.querySelector('.mLegalLinks');
         if (legal) home.insertBefore(sec, legal); else home.appendChild(sec);
-        sec.addEventListener('click', function (e) {
+        var pjClick = function (e) {
             var b = e.target.closest('button[data-a]'), c = e.target.closest('.stPjC'); if (!c) return;
             var p = PROJ[+c.getAttribute('data-i')], a = b ? b.getAttribute('data-a') : 'open';
             if (a === 'share') share(p); else if (a === 'qr') qrModal(p);
             else if (p.id === SITE) pj(false);
             else if (p.ach) window.open(p.u, '_blank', 'noopener');
             else location.href = p.u;
-        });
+        };
+        sec.addEventListener('click', pjClick); sheet.addEventListener('click', pjClick);
     }
 
     /* ---------------- الأنماط ---------------- */
@@ -397,7 +399,7 @@
         'html[data-site=quran] body.nova .nvVerse .nvV{text-align:justify!important;text-align-last:center;text-justify:inter-word}' +
         '.stPush{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff}.stPush b{display:block}.stPush small{display:block;color:#d9efe6}.stPush>div{flex:1}.stPi{width:24px;height:24px;color:#f1cf72}.stPi svg{width:100%;height:100%}.stPb{border:0;border-radius:12px;padding:8px 14px;background:#f1cf72;color:#3b2d00;font-weight:700;cursor:pointer}.stPx{border:0;background:none;color:#fff;font-size:1.4em;cursor:pointer}' +
         '.stPjOpen{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff;cursor:pointer;text-align:right;box-shadow:0 6px 18px rgba(8,50,38,.2)}.stPjOi{width:30px;height:30px;color:#f1cf72}.stPjOi svg,.stPjOg svg{width:100%;height:100%}.stPjOt{flex:1}.stPjOt b{display:block;color:#fff}.stPjOt small{display:block;color:#d9efe6;margin-top:2px}.stPjOg{width:22px;height:22px;color:#fff}' +
-        '.stPjSheet{position:fixed;inset:0;z-index:99000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.stPjSheet[hidden]{display:none}.stPjIn{position:relative;width:100%;max-width:none;height:100%;max-height:none;overflow:auto;background:var(--bg,#f7f3ea);color:var(--text,#1c2b25);border-radius:0;padding:0 16px 40px}.stPjSheet{background:var(--bg,#f7f3ea)!important}.stPjBar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -16px 12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg,#f7f3ea);border-bottom:1px solid rgba(128,128,128,.25)}.stPjBar b{font-size:18px}.stPjBack{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--green,#24533C);border-radius:999px;background:transparent;color:var(--green,#24533C);font:inherit;font-weight:700;cursor:pointer}.stPjBack svg{width:18px;height:18px}.stPj{max-width:760px;margin-inline:auto}.stNoScroll{overflow:hidden}' +
+        '.stPjSheet{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.stPjSheet[hidden]{display:none}.stPjIn{position:relative;width:100%;max-width:none;height:100%;max-height:none;overflow:auto;background:var(--bg,#f7f3ea);color:var(--text,#1c2b25);border-radius:0;padding:0 16px 40px}.stPjSheet{background:var(--bg,#f7f3ea)!important}.stPjBar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -16px 12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg,#f7f3ea);border-bottom:1px solid rgba(128,128,128,.25)}.stPjBar b{font-size:18px}.stPjBack{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--green,#24533C);border-radius:999px;background:transparent;color:var(--green,#24533C);font:inherit;font-weight:700;cursor:pointer}.stPjBack svg{width:18px;height:18px}.stPj{max-width:760px;margin-inline:auto}.stNoScroll{overflow:hidden}' +
         '.stProj{margin:18px 0 8px}.stPjHd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.stPjHd h3{margin:0}.stPjHd span{opacity:.7;font-size:.86em}' +
         '.stPj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}' +
         '.stPjC{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(160deg,#0f5c46,#0a3f30);color:#fff;box-shadow:0 6px 18px rgba(8,50,38,.22);cursor:pointer;min-height:150px}' +
