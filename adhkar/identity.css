@@ -151,3 +151,4 @@ body.dark .mpTjIn{background:#10241f}
 #mushaf107 .mpHead .mpTjMini{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:3px 10px!important;font-size:.72rem!important;border-radius:999px!important;line-height:1.4;white-space:nowrap}
 /* أهداف لمس لا تقل عن 44px */
 .nvVShare,.vcSh{min-width:44px;min-height:44px}
+.mgBar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mgBar button{flex:1 1 auto;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700}.mgBar button:hover{border-color:var(--green)}

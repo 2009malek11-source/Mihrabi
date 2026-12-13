@@ -172,8 +172,8 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     var JUZ_PAGES = { 1: 1, 2: 22, 3: 42, 4: 62, 5: 82, 6: 102, 7: 121, 8: 142, 9: 162, 10: 182, 11: 201, 12: 222, 13: 242, 14: 262, 15: 282, 16: 302, 17: 322, 18: 342, 19: 362, 20: 382, 21: 402, 22: 422, 23: 442, 24: 462, 25: 482, 26: 502, 27: 522, 28: 542, 29: 562, 30: 582 };
     function riw() {
         var b = $('mpRiw');
-        b.innerHTML = RIW.map(function (r) { return '<button data-r="' + r[0] + '" class="' + (r[2] ? 'on' : '') + '" ' + (r[2] ? '' : 'disabled') + '>' + esc(r[1]) + (r[2] ? '' : ' (قريبًا)') + '</button>'; }).join('');
-        $('mpRiwNote').textContent = 'المتاح الآن: حفص عن عاصم. لا تُضاف رواية إلا بعد توفّر مصحف موثّق لها حتى لا تظهر أخطاء.';
+        b.innerHTML = RIW.filter(function (r) { return r[2]; }).map(function (r) { return '<button data-r="' + r[0] + '" class="on">' + esc(r[1]) + '</button>'; }).join('');
+        $('mpRiwNote').textContent = 'الرواية المعتمدة في المصحف: حفص عن عاصم.';
     }
     function paper() {
         var c = cfg(), p = PAPERS[c.paper] || PAPERS.cream, el = $('mpPage');
