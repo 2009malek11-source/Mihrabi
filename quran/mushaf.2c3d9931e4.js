@@ -445,26 +445,28 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         Object.keys(TJG).forEach(function (g) { b.classList.toggle('tjOff-' + g, !!c.off[g]); });
         b.classList.toggle('tjNoRed', !c.red);
     }
+    /* تحليل نص التجويد إلى كلمات؛ قد يمتد وسم الحكم عبر مسافة (مثل «ن ش») فنقسمه على الكلمتين */
+    function tjWords(txt) {
+        var words = [[]], re = /\[([a-z])(?::\d+)?\[([^\]]*)\]/g, last = 0, m;
+        function push(t, c) { String(t).replace(/\[[a-z](?::\d+)?\[|\]/g, '').split(' ').forEach(function (x, i) { if (i > 0) words.push([]); if (x) words[words.length - 1].push({ c: c, t: x }); }); }
+        while ((m = re.exec(txt))) { push(txt.slice(last, m.index), null); push(m[2], m[1]); last = m.index + m[0].length; }
+        push(txt.slice(last), null);
+        return words.filter(function (w) { return w.length; });
+    }
+    function wplain(w) { return w.map(function (x) { return x.t; }).join(''); }
+    function tjStrip(ws, sn, an) { if (an !== 1 || sn === 1 || sn === 9) return ws; return /^بِسْمِ/.test(wplain(ws[0] || [])) && ws.length > 4 ? ws.slice(4) : ws; }
     function wordHtml(w, tjOn, red) {
-        var plain = w.replace(TJ_RE, '$2');
-        var inner;
-        if (tjOn && w !== plain) {
-            var out = '', last = 0, m; TJ_RE.lastIndex = 0;
-            while ((m = TJ_RE.exec(w))) {
-                out += esc(w.slice(last, m.index)); last = m.index + m[0].length;
-                var r = TJ[m[1]]; out += r ? '<span class="tj tj-' + m[1] + ' tjg-' + r[1] + '">' + esc(m[2]) + '</span>' : esc(m[2]);
-            }
-            inner = out + esc(w.slice(last));
-        } else inner = esc(plain);
+        var plain = wplain(w);
+        var inner = w.map(function (x) { var r = tjOn && x.c && TJ[x.c]; return r ? '<span class="tj tj-' + x.c + ' tjg-' + r[1] + '">' + esc(x.t) + '</span>' : esc(x.t); }).join('');
         var b = plain.replace(MD_STRIP, '');
         return (red && (MD_ALLAH.test(b) || MD_RAB.test(b))) ? '<span class="mpDiv">' + inner + '</span>' : inner;
     }
     var MD_STRIP = /[ً-ٰٟـۖ-ۜ۟-۪ۨ-ۭ࣓-ࣿ]/g;
     var MD_ALLAH = /^[وفبتكل]?(?:ا|ٱ)?لله$|^لله$/;
     var MD_RAB = /^[وفبل]?(?:ا|ٱ)?(?:ل)?رب(?:ي|ى|ك|ه|نا|نآ|كم|هم|ها|هما|كما)?$/;
-    function divine(t) {
-        var c = tjCfg(), has = /\[[a-z](?::\d+)?\[/.test(t);
-        return String(t).split(' ').map(function (w) { return wordHtml(w, c.on && has, c.red); }).join(' ');
+    function divine(t, sn, an) {
+        var c = tjCfg();
+        return tjStrip(tjWords(t), sn, an).map(function (w) { return wordHtml(w, c.on, c.red); }).join(' ');
     }
     function stripBsm(t, sn, an) { if (an !== 1 || sn === 1 || sn === 9) return t; var w = String(t).split(' '); return /^بِسْمِ/.test(w[0] || '') && w.length > 4 ? w.slice(4).join(' ') : t; }
 
@@ -499,10 +501,9 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     /* ===== عرض «صفحة» بألوان التجويد: أسطر المصحف المدني نفسها لكن بنص مُلوَّن (بدل خطوط الرسم المنفرد) ===== */
     var LETTER = /[ء-يٱ-ۓ]/;
     function tjTokens(txt, sn, an) {
-        var toks = String(stripBsm(txt, sn, an)).split(' '), out = [];
-        toks.forEach(function (t) {
-            var plain = t.replace(TJ_RE, '$2');
-            if (out.length && !LETTER.test(plain)) out[out.length - 1] += ' ' + t; else out.push(t);
+        var out = [];
+        tjStrip(tjWords(txt), sn, an).forEach(function (t) {
+            if (out.length && !LETTER.test(wplain(t))) out[out.length - 1] = out[out.length - 1].concat([{ c: null, t: ' ' }], t); else out.push(t);
         });
         return out;
     }
@@ -525,7 +526,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
                     var w = ws[wi], vk = w.verse_key; if (!/^\d{1,3}:\d{1,3}$/.test(vk || '')) return;
                     if (w.type === 'end') { h += '<span class="w tw mpEnd" data-vk="' + vk + '" aria-hidden="true" data-n="﴿' + arNum(+vk.split(':')[1]) + '﴾"></span>'; continue; }
                     var t = map[vk] && map[vk][(+w.position || 0) - 1]; if (t == null) return;
-                    var inner = t.split(' ').map(function (x) { return wordHtml(x, true, c.red); }).join(' ');
+                    var inner = wordHtml(t, true, c.red);
                     h += '<span class="w tw" data-vk="' + vk + '">' + inner + '</span>';
                 }
                 htmls[lines[li].line] = h;
@@ -562,7 +563,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         html += '<p class="mpTxtP mpSurahP">';
         ays.forEach(function (a, i) {
             var an = i + 1, pg = +a.page || 0;
-            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + divine(stripBsm(a.text, sn, an)) + ' <span class="mpEnd" aria-hidden="true" data-n="﴿' + arNum(an) + '﴾"></span></span> ';
+            html += '<span class="w mpTv" data-vk="' + sn + ':' + an + '" data-pg="' + pg + '">' + divine(a.text, sn, an) + ' <span class="mpEnd" aria-hidden="true" data-n="﴿' + arNum(an) + '﴾"></span></span> ';
         });
         html += '</p>';
         var prev = sn > 1 ? '<button type="button" id="mpSurPrev">◀ ' + esc(surahName(sn - 1)) + '</button>' : '<span></span>';
