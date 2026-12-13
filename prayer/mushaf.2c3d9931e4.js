@@ -438,7 +438,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     };
     var TJG = { ghunnah: 'الغنّة', ikhfa: 'الإخفاء', idgham: 'الإدغام', iqlab: 'الإقلاب', qalqalah: 'القلقلة', madd: 'المدود', silent: 'الصامت (همزة الوصل واللام الشمسية)' };
     var TJ_RE = /\[([a-z])(?::\d+)?\[([^\]]*)\]/g;
-    function tjCfg() { var c = LG('mp-tj', null) || {}; return { on: c.on !== false, off: c.off || {}, red: c.red !== false }; }
+    function tjCfg() { var c = LG('mp-tj', null) || {}; return { on: c.on === true, off: c.off || {}, red: c.red === true }; }
     function tjSave(c) { LS('mp-tj', c); tjBody(); }
     function tjBody() {
         var c = tjCfg(), b = document.body; if (!b) return;
@@ -613,7 +613,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         if ($('mpAuto')) { autoBtn(); return; }
         var rd = document.querySelector('#mushaf107 .mpRead'); if (!rd) return;
         var bar = document.createElement('div'); bar.id = 'mpAuto'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'النزول التلقائي');
-        bar.innerHTML = '<button type="button" id="mpAutoGo" aria-pressed="false">▶</button><span class="mpAutoL">نزول تلقائي — السرعة من ⚙️ الإعدادات</span>';
+        bar.innerHTML = '<button type="button" id="mpAutoGo" aria-pressed="false">▶</button><span class="mpAutoL">نزول تلقائي (السرعة من الإعدادات)</span>';
         rd.appendChild(bar);
         $('mpAutoGo').onclick = function () { if (auto.on) autoStop(); else autoStart(); };
         ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (auto.on && !(e.target && e.target.closest && e.target.closest('#mpAuto'))) autoStop(); }, { passive: true, capture: true }); });

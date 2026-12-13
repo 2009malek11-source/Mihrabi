@@ -131,8 +131,8 @@ textarea.supIn{resize:vertical}
 #mpAuto{display:none;position:fixed;inset-inline:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99002;max-width:420px;margin-inline:auto;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 8px 26px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #mushaf107[data-txt="1"][data-view="read"] #mpAuto{display:flex}
 body.mpReading #mpAuto{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-#mpAuto button{width:42px;height:42px;border-radius:50%;border:2px solid #d8b45a;background:#0f5a43;color:#fff;font-size:18px;flex:none;display:grid;place-items:center}#mpAuto button .vi{width:20px;height:20px;fill:#fff;stroke:#fff}
-#mpAuto .mpAutoL{font-size:.78em;color:var(--muted);white-space:nowrap}#mpAuto input[type=range]{flex:1;min-width:60px;accent-color:var(--green)}#mpAuto b{min-width:1.4em;text-align:center}
+#mpAuto button{width:42px;height:42px;border-radius:50%;border:2px solid #d8b45a;background:#0f5a43;color:#fff;font-size:18px;flex:none;display:grid;place-items:center}#mpAuto button .vi{width:20px;height:20px;color:#fff;fill:none;stroke:#fff}#mpAuto button .vi-play{fill:#fff}
+#mpAuto .mpAutoL{font-size:.78em;color:var(--muted);flex:1;min-width:0;line-height:1.35}#mpAuto input[type=range]{flex:1;min-width:60px;accent-color:var(--green)}#mpAuto b{min-width:1.4em;text-align:center}
 
 /* ===== مظهر Premium ===== */
 html.themeSwap,html.themeSwap *{transition:background-color .35s ease,border-color .35s ease,color .3s ease,box-shadow .35s ease!important}
