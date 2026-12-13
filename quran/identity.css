@@ -152,3 +152,4 @@ body.dark .mpTjIn{background:#10241f}
 /* أهداف لمس لا تقل عن 44px */
 .nvVShare,.vcSh{min-width:44px;min-height:44px}
 .mgBar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mgBar button{flex:1 1 auto;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700}.mgBar button:hover{border-color:var(--green)}
+.stgTabs{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.stgTabs button{flex:1 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;white-space:nowrap}.stgTabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
