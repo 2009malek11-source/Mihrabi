@@ -75,7 +75,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             '<div class="mpSetRow"><b>نمط العرض</b><div class="mpMode" id="mpModeSw" role="group" aria-label="نمط العرض"><button type="button" data-m="page">صفحة</button><button type="button" data-m="text">نص</button></div><div class="mini" id="mpModeNote"></div></div>' +
             '<div class="mpSetRow"><b>حجم الخط</b><div class="mpStep"><button id="mpMinus" aria-label="تصغير">A−</button><span id="mpZv" class="mini">100%</span><button id="mpPlus" aria-label="تكبير">A+</button></div></div>' +
             '<div class="mpSetRow"><b>سرعة النزول التلقائي</b><div class="mini">في وضع «نص السورة»: كلما كبّرت الخط (A+) زادت السرعة. اضغط ▶ داخل المصحف للبدء.</div><div class="mpAutoSet"><span class="mini">أبطأ</span><input type="range" id="mpAutoR" min="1" max="10" step="1" aria-label="سرعة النزول التلقائي"><span class="mini">أسرع</span><b id="mpAutoV">3</b></div></div>' +
-            '<div class="mpSetRow"><b>ألوان أحكام التجويد</b><label class="mpInline"><span>تفعيل ألوان التجويد</span><input type="checkbox" id="mpTjOn"></label><div class="mini">تظهر الألوان في نمط «نص». يمكنك إيقاف أي حكم على حدة.</div><div id="mpTjGrp"></div><label class="mpInline"><span>تلوين لفظ الجلالة وكلمة «ربّ» بالأحمر</span><input type="checkbox" id="mpTjRed"></label><button type="button" class="mpTjBtn" id="mpTjLegBtn">🎨 مفتاح الألوان (ما معنى كل لون؟)</button></div>' +
+            '<div class="mpSetRow"><b>ألوان أحكام التجويد</b><label class="mpInline"><span>تفعيل ألوان التجويد</span><input type="checkbox" id="mpTjOn"></label><div class="mini">تظهر الألوان في نمطَي «صفحة» و«نص». يمكنك إيقاف أي حكم على حدة.</div><div id="mpTjGrp"></div><label class="mpInline"><span>تلوين لفظ الجلالة وكلمة «ربّ» بالأحمر</span><input type="checkbox" id="mpTjRed"></label><button type="button" class="mpTjBtn" id="mpTjLegBtn">🎨 مفتاح الألوان (ما معنى كل لون؟)</button></div>' +
             '<div class="mpSetRow"><b>لون الورق</b><div class="mpSw" id="mpSw"></div></div>' +
             '<label class="mpSetRow mpInline"><b>الإطار الذهبي</b><input type="checkbox" id="mpFrameCk"></label>' +
             '<div class="mpSetRow"><b>القراءة بلا إنترنت</b><div class="mini">احفظ المصحف على جهازك مرة واحدة ليعمل دون إنترنت (حجم كبير نسبيًا — يُفضّل الواي فاي). الصفحات التي تقرؤها تُحفظ تلقائيًا أيضًا.</div><div class="mpDlTrack"><i id="mpDlBar"></i></div><div class="mini" id="mpDlTxt"></div><button type="button" class="primary" id="mpDlBtn">⬇ حفظ المصحف كاملًا (صفحات + نص)</button><button type="button" id="mpDlTxtBtn">⬇ حفظ نص السور فقط (أخف: نحو ٤ م.ب)</button><div class="mini" id="mpDlTx2"></div><b class="mpJuzHd">أو احفظ جزءًا واحدًا فقط</b><div class="mpJuzList" id="mpJuzList"></div></div>' +
@@ -488,11 +488,53 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         var c = tjCfg();
         $('mpTjGrp').innerHTML = Object.keys(TJG).map(function (g) { return '<label class="mpInline"><span>' + TJG[g] + '</span><input type="checkbox" data-g="' + g + '"' + (c.off[g] ? '' : ' checked') + '></label>'; }).join('');
         $('mpTjOn').checked = c.on; $('mpTjRed').checked = c.red;
-        $('mpTjOn').onchange = function () { var x = tjCfg(); x.on = this.checked; tjSave(x); if (cfg().mode === 'text' && curSur) loadSurah(curSur); else if (this.checked) { var n = $('mpModeNote'); if (n) n.textContent = 'ألوان التجويد تظهر في نمط «نص».'; } };
-        $('mpTjRed').onchange = function () { var x = tjCfg(); x.red = this.checked; tjSave(x); if (cfg().mode === 'text' && curSur) loadSurah(curSur); };
+        $('mpTjOn').onchange = function () { var x = tjCfg(); x.on = this.checked; tjSave(x); if (cfg().mode === 'text' && curSur) loadSurah(curSur); else go(page); };
+        $('mpTjRed').onchange = function () { var x = tjCfg(); x.red = this.checked; tjSave(x); if (cfg().mode === 'text' && curSur) loadSurah(curSur); else go(page); };
         $('mpTjGrp').onchange = function (e) { var g = e.target.getAttribute('data-g'); if (!g) return; var x = tjCfg(); if (e.target.checked) delete x.off[g]; else x.off[g] = 1; tjSave(x); };
         $('mpTjLegBtn').onclick = tjLegend;
         tjBody();
+    }
+
+
+    /* ===== عرض «صفحة» بألوان التجويد: أسطر المصحف المدني نفسها لكن بنص مُلوَّن (بدل خطوط الرسم المنفرد) ===== */
+    var LETTER = /[ء-يٱ-ۓ]/;
+    function tjTokens(txt, sn, an) {
+        var toks = String(stripBsm(txt, sn, an)).split(' '), out = [];
+        toks.forEach(function (t) {
+            var plain = t.replace(TJ_RE, '$2');
+            if (out.length && !LETTER.test(plain)) out[out.length - 1] += ' ' + t; else out.push(t);
+        });
+        return out;
+    }
+    var tjPageTok = 0;
+    function tjPage(d) {
+        var c = tjCfg(); if (!c.on || cfg().mode === 'text') return;
+        var tok = ++tjPageTok, need = {}, lines = d.lines || [];
+        lines.forEach(function (l) { (l.words || []).forEach(function (w) { if ((w.type === 'word' || w.type === 'end') && /^\d{1,3}:\d{1,3}$/.test(w.verse_key || '')) need[+w.verse_key.split(':')[0]] = 1; }); });
+        var sns = Object.keys(need); if (!sns.length) return;
+        Promise.all(sns.map(function (sn) { return surahApi(+sn).then(function (dd) { return [+sn, dd]; }); })).then(function (rs) {
+            if (tok !== tjPageTok || page !== d.page || cfg().mode === 'text') return;
+            var map = {};
+            rs.forEach(function (r) { r[1].ayahs.forEach(function (a, i) { map[r[0] + ':' + (i + 1)] = tjTokens(a.text, r[0], i + 1); }); });
+            var htmls = {};
+            for (var li = 0; li < lines.length; li++) {
+                var ws = lines[li].words || [];
+                if (ws.length === 1 && (ws[0].type === 'surah_header' || ws[0].type === 'bismillah')) continue;
+                var h = '';
+                for (var wi = 0; wi < ws.length; wi++) {
+                    var w = ws[wi], vk = w.verse_key; if (!/^\d{1,3}:\d{1,3}$/.test(vk || '')) return;
+                    if (w.type === 'end') { h += '<span class="w tw mpEnd" data-vk="' + vk + '" aria-hidden="true" data-n="﴿' + arNum(+vk.split(':')[1]) + '﴾"></span>'; continue; }
+                    var t = map[vk] && map[vk][(+w.position || 0) - 1]; if (t == null) return;
+                    var inner = t.split(' ').map(function (x) { return wordHtml(x, true, c.red); }).join(' ');
+                    h += '<span class="w tw" data-vk="' + vk + '">' + inner + '</span>';
+                }
+                htmls[lines[li].line] = h;
+            }
+            var box = $('mpLines'); if (!box) return;
+            box.classList.add('tjPage');
+            box.querySelectorAll('.mpLine').forEach(function (el) { var h = htmls[el.getAttribute('data-ln')]; if (h != null) el.innerHTML = h; });
+            fit();
+        }).catch(function () { });
     }
 
     /* ===== نمط «نص»: سورة كاملة في صفحة واحدة بتمرير عمودي متصل + نزول تلقائي ===== */
@@ -579,7 +621,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     }
     function draw(d) {
         var el = $('mpPage');
-        var head = '<div class="mpHead"><span>الجزء ' + juzOf(d.page) + '</span><span>' + (d.surahs && d.surahs[0] ? 'سورة ' + esc(d.surahs[0].name_arabic) : '') + '</span></div>';
+        var head = '<div class="mpHead"><span>الجزء ' + juzOf(d.page) + '</span><span>' + (d.surahs && d.surahs[0] ? 'سورة ' + esc(d.surahs[0].name_arabic) : '') + '</span>' + (tjCfg().on ? '<button type="button" class="mpTjMini" id="mpTjMini">🎨 مفتاح الألوان</button>' : '') + '</div>';
         var lines = d.lines.map(function (l) {
             var ws = l.words || [], only = ws.length === 1 && (ws[0].type === 'surah_header' || ws[0].type === 'bismillah');
             if (ws.length === 1 && ws[0].type === 'surah_header') {
@@ -598,6 +640,8 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         el.innerHTML = head + '<div class="mpLines" id="mpLines">' + lines + '</div><div class="mpFoot">' + d.page + '</div>';
         paper();
         fit();
+        var tjm0 = $('mpTjMini'); if (tjm0) tjm0.onclick = tjLegend;
+        tjPage(d);
         syncSurah();
         $('mpLines').onclick = function (e) { var w = e.target.closest('.w'); if (!w || !w.dataset.vk)
             return; pick(w.dataset.vk); };
