@@ -260,3 +260,6 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 600); }); else setTimeout(init, 600);
     var tries = 0, iv = setInterval(function () { tile(); if ($('ptTile') || ++tries > 20) clearInterval(iv); }, 800);
 })();
+
+/* رابط مباشر ?open=ptools */
+(function () { var q; try { q = new URLSearchParams(location.search).get('open'); } catch (e) { } if (q !== 'ptools') return; var n = 0, t = setInterval(function () { if (document.getElementById('ptools') && window.show) { clearInterval(t); try { show('ptools'); } catch (e) { } } else if (++n > 40) clearInterval(t); }, 300); })();

@@ -7,7 +7,7 @@
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
-    var M = 6e4, WX_KEY = 'muslim-wx-v1', WX_TTL = 15 * M;
+    var M = 6e4, WX_KEY = 'muslim-wx-v1', WX_TTL = 8 * M;
     var PHRASES = [
         'يُعوّض الله، ويُعطي الله، ويُغني الله… فالحمد لله دائمًا وأبدًا.',
         'حسبنا الله ونعم الوكيل — كفى بها طمأنينةً لكل قلب.',
@@ -29,16 +29,18 @@
         if (wxBusy || !window.fetch || navigator.onLine === false || !l) return;
         var lat = +(l.lat), lon = +(l.lng != null ? l.lng : l.lon);
         if (!isFinite(lat) || !isFinite(lon)) return;
-        if (wx && Date.now() - wx.at < WX_TTL && Math.abs(wx.lat - lat) < 0.05 && Math.abs(wx.lon - lon) < 0.05) return;
+        if (wx && Date.now() - wx.at < WX_TTL && Math.abs(wx.lat - lat) < 0.03 && Math.abs(wx.lon - lon) < 0.03) return;
         wxBusy = true;
         var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) +
             '&current=weather_code,precipitation,rain,showers,snowfall,wind_speed_10m,wind_gusts_10m,is_day,temperature_2m' +
-            '&hourly=precipitation,weather_code&past_hours=1&forecast_hours=1&timezone=auto';
+            '&minutely_15=precipitation,weather_code&past_minutely_15=4&forecast_minutely_15=1&hourly=precipitation,weather_code&past_hours=1&forecast_hours=1&timezone=auto';
         var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { try { ctl && ctl.abort(); } catch (e) { } }, 9000);
         fetch(u, ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
             if (!j || !j.current) return;
             var c = j.current, h = j.hourly || {}, past = 0, pastCode = 0, nowIso = c.time, i;
-            for (i = 0; h.time && i < h.time.length; i++) { if (h.time[i] < nowIso) { past += +h.precipitation[i] || 0; pastCode = Math.max(pastCode, +h.weather_code[i] || 0); } }
+            var mm = j.minutely_15 || null;
+            if (mm && mm.time && mm.time.length) { for (i = 0; i < mm.time.length; i++) { if (mm.time[i] < nowIso) { past += +mm.precipitation[i] || 0; pastCode = Math.max(pastCode, +mm.weather_code[i] || 0); } } }
+            else { for (i = 0; h.time && i < h.time.length; i++) { if (h.time[i] < nowIso) { past += +h.precipitation[i] || 0; pastCode = Math.max(pastCode, +h.weather_code[i] || 0); } } }
             wx = { at: Date.now(), lat: lat, lon: lon, code: +c.weather_code || 0, pr: +c.precipitation || 0, rain: (+c.rain || 0) + (+c.showers || 0), snow: +c.snowfall || 0, wind: +c.wind_speed_10m || 0, gust: +c.wind_gusts_10m || 0, temp: c.temperature_2m, day: c.is_day, past: past, pastCode: pastCode };
             try { localStorage.setItem(WX_KEY, JSON.stringify(wx)); } catch (e) { }
             render(true);
@@ -48,7 +50,7 @@
     function isSnowCode(c) { return (c >= 71 && c <= 77) || c === 85 || c === 86; }
     function weatherItems() {
         var out = [];
-        if (!wx || Date.now() - wx.at > 30 * M) return out;
+        if (!wx || Date.now() - wx.at > 15 * M) return out;
         var c = wx.code, raining = (wx.pr > 0.05 || wx.rain > 0.05) && !isSnowCode(c), thunder = c >= 95, heavy = c === 65 || c === 67 || c === 82 || wx.pr >= 7, windy = wx.gust >= 50 || wx.wind >= 38;
         if (thunder) out.push(item({ id: 'wx-thunder', kind: 'weather', icon: '⛈️', title: 'رعد وبرق في منطقتك الآن', deeds: ['اترك الحديث وسبّح عند سماع الرعد', 'ادعُ الله؛ فنزول المطر وقت إجابة'], say: 'سبحان الذي يُسبِّح الرعدُ بحمده والملائكةُ من خيفته', proof: 'كان عبد الله بن الزبير إذا سمع الرعد ترك الحديث وقال ذلك — الموطأ 3641، والأدب المفرد 723 (صحّحه الألباني موقوفًا).', dua: true }));
         if (raining) out.push(item({ id: 'wx-rain', kind: 'weather', icon: '🌧️', title: 'تمطر الآن في موقعك — وقت دعاء مستجاب', deeds: ['اغتنم نزول المطر بالدعاء لنفسك ولمن تحب', 'قل: اللهم صيِّبًا نافعًا', 'يُستحب أن تُصيب المطرَ بشيء من بدنك'], say: 'اللهم صيِّبًا نافعًا', proof: '«ثنتان ما تُردّان: الدعاء عند النداء، وتحت المطر» — أبو داود 2540، والحاكم 2534 (حسّنه الألباني، صحيح الجامع 3078). ودعاء «اللهم صيبًا نافعًا»: البخاري 1032. وحسر النبي ﷺ ثوبه حتى أصابه المطر: مسلم 898.', dua: true }));

@@ -56,3 +56,6 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 700); }); else setTimeout(init, 700);
     var n = 0, iv = setInterval(function () { tile(); if ($('qsTile') || ++n > 20) clearInterval(iv); }, 800);
 })();
+
+/* رابط مباشر ?open=quranSrch */
+(function () { var q; try { q = new URLSearchParams(location.search).get('open'); } catch (e) { } if (q !== 'quranSrch') return; var n = 0, t = setInterval(function () { if (document.getElementById('quranSrch') && window.show) { clearInterval(t); try { show('quranSrch'); } catch (e) { } } else if (++n > 40) clearInterval(t); }, 300); })();
