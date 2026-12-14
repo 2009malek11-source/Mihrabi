@@ -2439,15 +2439,26 @@
         var items = RECITERS.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return readerMatchesFilter(o.r) && (!query || MSH(o.r.name, query) || (o.r.search || []).some(function (x) { return MSH(x, query); })); });
         var card = function (o) { var fav = isFavReader(o.r); return '<div class="reader" data-reciter-index="' + o.i + '" onclick="openReader(' + o.i + ')"><div class="readerTop"><button class="favBtn ' + (fav ? 'active' : '') + '" onclick="event.stopPropagation();toggleFavReader(' + o.i + ')">' + (fav ? '★ مفضل' : '☆ مفضل') + '</button></div><b>' + xSafe(o.r.name) + '</b><small>' + xSafe(o.r.rewaya) + ' • ' + o.r.surahList.length + ' سورة</small></div>'; };
         if (!items.length) { host.innerHTML = '<div class="favEmpty" style="grid-column:1/-1">لا يوجد قارئ/رواية مطابقة.</div>'; decorateCards(); return; }
-        host.innerHTML = items.slice(0, 40).map(card).join(''); decorateCards();
-        var pos = 40;
-        (function more() {
-            if (tok !== LRC || pos >= items.length) return;
-            var h = ''; for (var k = 0; k < 30 && pos < items.length; k++, pos++) h += card(items[pos]);
+        /* عرض تدريجي حسب التمرير: لا تُبنى آلاف البطاقات دفعة واحدة (كانت تجمّد الأزرار عدة ثوانٍ على الهواتف) */
+        var pos = 0, STEP = 36;
+        try { if (host.__io) { host.__io.disconnect(); host.__io = null; } } catch (e) { }
+        host.innerHTML = '';
+        var sent = document.createElement('div'); sent.className = 'readerMore'; sent.style.cssText = 'grid-column:1/-1;min-height:40px;text-align:center;color:var(--muted);font-size:.85em';
+        function more() {
+            if (tok !== LRC) return;
+            var h = ''; for (var k = 0; k < STEP && pos < items.length; k++, pos++) h += card(items[pos]);
+            if (sent.parentNode) sent.parentNode.removeChild(sent);
             host.insertAdjacentHTML('beforeend', h);
-            if (pos >= items.length) decorateCards();
-            setTimeout(more, 30);
-        })();
+            if (pos < items.length) { sent.textContent = 'عرض ' + pos + ' من ' + items.length + ' — تابع التمرير'; host.appendChild(sent); }
+            decorateCards();
+        }
+        more();
+        if (pos < items.length) {
+            if (window.IntersectionObserver) {
+                var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { if (tok !== LRC) { io.disconnect(); return; } more(); if (pos >= items.length) io.disconnect(); else { io.unobserve(sent); io.observe(sent); } } }, { rootMargin: '900px 0px' });
+                host.__io = io; io.observe(sent);
+            } else { (function all() { if (tok !== LRC || pos >= items.length) return; more(); setTimeout(all, 60); })(); }
+        }
     };
     var _or = window.openReader;
     window.openReader = async function () { var r = await _or.apply(this, arguments); decorateProfile(); return r; };

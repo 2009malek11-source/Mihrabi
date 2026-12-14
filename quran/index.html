@@ -16,28 +16,28 @@
 html.v6-intro,html.v6-intro body{background:hsl(calc(var(--ah,163) + 2.4), min(100%, calc(67.2% * var(--as,1))), 12.0%)!important;overflow:hidden}
 html.v6-intro .app,html.v6-intro header.top,html.v6-intro #v101Dock,html.v6-intro nav.nav,html.v6-intro #nvHead,html.v6-intro #nvNav{visibility:hidden}
 #v6Intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,hsl(calc(var(--ah,163) + 0.4), min(100%, calc(65.5% * var(--as,1))), 22.7%) 0,hsl(calc(var(--ah,163) + 2.4), min(100%, calc(67.2% * var(--as,1))), 12.0%) 62%,hsl(calc(var(--ah,163) + 2.5), min(100%, calc(70.7% * var(--as,1))), 8.0%) 100%);color:#fff;display:grid;place-items:center;direction:rtl;opacity:1;transition:opacity .4s ease}
-#v6Intro.out{opacity:0;pointer-events:none}
+#v6Intro.out{opacity:0;pointer-events:none;transition:opacity .6s ease}
 /* القاعدة: كل عنصر ظاهر افتراضياً، والإخفاء الأوّلي داخل الحركة نفسها (from + backwards) — فإن لم يدعم الجهاز الحركات تظهر المقدمة ثابتة بدل أن تبقى فارغة */
-#v6Intro .pat{position:absolute;top:0;left:0;right:0;bottom:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c46e' stroke-width='1'%3E%3Cpath d='M36 6l7 13 14-5-5 14 13 8-13 8 5 14-14-5-7 13-7-13-14 5 5-14-13-8 13-8-5-14 14 5z'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;animation:iFade 1.2s .05s ease-out backwards;--o:.08}
-#v6Intro .frame{position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:1px solid rgba(232,196,110,.55);border-radius:6px;animation:iFade .6s .05s ease-out backwards;--o:1}
+#v6Intro .pat{display:none!important;position:absolute;top:0;left:0;right:0;bottom:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c46e' stroke-width='1'%3E%3Cpath d='M36 6l7 13 14-5-5 14 13 8-13 8 5 14-14-5-7 13-7-13-14 5 5-14-13-8 13-8-5-14 14 5z'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;animation:iFade 1.2s .05s ease-out backwards;--o:.08}
+#v6Intro .frame{display:none!important;position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:1px solid rgba(232,196,110,.55);border-radius:6px;animation:iFade .6s .05s ease-out backwards;--o:1}
 #v6Intro .frame:before{content:"";position:absolute;top:5px;left:5px;right:5px;bottom:5px;border:1px solid rgba(232,196,110,.25);border-radius:3px}
-#v6Intro .glow{position:absolute;left:50%;top:42%;width:min(80vw,420px);height:min(80vw,420px);margin:calc(min(80vw,420px)/-2) 0 0 calc(min(80vw,420px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(240,201,105,.30),rgba(240,201,105,0) 66%);animation:iGlow 1.2s .1s ease-out backwards}
+#v6Intro .glow{position:absolute;left:50%;top:42%;width:min(80vw,420px);height:min(80vw,420px);margin:calc(min(80vw,420px)/-2) 0 0 calc(min(80vw,420px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(240,201,105,.14),rgba(240,201,105,0) 66%);animation:iGlow 2.6s .2s ease-out backwards}
 #v6Intro .center{position:relative;display:grid;justify-items:center;gap:12px;text-align:center}
-#v6Intro .lg{width:min(68vw,300px);height:auto;display:block;filter:drop-shadow(0 0 18px rgba(240,201,105,.28));animation:iLogo 1.0s .25s cubic-bezier(.22,.7,.2,1) backwards}
-#v6Intro .rule{width:min(210px,52vw);height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,#e8c46e,transparent);animation:iRule .7s 1.0s ease-out backwards}
-#v6Intro .bism{font-size:clamp(15px,4.2vw,20px);color:#ead397;letter-spacing:.02em;animation:iFade .8s 1.35s ease-out backwards;--o:1}
-#v6Intro .sub{font-size:11px;letter-spacing:.5em;color:rgba(234,211,151,.7);padding-inline-start:.5em;animation:iFade .7s 1.7s ease-out backwards;--o:1}
+#v6Intro .lg{width:min(68vw,300px);height:auto;display:block;filter:drop-shadow(0 0 18px rgba(240,201,105,.28));animation:iLogo 1.8s .4s cubic-bezier(.22,.7,.2,1) backwards}
+#v6Intro .rule{width:min(210px,52vw);height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,#e8c46e,transparent);animation:iRule 1.2s 1.9s ease-out backwards}
+#v6Intro .bism{font-size:clamp(15px,4.2vw,20px);color:#ead397;letter-spacing:.02em;animation:iFade 1.3s 2.5s ease-out backwards;--o:1}
+#v6Intro .sub{font-size:11px;letter-spacing:.5em;color:rgba(234,211,151,.7);padding-inline-start:.5em;animation:iFade 1.1s 3.2s ease-out backwards;--o:1}
 @keyframes iLogo{from{opacity:0;transform:scale(.94) translateY(6px);filter:blur(6px) drop-shadow(0 0 0 rgba(240,201,105,0))}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 18px rgba(240,201,105,.28))}}
 @keyframes iFade{from{opacity:0}to{opacity:var(--o,1)}}
 @keyframes iGlow{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 @keyframes iRule{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
-html.v6-intro #updToast{display:none!important}
+html.v6-intro #updToast,html.v6-intro #netBar{display:none!important}
 @media(prefers-reduced-motion:reduce){#v6Intro *{animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = 'a3f33576be'; window.__t = 1797242196;
+window.__b = 'ce21d18b0b'; window.__t = 1797242808;
 </script><script>
 (function () {
     try {
@@ -231,7 +231,7 @@ html{--mushaf-font:28px}
 (function () {
     /* مقدمة 5 ثوانٍ (4.6 عرض + 0.4 تلاشي) بلا شريط تقدّم؛ يجري خلالها فحص التحديث الإجباري (updater.js) فلا يرى المستخدم أي أثر لنسخة قديمة. إن أُعيد تحميل الصفحة أثناءها (تحديث صامت) تُكمل من اللحظة نفسها بتأخير سالب فلا يلاحظ المستخدم. */
     var done = 0, e = document.getElementById('v6Intro'), now = Date.now(), t0 = now;
-    try { var o = +sessionStorage.getItem('v6t0'); if (o && now - o < 2900) t0 = o; else sessionStorage.setItem('v6t0', String(now)); } catch (x) { }
+    try { var o = +sessionStorage.getItem('v6t0'); if (o && now - o < 5000) t0 = o; else sessionStorage.setItem('v6t0', String(now)); } catch (x) { }
     var el = now - t0;
     function out() {
         if (done) return; done = 1;
@@ -239,7 +239,7 @@ html{--mushaf-font:28px}
         try { sessionStorage.setItem('v6i', '1'); } catch (x) { }
         if (!e) return;
         e.classList.add('out');
-        setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 450);
+        setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 700);
     }
     var seen = 0; try { seen = sessionStorage.getItem('v6i'); } catch (x) { }
     window.v6IntroSkip = out;
@@ -256,7 +256,7 @@ html{--mushaf-font:28px}
         } catch (x) { }
     }
     /* نقاط التحميل + انتظار فحص أحدث نسخة عند ضعف الإنترنت (حتى 9 ثوانٍ) ثم يُفتح الموقع بما هو متاح */
-    var dots = null, t9 = Date.now() - el + 80000, tSlow = Date.now() - el + 7000, tSkel = Date.now() - el + 3000;
+    var dots = null, t9 = Date.now() - el + 80000, tSlow = Date.now() - el + 7000, tSkel = Date.now() - el + 5100;
     if (e) { try {
         var st = document.createElement('style'); st.textContent = '#mDots{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:5;pointer-events:none;font:600 .85rem/1.6 Tahoma,Arial,sans-serif;color:#ead397;direction:rtl}#mDots i{display:none}#mDots b{display:block;width:min(240px,62vw);height:8px;margin:0 auto;border-radius:99px;background:linear-gradient(100deg,rgba(240,194,90,.18) 30%,rgba(255,236,170,.85) 50%,rgba(240,194,90,.18) 70%);background-size:220% 100%;animation:mShim 1.3s linear infinite}#mDots small{display:block;margin-top:8px;opacity:0;transition:opacity .4s}#mDots.slow small{opacity:.9}@keyframes mShim{0%{background-position:120% 0}100%{background-position:-120% 0}}#mSkel{position:absolute;inset:0;z-index:4;display:none;padding:14px 14px 0;background:#0b3d30;direction:rtl}#v6Intro.skel>*:not(#mSkel):not(#mDots){opacity:0!important;transition:opacity .3s}#v6Intro.skel #mSkel{display:block}#v6Intro.skel #mDots{bottom:4%}#mSkel i,#mSkel .g i{display:block;border-radius:18px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,236,170,.16) 50%,rgba(255,255,255,.06) 70%);background-size:220% 100%;animation:mShim 1.4s linear infinite}#mSkel .h{height:46px;border-radius:14px;margin-bottom:14px}#mSkel .b{height:min(34vw,210px);margin-bottom:14px;border-radius:22px}#mSkel .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}#mSkel .g i{height:104px}#mSkel .c{height:120px;margin-bottom:12px}#mSkel .c.s{height:80px;width:70%}@media (min-width:700px){#mSkel{padding:20px 8vw 0}#mSkel .g{grid-template-columns:repeat(6,1fr)}}@media (prefers-reduced-motion:reduce){#mSkel i,#mSkel .g i{animation:none}}@media (prefers-reduced-motion:reduce){#mDots b{animation:none}}';
         document.head.appendChild(st);
@@ -271,7 +271,7 @@ html{--mushaf-font:28px}
         out();
     }
     var t0q = Date.now();
-    setTimeout(waitOut, quick ? 150 : Math.max(300, 2900 - el));
+    setTimeout(waitOut, quick ? 150 : Math.max(300, 5000 - el));
     if (e) e.addEventListener('click', function () { if (!(window.__mChecking || window.__mRd) || navigator.onLine === false) out(); });
 })();
 </script><div class="app">
@@ -12798,7 +12798,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 })();
 </script>
 
-<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="qfl.js?v=2" defer></script><script src="library-client.js?v=1" defer></script><script src="netbar.js?h=378799f994"></script><script src="script.451e714e44.js?h=183c4217c1" defer></script>
+<link rel="stylesheet" href="style.6811ad183b.css?h=434524df56"><script src="qfl.js?v=2" defer></script><script src="library-client.js?v=1" defer></script><script src="netbar.js?h=378799f994"></script><script src="script.451e714e44.js?h=f3d6c03ce0" defer></script>
 <script src="assistant-cmd.2559bdf697.js?h=89def5db19" defer></script>
 <script src="travel.575fe86c2d.js?h=da8c2db4ae" defer></script>
 <script src="reciters-nationality.7cebd14c9a.js?h=7cebd14c9a" defer></script><script src="playlist.29cb6d27a9.js?h=29cb6d27a9" defer></script>
