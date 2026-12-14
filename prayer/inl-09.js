@@ -1,3 +1,4 @@
+if (typeof formatBytes === 'undefined') { window.formatBytes = function (n) { n = +n || 0; var u = ['B', 'KB', 'MB', 'GB'], i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(1) : n) + ' ' + u[i]; }; }
 
 (function () {
     'use strict';

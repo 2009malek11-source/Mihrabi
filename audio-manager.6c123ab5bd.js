@@ -235,8 +235,10 @@
     // تنزيل الملفات الصوتية بهدوء بعد أول تحميل (مرة واحدة، دون تعطيل الواجهة)
     function idle() {
         if (!navigator.onLine) return;
+        /* ملفات الأذان نحو 6 ميغابايت: لا تُحمَّل استباقياً على بيانات الجوال أو الشبكات البطيئة أو وضع توفير البيانات؛ تُحمَّل عند أول تشغيل أو من زر «تنزيل» */
+        try { var cn = navigator.connection; if (cn && (cn.saveData || cn.type === 'cellular' || /(^|-)2g|3g/.test(cn.effectiveType || '') || cn.downlink < 1.5)) return; } catch (e) { }
         try { if (localStorage.getItem('muslim-notify-audio-warm') === (window.__b || '1')) return; } catch (e) { }
         ensureOffline().then(function (r) { if (!r.missing.length) { try { localStorage.setItem('muslim-notify-audio-warm', window.__b || '1'); } catch (e) { } } }).catch(function () { });
     }
-    window.addEventListener('load', function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(idle, { timeout: 8000 }); else idle(); }, 4000); });
+    window.addEventListener('load', function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(idle, { timeout: 8000 }); else idle(); }, 25000); });
 })();
