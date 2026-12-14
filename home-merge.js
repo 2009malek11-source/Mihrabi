@@ -1,7 +1,7 @@
 /* دمج الأقسام المتقاربة: لا حذف للميزات، فقط إخفاء البلاطات المكررة وإتاحتها من داخل القسم الأم */
 (function () {
   'use strict';
-  var HIDE = ["show('khatmah')", "show('modes')", "show('repeatAyah')"];
+  var HIDE = ["show('khatmah')", "show('modes')"];
   function tiles() {
     [].forEach.call(document.querySelectorAll('#home [onclick]'), function (e) {
       var o = e.getAttribute('onclick') || '';
@@ -20,18 +20,16 @@
     b = document.createElement('div'); b.id = id + 'MgBar'; b.className = 'mgBar';
     items.forEach(function (it) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = it[0];
-      x.onclick = function () { try { (new Function(it[1]))(); } catch (e) { } };
+      x.onclick = function () { try { it[1](); } catch (e) { } };
       b.appendChild(x);
     });
     var first = sec.querySelector(':scope > .section'); if (first) sec.insertBefore(b, first.nextSibling); else sec.insertBefore(b, sec.firstChild);
   }
   function run() {
     tiles();
-    bar('adhkar', [['الأوضاع: نوم • صباح • مساء • سفر', "show('modes');initModes()"]]);
-    bar('daily', [['الختمة', "show('khatmah');renderKhatmah()"]]);
+    bar('adhkar', [['الأوضاع: نوم • صباح • مساء • سفر', function () { show('modes'); }]]);
+    bar('daily', [['الختمة', function () { show('khatmah'); }]]);
     bar('mushaf107', []);
-    var rd = document.getElementById('readers');
-    if (rd) bar('readers', [['تكرار الآية', "show('repeatAyah');initRepeatAyah()"]]);
   }
   var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 250); }).observe(document.body, { childList: true, subtree: true });
   if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);

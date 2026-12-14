@@ -145,13 +145,20 @@
         catch (e) { }
     }
     async function post(path, body) {
-        var r = await fetch(api() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        var j = null;
-        try {
-            j = await r.json();
+        /* إعادة المحاولة عند انقطاع الشبكة أو أخطاء الخادم المؤقتة (بدء بارد للدالة السحابية) */
+        var delays = [0, 1500, 4000], last = null, i, r, j;
+        for (i = 0; i < delays.length; i++) {
+            if (delays[i]) await new Promise(function (ok) { setTimeout(ok, delays[i]); });
+            try {
+                r = await fetch(api() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                j = null;
+                try { j = await r.json(); } catch (e) { }
+                if (r.status >= 500 || r.status === 429) { last = { status: r.status, json: j || {} }; continue; }
+                return { status: r.status, json: j || {} };
+            }
+            catch (e) { last = null; if (i === delays.length - 1) throw e; }
         }
-        catch (e) { }
-        return { status: r.status, json: j || {} };
+        return last || { status: 0, json: {} };
     }
     async function doSync(force, sub0) {
         if (busy)
@@ -182,18 +189,25 @@
             s2.lastError = msg === 'capacity' ? 'الخدمة وصل لحده الأقصى من الأجهزة' : msg;
             setSt(s2);
             refreshUI();
+            if (!r.status || r.status >= 500) retryLater();
             return false;
         }
         catch (e) {
             var s3 = st();
-            s3.lastError = 'تعذّر الاتصال بالخدمة';
+            s3.lastError = 'تعذّر الاتصال بالخدمة — ستُعاد المحاولة تلقائيًا';
             setSt(s3);
             refreshUI();
+            retryLater();
             return false;
         }
         finally {
             busy = false;
         }
+    }
+    var retryN = 0, retryT = 0;
+    function retryLater() {
+        if (retryN >= 4) { retryN = 0; return; }
+        clearTimeout(retryT); retryT = setTimeout(function () { retryN++; doSync(true).then(function (ok) { if (ok) retryN = 0; }); }, [20e3, 60e3, 180e3, 600e3][retryN]);
     }
     function schedSync() {
         if (!api() || !vkey())
