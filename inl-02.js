@@ -1485,7 +1485,7 @@ function renderKhatmah() {
         return;
     if (!s.options.length)
         s.innerHTML = S.map((n, i) => `<option value="${i + 1}">${i + 1}. ${v27Escape(n)}</option>`).join('');
-    const saved = JSON.parse(localStorage.getItem('quran-m09-v27-khatmah') || 'null') || { surah: 1, ayah: 0 };
+    let saved = null; try { saved = JSON.parse(localStorage.getItem('quran-m09-v27-khatmah') || 'null'); } catch (e) { } if (!saved || typeof saved !== 'object') saved = { surah: 1, ayah: 0 };
     s.value = String(saved.surah || 1);
     document.getElementById('khatmahAyah').value = String(saved.ayah || 0);
     const done = (Number(SURAH_AYAH_OFFSETS?.[Number(saved.surah) - 1] || 0) + Number(saved.ayah || 0)), total = 6236, p = Math.min(100, Math.round(done / total * 100));
