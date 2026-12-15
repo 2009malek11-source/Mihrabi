@@ -99,20 +99,19 @@
             if (!list)
                 return;
             let shown = 0, tot = 0;
-            list.querySelectorAll('.reader[data-reciter-index]').forEach(c => {
-                const r = RECITERS[+c.dataset.reciterIndex];
-                tot++;
-                let ok = true;
-                if (r) {
-                    if (favOnly && !isFavReader(r))
-                        ok = false;
-                    if (fullOnly && !(r.surahList && r.surahList.length >= 114))
-                        ok = false;
-                }
-                c.style.display = ok ? '' : 'none';
-                if (ok)
-                    shown++;
-            });
+            const okR = r => { if (!r) return true; if (favOnly && !isFavReader(r)) return false; if (fullOnly && !(r.surahList && r.surahList.length >= 114)) return false; return true; };
+            if (Array.isArray(list.__items)) {
+                tot = list.__items.length;
+                list.__items.forEach(i => { if (okR(RECITERS[i])) shown++; });
+                list.querySelectorAll('.reader[data-reciter-index]').forEach(c => { c.style.display = okR(RECITERS[+c.dataset.reciterIndex]) ? '' : 'none'; });
+            } else {
+                list.querySelectorAll('.reader[data-reciter-index]').forEach(c => {
+                    tot++;
+                    const ok = okR(RECITERS[+c.dataset.reciterIndex]);
+                    c.style.display = ok ? '' : 'none';
+                    if (ok) shown++;
+                });
+            }
             const n = $('v101RdrCount');
             if (n)
                 n.textContent = tot ? `${shown} من ${tot}` : '';

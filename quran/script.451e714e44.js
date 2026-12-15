@@ -2438,6 +2438,7 @@
         var query = String(q || '').trim().toLowerCase(), tok = ++LRC;
         var items = RECITERS.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return readerMatchesFilter(o.r) && (!query || MSH(o.r.name, query) || (o.r.search || []).some(function (x) { return MSH(x, query); })); });
         var card = function (o) { var fav = isFavReader(o.r); return '<div class="reader" data-reciter-index="' + o.i + '" onclick="openReader(' + o.i + ')"><div class="readerTop"><button class="favBtn ' + (fav ? 'active' : '') + '" onclick="event.stopPropagation();toggleFavReader(' + o.i + ')">' + (fav ? '★ مفضل' : '☆ مفضل') + '</button></div><b>' + xSafe(o.r.name) + '</b><small>' + xSafe(o.r.rewaya) + ' • ' + o.r.surahList.length + ' سورة</small></div>'; };
+        host.__items = items.map(function (o) { return o.i; });
         if (!items.length) { host.innerHTML = '<div class="favEmpty" style="grid-column:1/-1">لا يوجد قارئ/رواية مطابقة.</div>'; decorateCards(); return; }
         /* عرض تدريجي حسب التمرير: لا تُبنى آلاف البطاقات دفعة واحدة (كانت تجمّد الأزرار عدة ثوانٍ على الهواتف) */
         var pos = 0, STEP = 36;
