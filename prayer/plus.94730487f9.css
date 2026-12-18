@@ -193,3 +193,13 @@ input,select,textarea{font-size:16px!important}
 button,.btn,.stgBtn,.tile,select,.back,a.stgBtn{min-height:44px}.back{min-width:44px}
 .page .card,.page .section{min-width:0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 body{min-height:100vh;min-height:100dvh}.hero{min-height:0}
+
+/* الروايات (خطوط مجمع الملك فهد كما صدرت) */
+.riwTxt{line-height:2.3;text-align:justify;font-kerning:normal;font-feature-settings:normal;text-rendering:optimizeLegibility}
+.riwTxt .mpBsm{font-family:inherit;text-align:center}
+#mushaf107.riwMode #mpModeNote::after{content:" (الروايات تُعرض نصًّا لكل سورة)"}
+.riwChips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* النزول التلقائي يبقى ظاهرًا وقابلًا للّمس حتى في وضع ملء الشاشة والعرضي */
+body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-events:auto!important}
+@media (orientation:landscape) and (max-height:520px){#mpAuto{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:340px;padding:5px 10px}#mpAuto button{width:38px;height:38px}}
