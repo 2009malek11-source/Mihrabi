@@ -103,8 +103,8 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         $('mpGear').onclick = function () { setSet(!$('mpSet').classList.contains('show')); };
         $('mpSetX').onclick = function () { setSet(false); };
         $('mpSet').onclick = function (e) { if (e.target === this) setSet(false); };
-        $('mpPrev').onclick = function () { if (cfg().mode === 'text') stepSurah(-1); else go(page - 1); };
-        $('mpNext').onclick = function () { if (cfg().mode === 'text') stepSurah(1); else go(page + 1); };
+        $('mpPrev').onclick = function () { if (cfg().mode === 'text') stepSurah(-1); else turn(-1); };
+        $('mpNext').onclick = function () { if (cfg().mode === 'text') stepSurah(1); else turn(1); };
         $('mpNum').onchange = function () { go(parseInt(this.value, 10) || 1); };
         $('mpSurah').onchange = function () { var c = chapters && chapters.chapters[+this.value - 1]; if (c)
             go(c.pages[0]); };
@@ -144,8 +144,8 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         document.body.appendChild(ov);
         $('mpOvMinus').onclick = function (e) { e.stopPropagation(); $('mpMinus').click(); };
         $('mpOvPlus').onclick = function (e) { e.stopPropagation(); $('mpPlus').click(); };
-        $('mpOvPrev').onclick = function (e) { e.stopPropagation(); if (cfg().mode === 'text') stepSurah(-1); else go(page - 1); };
-        $('mpOvNext').onclick = function (e) { e.stopPropagation(); if (cfg().mode === 'text') stepSurah(1); else go(page + 1); };
+        $('mpOvPrev').onclick = function (e) { e.stopPropagation(); if (cfg().mode === 'text') stepSurah(-1); else turn(-1); };
+        $('mpOvNext').onclick = function (e) { e.stopPropagation(); if (cfg().mode === 'text') stepSurah(1); else turn(1); };
         $('mpOvExit').onclick = function (e) { e.stopPropagation(); reading(false); };
         document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && document.body.classList.contains('mpReading'))
             reading(false, true); });
@@ -159,15 +159,34 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         });
         ['mpOv'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('click', function () { barsShow(); }, true); });
         var tb = document.querySelector('#mushaf107 .mpTopBar'); if (tb) tb.addEventListener('click', function () { barsShow(); }, true);
-        pg.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-        pg.addEventListener('touchend', function (e) { if (sx === null)
-            return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) {
-            go(dx > 0 ? page + 1 : page - 1);
-        } }, { passive: true });
+        /* المستمعات تُربط على هدف اللمس نفسه: لأن go() يستبدل محتوى الصفحة فيُفصل الهدف عن DOM وتتوقف الأحداث عن الصعود */
+        var tgt = null;
+        function tOff() { if (!tgt) return; tgt.removeEventListener('touchmove', tMove); tgt.removeEventListener('touchend', tEnd); tgt.removeEventListener('touchcancel', tCancel); tgt = null; }
+        function tMove(e) {
+            if (sx === null || cfg().mode === 'text' || flipOff() || e.touches.length !== 1) return;
+            var dx = e.touches[0].clientX - flipT.x, dy = e.touches[0].clientY - flipT.y;
+            if (!flipT.mode) {
+                if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+                if (Math.abs(dx) > Math.abs(dy) * 1.3) { var dir = dx > 0 ? 1 : -1; flipT.mode = flipStart(dir) ? 1 : 2; } else flipT.mode = 2;
+            }
+            if (flipT.mode === 1) { if (e.cancelable) e.preventDefault(); flipT.dx = dx; flipSet(Math.max(0, Math.min(1, dx * flip.dir / (flip.w * .85)))); }
+        }
+        function tEnd(e) {
+            tOff(); if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+            if (flipT.mode === 1 && flip) { var v = Math.abs(flipT.dx) / Math.max(1, Date.now() - flipT.t); flipFinish(flip.p > .3 || (v > .45 && flip.p > .06)); flipT.mode = 0; return; }
+            if (flipT.mode === 2) { flipT.mode = 0; if (cfg().mode !== 'text') return; }
+            if (flipBusy()) return;
+            if (Math.abs(dx) > 60) { go(dx > 0 ? page + 1 : page - 1); }
+        }
+        function tCancel() { tOff(); sx = null; if (flipT.mode === 1 && flip) flipFinish(false); flipT.mode = 0; }
+        pg.addEventListener('touchstart', function (e) {
+            tOff(); sx = e.touches[0].clientX; flipT.x = sx; flipT.y = e.touches[0].clientY; flipT.t = Date.now(); flipT.mode = 0; flipT.dx = 0;
+            tgt = e.target; tgt.addEventListener('touchmove', tMove, { passive: false }); tgt.addEventListener('touchend', tEnd, { passive: true }); tgt.addEventListener('touchcancel', tCancel, { passive: true });
+        }, { passive: true });
         document.addEventListener('keydown', function (e) { if (!$('mushaf107').classList.contains('active') || $('mushaf107').getAttribute('data-view') !== 'read')
             return; if (e.key === 'ArrowLeft')
-            go(page + 1); if (e.key === 'ArrowRight')
-            go(page - 1); if (e.key === 'Escape') setSet(false); });
+            turn(1); if (e.key === 'ArrowRight')
+            turn(-1); if (e.key === 'Escape') setSet(false); });
         window.addEventListener('resize', function () { if ($('mushaf107').classList.contains('active'))
             fit(); });
         riw();
@@ -382,6 +401,56 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     }
     function rotFix() { setTimeout(fit, 300); setTimeout(function () { if (auto.on) { var sc = scroller(); auto.sc = sc; auto.pos = sc.scrollTop; auto.set = sc.scrollTop; auto.last = 0; } }, 450); }
     window.addEventListener('orientationchange', rotFix); window.addEventListener('resize', function () { if (auto.on) rotFix(); });
+    /* ===== تقليب الصفحة الواقعي (وضع الصفحات): الصفحة تتبع الإصبع وتنثني على كعب الكتاب ===== */
+    var flip = null, flipT = { x: 0, y: 0, t: 0, mode: 0, dx: 0 };
+    function flipOff() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('idCalm') || zoomVal() > 1.02 || !($('mushaf107').getAttribute('data-view') === 'read'); } catch (e) { return true; } }
+    function flipBusy() { return !!flip; }
+    function unmark(n, had) { if (had) return; try { var o = xget(), i = o.read.indexOf(n); if (i >= 0) { o.read.splice(i, 1); xsave(o); } } catch (e) { } }
+    function flipStart(dir) {
+        if (flip) return false;
+        var tgt = page + dir; if (tgt < 1 || tgt > 604) return false;
+        var pg = $('mpPage'), wrap = pg && pg.parentElement; if (!pg || !wrap || pg.querySelector('.mpLoad')) return false;
+        var W = pg.offsetWidth, H = pg.offsetHeight; if (W < 80) return false;
+        var clip = document.createElement('div'); clip.className = 'mpFlipClip';
+        clip.style.cssText = 'left:' + pg.offsetLeft + 'px;top:' + pg.offsetTop + 'px;width:' + W + 'px;height:' + H + 'px';
+        var cast = document.createElement('div'); cast.className = 'mpFlipCast'; clip.appendChild(cast);
+        var box = document.createElement('div'); box.className = 'mpFlipBox'; box.style.transformOrigin = dir > 0 ? 'right center' : 'left center';
+        var fr = document.createElement('div'); fr.className = 'mpFlipFront';
+        var cl = pg.cloneNode(true); cl.removeAttribute('id'); [].forEach.call(cl.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); }); cl.style.cssText += ';margin:0;width:' + W + 'px;height:' + H + 'px;min-width:0;animation:none;position:absolute;left:0;top:0';
+        var sh = document.createElement('div'); sh.className = 'mpFlipSh'; fr.appendChild(cl); fr.appendChild(sh);
+        var bk = document.createElement('div'); bk.className = 'mpFlipBack'; bk.style.background = getComputedStyle(pg).backgroundColor;
+        box.appendChild(fr); box.appendChild(bk); clip.appendChild(box); wrap.appendChild(clip);
+        var had = false; try { had = xget().read.indexOf(tgt) >= 0; } catch (e) { }
+        flip = { dir: dir, w: W, p: 0, clip: clip, box: box, sh: sh, cast: cast, from: page, to: tgt, had: had, raf: 0 };
+        go(tgt); flipSet(0); return true;
+    }
+    function flipSet(p) {
+        if (!flip) return; flip.p = p; var th = p * 180, rad = th * Math.PI / 180, W = flip.w;
+        flip.box.style.transform = 'rotateY(' + (flip.dir > 0 ? th : -th) + 'deg)';
+        flip.sh.style.opacity = String(Math.min(.55, Math.sin(rad) * .6));
+        var edge = flip.dir > 0 ? W - W * Math.cos(rad) : W * Math.cos(rad);
+        if (th >= 90 || th <= 0) { flip.cast.style.opacity = '0'; return; }
+        flip.cast.style.opacity = String(Math.sin(rad) * .9);
+        if (flip.dir > 0) { flip.cast.style.cssText += ';left:0;width:' + edge + 'px;background:linear-gradient(to left,rgba(0,0,0,.34),rgba(0,0,0,0) 90px)'; }
+        else { flip.cast.style.cssText += ';left:' + edge + 'px;width:' + (W - edge) + 'px;background:linear-gradient(to right,rgba(0,0,0,.34),rgba(0,0,0,0) 90px)'; }
+    }
+    function flipClean() { if (!flip) return; try { flip.clip.remove(); } catch (e) { } cancelAnimationFrame(flip.raf); flip = null; }
+    function flipFinish(commit) {
+        if (!flip) return; var f = flip, from = f.p, to = commit ? 1 : 0, t0 = 0, dur = 120 + 340 * Math.abs(to - from);
+        (function step(t) {
+            if (!flip || flip !== f) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+            flipSet(from + (to - from) * e);
+            if (k < 1) { f.raf = requestAnimationFrame(step); return; }
+            if (commit) { var tries = 0; (function wait() { var pg = $('mpPage'); if (pg && pg.querySelector('.mpLoad') && tries++ < 40) { setTimeout(wait, 50); return; } flipClean(); })(); }
+            else { unmark(f.to, f.had); flipClean(); go(f.from); }
+        })(performance.now ? performance.now() : Date.now());
+        f.raf = 0;
+    }
+    function turn(dir) {
+        if (cfg().mode === 'text') { go(page + dir); return; }
+        if (flip || flipOff() || !flipStart(dir)) { if (!flip) go(page + dir); return; }
+        flipFinish(true);
+    }
     function go(n) {
         var sec0 = $('mushaf107'); if (sec0 && sec0.getAttribute('data-view') !== 'read') sec0.setAttribute('data-view', 'read');
         n = Math.max(1, Math.min(604, n | 0 || 1));
