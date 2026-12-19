@@ -5,8 +5,10 @@ fonts/KFGQPC-Susi-V30.ttf
 fonts/KFGQPC-Warsh-V30.ttf
 fonts/LICENSE-KFGQPC.txt
 fonts/UthmanicDouri-V20.ttf
+inl-02.js
 mushaf.2c3d9931e4.js
 plus.94730487f9.css
+qsearch.js
 riwaya/bazzi.json
 riwaya/duri.json
 riwaya/qalun.json
