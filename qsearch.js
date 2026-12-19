@@ -16,7 +16,7 @@
         if ($('quranSrch')) return;
         var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         var s = document.createElement('section'); s.id = 'quranSrch'; s.className = 'page';
-        s.innerHTML = '<div class="section"><button class="back" onclick="show(\'home\')">←</button><div><h2>🔍 البحث في القرآن</h2><p>اكتب كلمة أو جزءًا من آية (بدون تشكيل).</p></div></div>' +
+        s.innerHTML = '<div class="section"><button class="back" onclick="show(\'mushaf107\')">←</button><div><h2>🔍 البحث في القرآن</h2><p>اكتب كلمة أو جزءًا من آية (بدون تشكيل).</p></div></div>' +
             '<div class="card"><input id="qsIn" class="qsIn" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="مثال: الصبر، رحمة، ولا تقربوا"><div id="qsOut"><div class="qsN">اكتب كلمتين على الأقل من حرفين.</div></div></div>';
         var ref = document.querySelector('section.page'); (ref ? ref.parentNode : document.body).appendChild(s);
         $('qsIn').addEventListener('input', function () { clearTimeout(timer); var q = this.value; timer = setTimeout(function () { run(q); }, 350); });
@@ -46,15 +46,9 @@
             show('mushaf107'); var M = window.v107Mushaf; if (M) { M.open(); M.go(pg); }
         }).catch(function () { show('mushaf107'); });
     }
-    function tile() {
-        var menu = document.querySelector('#home .menu'); if (!menu || $('qsTile')) return;
-        var t = document.createElement('div'); t.id = 'qsTile'; t.className = 'tile'; t.setAttribute('onclick', "show('quranSrch')");
-        t.innerHTML = '<span class="ico">🔍</span><b>البحث في القرآن</b><small>ابحث بكلمة أو جزء آية (بدون تشكيل)</small>';
-        menu.insertBefore(t, menu.children[1] || null);
-    }
+    function tile() { var t = $('qsTile'); if (t && t.parentNode) t.parentNode.removeChild(t); } /* القسم نُقل إلى داخل المصحف */
     function init() { build(); tile(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 700); }); else setTimeout(init, 700);
-    var n = 0, iv = setInterval(function () { tile(); if ($('qsTile') || ++n > 20) clearInterval(iv); }, 800);
 })();
 
 /* رابط مباشر ?open=quranSrch */

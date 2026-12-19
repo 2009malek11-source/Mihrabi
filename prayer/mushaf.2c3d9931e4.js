@@ -67,11 +67,14 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             '<div class="mpHero"><div class="mpOrn" aria-hidden="true">﷽</div><h1>القرآن الكريم</h1><p>اختر المصحف الذي تريد قراءته</p></div>' +
             '<div class="mpEds" id="mpEds"></div>' +
             '<button class="mpContinue" id="mpContinue"></button>' +
+            '<div class="mpHomeRow">' +
             '<button class="mpContinue mpTafHome" id="mpTafHome" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg> كتب التفسير</button>' +
+            '<button class="mpContinue mpTafHome" id="mpQsHome" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg> بحث في القرآن</button>' +
+            '</div>' +
             '<div class="mpWird" id="mpWird"></div>' +
             '</div>' +
             '<div class="mpRead">' +
-            '<div class="mpTopBar"><button class="mpBack" id="mpBack" aria-label="رجوع">' + IC.r + '</button><b id="mpTitle">القرآن الكريم</b><span class="mpTbBtns"><button class="mpGear" id="mpRepTop" aria-label="تكرار الآية أو الصفحة">↻</button><button class="mpGear" id="mpBm" aria-label="علامة على هذه الصفحة"></button><button class="mpGear" id="mpGear" aria-label="إعدادات المصحف">' + IC.gear + '</button></span></div>' +
+            '<div class="mpTopBar"><button class="mpBack" id="mpBack" aria-label="رجوع">' + IC.r + '</button><b id="mpTitle">القرآن الكريم</b><span class="mpTbBtns"><button class="mpGear" id="mpRepTop" aria-label="تكرار الآية أو الصفحة">↻</button><button class="mpGear" id="mpQs" aria-label="بحث في القرآن"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="mpGear" id="mpBm" aria-label="علامة على هذه الصفحة"></button><button class="mpGear" id="mpGear" aria-label="إعدادات المصحف">' + IC.gear + '</button></span></div>' +
             '<div class="mpNav"><button id="mpPrev" aria-label="الصفحة السابقة">' + IC.r + '</button><div class="mpPn"><input id="mpNum" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"><span class="mini">/ 604</span></div><button id="mpNext" aria-label="الصفحة التالية">' + IC.l + '</button></div>' +
             '<div class="mpSel"><select id="mpSurah" aria-label="السورة"></select><select id="mpJuz" aria-label="الجزء"></select><button id="mpRead" aria-label="وضع القراءة">' + IC.full + '</button></div>' +
             '<div class="mpSq"><input id="mpSq" type="search" autocomplete="off" placeholder="🔍 ابحث عن سورة بالاسم أو الرقم" aria-label="بحث عن سورة"><div class="mpSqRes" id="mpSqRes" hidden></div></div>' +
@@ -97,6 +100,8 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         $('mpEdHafs').onclick = function () { view('read'); go(cfg().page || 1); };
         $('mpContinue').onclick = $('mpEdHafs').onclick;
         $('mpTafHome').onclick = function () { if (window.MushafTafsir) MushafTafsir.open('1:1'); };
+        function goQs() { if (window.show) show('quranSrch'); }
+        $('mpQsHome').onclick = goQs; $('mpQs').onclick = goQs;
         $('mpHomeBack').onclick = function () { show('home'); };
         $('mpBack').onclick = function () { if (document.body.classList.contains('mpReading')) { reading(false); return; } view('pick'); };
         $('mpBm').onclick = bmToggle; bmMark();
