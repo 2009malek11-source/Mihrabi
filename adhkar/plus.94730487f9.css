@@ -220,3 +220,4 @@ body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-ev
 .mpFlipFront{contain:paint;transform:translateZ(0)}.mpFlipBox{transition:none!important}
 
 .mpHomeRow{display:flex;gap:10px}.mpHomeRow .mpTafHome{flex:1;margin-top:10px;padding-inline:8px;font-size:.95rem}
+.mpRiwDl{display:grid;gap:8px;margin-top:8px}.mpRiwRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid rgba(127,127,127,.25);border-radius:12px}.mpRiwRow button{flex:none;white-space:nowrap}#mpRiwNote button{margin-top:6px}
