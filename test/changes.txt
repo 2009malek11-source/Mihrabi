@@ -1,0 +1,15 @@
+fonts/KFGQPC-Bazzi-V30.ttf
+fonts/KFGQPC-Qalun-V30.ttf
+fonts/KFGQPC-Shubah-V30.ttf
+fonts/KFGQPC-Susi-V30.ttf
+fonts/KFGQPC-Warsh-V30.ttf
+fonts/LICENSE-KFGQPC.txt
+fonts/UthmanicDouri-V20.ttf
+mushaf.2c3d9931e4.js
+plus.94730487f9.css
+riwaya/bazzi.json
+riwaya/duri.json
+riwaya/qalun.json
+riwaya/shuba.json
+riwaya/susi.json
+riwaya/warsh.json
