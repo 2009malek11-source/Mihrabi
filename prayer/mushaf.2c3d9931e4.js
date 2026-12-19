@@ -22,7 +22,7 @@
     var RIW = [['hafs', 'حفص عن عاصم', true], ['shuba', 'شعبة عن عاصم', true], ['qalun', 'قالون عن نافع', true], ['warsh', 'ورش عن نافع', true], ['duri', 'الدوري عن أبي عمرو', true], ['susi', 'السوسي عن أبي عمرو', true], ['bazzi', 'البزي عن ابن كثير', true], ['qunbul', 'قنبل عن ابن كثير', false]];
     /* الروايات غير حفص: نص كل رواية من ملف المجمع نفسه، وخطه كما صدر بلا أي تعديل (انظر fonts/LICENSE-KFGQPC.txt) */
     var RIWX = { shuba: ['KFGQPC Shubah V30', 'KFGQPC-Shubah-V30.ttf'], qalun: ['KFGQPC Qalun V30', 'KFGQPC-Qalun-V30.ttf'], warsh: ['KFGQPC Warsh V30', 'KFGQPC-Warsh-V30.ttf'], duri: ['KFGQPC Douri V20', 'UthmanicDouri-V20.ttf'], susi: ['KFGQPC Susi V30', 'KFGQPC-Susi-V30.ttf'], bazzi: ['KFGQPC Bazzi V30', 'KFGQPC-Bazzi-V30.ttf'] };
-    var RIWROOT = (function () { try { return location.pathname.replace(/\/(quran|adhkar|prayer)\/[^\/]*$/, '/').replace(/[^\/]*$/, ''); } catch (e) { return '/'; } })();
+    var RIWROOT = (function () { try { return location.pathname.replace(/\/(quran|adhkar|prayer|test)\/[^\/]*$/, '/').replace(/[^\/]*$/, ''); } catch (e) { return '/'; } })();
     var RIWC = 'muslim-riw-v1', riwData = {}, riwFontOk = {};
     function curRiw() { var r = cfg().riw || 'hafs'; return RIWX[r] ? r : 'hafs'; }
     /* الروايات لا تُحفظ تلقائيًا: تُقرأ عبر الإنترنت، ولا تُخزَّن للاستعمال بلا إنترنت إلا بضغط «تحميل» (keep) */
