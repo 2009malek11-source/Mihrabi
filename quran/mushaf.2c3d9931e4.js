@@ -403,6 +403,9 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
     window.addEventListener('orientationchange', rotFix); window.addEventListener('resize', function () { if (auto.on) rotFix(); });
     /* ===== تقليب الصفحة الواقعي (وضع الصفحات): الصفحة تتبع الإصبع وتنثني على كعب الكتاب ===== */
     var flip = null, flipT = { x: 0, y: 0, t: 0, mode: 0, dx: 0 };
+    /* تحميل مسبق للصفحتين المجاورتين (بياناتهما وخطهما) ليظهر ما تحت الصفحة المنثنية فورًا */
+    var prefT = 0;
+    function prefNb(p) { clearTimeout(prefT); prefT = setTimeout(function () { [p + 1, p - 1].forEach(function (q) { if (q < 1 || q > 604 || cfg().mode === 'text') return; getJSON('pages/' + ('00' + q).slice(-3) + '.json').then(function (dd) { return loadFont(dd.font); }).catch(function () { }); }); }, 350); }
     function flipOff() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('idCalm') || zoomVal() > 1.02 || !($('mushaf107').getAttribute('data-view') === 'read'); } catch (e) { return true; } }
     function flipBusy() { return !!flip; }
     function unmark(n, had) { if (had) return; try { var o = xget(), i = o.read.indexOf(n); if (i >= 0) { o.read.splice(i, 1); xsave(o); } } catch (e) { } }
@@ -746,7 +749,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         $('mpLines').onclick = function (e) { var w = e.target.closest('.w'); if (!w || !w.dataset.vk)
             return; pick(w.dataset.vk); };
         $('mpOvNum').textContent = 'الجزء ' + juzOf(d.page) + ' • صفحة ' + d.page;
-        markRead(d.page); bmMark();
+        markRead(d.page); bmMark(); prefNb(d.page);
         try { document.dispatchEvent(new CustomEvent('mushaf:page', { detail: { page: d.page, surahs: d.surahs || [] } })); } catch (e) { }
         var tt = $('mpTitle'); if (tt) tt.textContent = (d.surahs && d.surahs[0] ? 'سورة ' + d.surahs[0].name_arabic : 'القرآن الكريم') + ' • الجزء ' + juzOf(d.page);
         var c = cfg();
