@@ -384,7 +384,16 @@ function isFavHadith(i) { return readFavStore().hadiths.some(a => a.id === `h-${
 function isFavAdhkar(kind, i) { return readFavStore().adhkar.some(a => a.id === `z-${kind}-${i}`); }
 /* آيفون/آيباد بنظام قديم (iOS 15 فما دون) لا يشغّل بعض الملفات الصوتية: نوضّح أن السبب من النظام لا من الموقع */
 function iosOldNote() { const m = /(iPhone|iPad|iPod).*? OS (\d+)[_.]/.exec(navigator.userAgent || ''); return m && +m[2] <= 15 ? ' — السبب من نظام iOS لديك لأنه قديم، حدّث النظام' : ''; }
-function loadReciterCards(q = '') { const query = (q || '').trim().toLowerCase(); const items = RECITERS.map((r, i) => ({ r, i })).filter(o => readerMatchesFilter(o.r) && (!query || MSH(o.r.name,query) || (o.r.search || []).some(x => MSH(x,query)))); readerList.innerHTML = items.map(o => `<div class="reader" data-reciter-index="${o.i}" onclick="openReader(${o.i})"><div class="readerTop"><button class="favBtn ${isFavReader(o.r) ? 'active' : ''}" onclick="event.stopPropagation();toggleFavReader(${o.i})">${isFavReader(o.r) ? '★ مفضل' : '☆ مفضل'}</button></div><b>${xSafe(o.r.name)}</b><small>${xSafe(o.r.rewaya)} • ${o.r.surahList.length} سورة</small></div>`).join('') || '<div class="favEmpty" style="grid-column:1/-1">لا يوجد قارئ/رواية مطابقة.</div>';  }
+/* بحث القرّاء: بالاسم أو الرواية (حفص، ورش…) أو الأسلوب (حدر، تحقيق، مجوّد، مرتّل) — كل كلمة يجب أن تتطابق مع أي حقل */
+function rdrNorm(t) { return String(t == null ? '' : t).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي'); }
+const RDR_AL = [[/حفص/, 'حفص hafs hafz'], [/شعبه/, 'شعبه shuba shuaba shubah'], [/ورش/, 'ورش warsh'], [/قالون/, 'قالون qalun qaloon'], [/دوري/, 'الدوري دوري douri duri'], [/سوسي/, 'السوسي سوسي susi soosi'], [/بزي/, 'البزي بزي bazzi'], [/قنبل/, 'قنبل qunbul'], [/خلاد/, 'خلاد khallad'], [/هشام/, 'هشام hisham'], [/ذكوان/, 'ابن ذكوان ibn dhakwan'], [/خلف/, 'خلف khalaf'], [/حدر/, 'حدر الحدر hadr'], [/تحقيق/, 'تحقيق tahqiq'], [/تدوير/, 'تدوير tadweer'], [/مجود/, 'مجود مجوّد تجويد mujawwad'], [/مرتل|ترتيل/, 'مرتل ترتيل murattal'], [/معلم/, 'المصحف المعلم معلم teacher']];
+function rdrMatch(r, q) {
+    const tokens = rdrNorm(q).replace(/حذر/g, 'حدر').split(/\s+/).filter(Boolean); if (!tokens.length) return true;
+    const base = [r.name, r.rewaya].concat(r.search || []).map(rdrNorm), joined = base.join(' ');
+    RDR_AL.forEach(a => { if (a[0].test(joined)) base.push(rdrNorm(a[1])); });
+    return tokens.every(t => base.some(h => h.includes(t)) || base.some(h => { try { return MSH(h, t); } catch (e) { return false; } }));
+}
+function loadReciterCards(q = '') { const query = (q || '').trim().toLowerCase(); const items = RECITERS.map((r, i) => ({ r, i })).filter(o => readerMatchesFilter(o.r) && (!query || rdrMatch(o.r, query))); readerList.innerHTML = items.map(o => `<div class="reader" data-reciter-index="${o.i}" onclick="openReader(${o.i})"><div class="readerTop"><button class="favBtn ${isFavReader(o.r) ? 'active' : ''}" onclick="event.stopPropagation();toggleFavReader(${o.i})">${isFavReader(o.r) ? '★ مفضل' : '☆ مفضل'}</button></div><b>${xSafe(o.r.name)}</b><small>${xSafe(o.r.rewaya)} • ${o.r.surahList.length} سورة</small></div>`).join('') || '<div class="favEmpty" style="grid-column:1/-1">لا يوجد قارئ/رواية مطابقة.</div>';  }
 function renderFavorites(type = 'readers') {
     const box = document.getElementById('favoritesList');
     if (!box)
