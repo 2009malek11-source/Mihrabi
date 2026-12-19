@@ -213,3 +213,7 @@ body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-ev
 .mpFlipSh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,rgba(0,0,0,.3));opacity:0;pointer-events:none}
 .mpFlipCast{position:absolute;top:0;bottom:0;opacity:0}
 @media (prefers-reduced-motion:reduce){.mpFlipClip{display:none}}
+
+/* وسوم إشعار ما الجديد */
+#wnCard .wnK{display:inline-block;font-size:.72em;padding:1px 8px;border-radius:999px;background:#0f5a43;color:#fff;vertical-align:middle}#wnCard .wnK-fix{background:#8a5a00}#wnCard .wnK-riwaya,#wnCard .wnK-reader{background:#1f6f8b}
+#wnCard ul{max-height:46vh;overflow:auto}
