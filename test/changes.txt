@@ -13,3 +13,4 @@ riwaya/qalun.json
 riwaya/shuba.json
 riwaya/susi.json
 riwaya/warsh.json
+whatsnew.562cec4c22.js
