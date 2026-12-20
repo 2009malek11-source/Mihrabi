@@ -95,10 +95,10 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             '<div class="mpSetRow"><b>نمط العرض</b><div class="mpMode" id="mpModeSw" role="group" aria-label="نمط العرض"><button type="button" data-m="page">صفحة</button><button type="button" data-m="text">نص</button></div><div class="mini" id="mpModeNote"></div></div>' +
             '<div class="mpSetRow"><b>حجم الخط</b><div class="mpStep"><button id="mpMinus" aria-label="تصغير">A−</button><span id="mpZv" class="mini">100%</span><button id="mpPlus" aria-label="تكبير">A+</button></div></div>' +
             '<div class="mpSetRow"><b>سرعة النزول التلقائي</b><div class="mini">في وضع «نص السورة»: كلما كبّرت الخط (A+) زادت السرعة. اضغط ▶ داخل المصحف للبدء.</div><div class="mpAutoSet"><span class="mini">أبطأ</span><input type="range" id="mpAutoR" min="1" max="10" step="1" aria-label="سرعة النزول التلقائي"><span class="mini">أسرع</span><b id="mpAutoV">3</b></div></div>' +
-            '<div class="mpSetRow"><b>ألوان أحكام التجويد</b><label class="mpInline"><span>تفعيل ألوان التجويد</span><input type="checkbox" id="mpTjOn"></label><div class="mini">تظهر الألوان في نمطَي «صفحة» و«نص». يمكنك إيقاف أي حكم على حدة.</div><div id="mpTjGrp"></div><label class="mpInline"><span>تلوين لفظ الجلالة وكلمة «ربّ» بالأحمر</span><input type="checkbox" id="mpTjRed"></label><button type="button" class="mpTjBtn" id="mpTjLegBtn">🎨 مفتاح الألوان (ما معنى كل لون؟)</button></div>' +
+            '<div class="mpSetRow" id="mpTjRow"><b>ألوان أحكام التجويد</b><label class="mpInline"><span>تفعيل ألوان التجويد</span><input type="checkbox" id="mpTjOn"></label><div class="mini">تظهر الألوان في نمطَي «صفحة» و«نص». يمكنك إيقاف أي حكم على حدة.</div><div id="mpTjGrp"></div><label class="mpInline"><span>تلوين لفظ الجلالة وكلمة «ربّ» بالأحمر</span><input type="checkbox" id="mpTjRed"></label><button type="button" class="mpTjBtn" id="mpTjLegBtn">🎨 مفتاح الألوان (ما معنى كل لون؟)</button></div>' +
             '<div class="mpSetRow"><b>لون الورق</b><div class="mpSw" id="mpSw"></div></div>' +
             '<label class="mpSetRow mpInline"><b>الإطار الذهبي</b><input type="checkbox" id="mpFrameCk"></label>' +
-            '<div class="mpSetRow"><b>القراءة بلا إنترنت</b><div class="mini">احفظ المصحف على جهازك مرة واحدة ليعمل دون إنترنت (حجم كبير نسبيًا — يُفضّل الواي فاي). الصفحات التي تقرؤها تُحفظ تلقائيًا أيضًا.</div><div class="mpDlTrack"><i id="mpDlBar"></i></div><div class="mini" id="mpDlTxt"></div><button type="button" class="primary" id="mpDlBtn">⬇ حفظ المصحف كاملًا (صفحات + نص)</button><button type="button" id="mpDlTxtBtn">⬇ حفظ نص السور فقط (أخف: نحو ٤ م.ب)</button><div class="mini" id="mpDlTx2"></div><b class="mpJuzHd">أو احفظ جزءًا واحدًا فقط</b><div class="mpJuzList" id="mpJuzList"></div><b class="mpJuzHd">الروايات الأخرى — تُحمَّل كلٌّ على حدة</b><div class="mini">تُقرأ أي رواية عبر الإنترنت مباشرة، وإن حمّلتها تعمل بلا إنترنت. حفص المحفوظ يبقى كما هو حتى تحذفه أنت.</div><div id="mpRiwDl" class="mpRiwDl"></div></div>' +
+            '<div class="mpSetRow" id="mpOffRow"><b>القراءة بلا إنترنت</b><div id="mpHafsDl"><div class="mini">احفظ المصحف على جهازك مرة واحدة ليعمل دون إنترنت (حجم كبير نسبيًا — يُفضّل الواي فاي). الصفحات التي تقرؤها تُحفظ تلقائيًا أيضًا.</div><div class="mpDlTrack"><i id="mpDlBar"></i></div><div class="mini" id="mpDlTxt"></div><button type="button" class="primary" id="mpDlBtn">⬇ حفظ المصحف كاملًا (صفحات + نص)</button><button type="button" id="mpDlTxtBtn">⬇ حفظ نص السور فقط (أخف: نحو ٤ م.ب)</button><div class="mini" id="mpDlTx2"></div><b class="mpJuzHd">أو احفظ جزءًا واحدًا فقط</b><div class="mpJuzList" id="mpJuzList"></div><div class="mini" id="mpHafsSt"></div><button type="button" id="mpHafsDel">🗑 حذف المحفوظ من الجهاز</button></div><div id="mpRiwOne" style="display:none"><div class="mini" id="mpRiwOneSt"></div><div class="mpDlTrack"><i id="mpRiwOneBar"></i></div><button type="button" class="primary" id="mpRiwOneBtn"></button></div></div>' +
             '<div class="mpSetRow"><b>قارئ الآية عند اللمس</b><select id="mpRec"></select></div>' +
             '</div></div>' +
             '</div>';
@@ -218,48 +218,46 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         b.onclick = function (e) {
             var x = e.target.closest('button[data-r]'); if (!x) return; var id = x.getAttribute('data-r'), c = cfg(); if (id === (c.riw || 'hafs')) return;
             c.riw = id; if (id !== 'hafs') { c.mode = 'text'; autoStop(); } save(c);
-            b.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === x); }); riwClass(); riwNote(); syncSet();
+            b.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === x); }); riwClass(); riwNote(); syncSet(); capUI();
             if ($('mushaf107').getAttribute('data-view') === 'read') go(page);
         };
     }
     var riwBusy = {};
-    function riwRow(id, name, saved, hint) {
-        var b = riwBusy[id];
-        return '<div class="mpRiwRow" data-id="' + id + '"><div><b>' + esc(name) + '</b><div class="mini">' + (b ? 'جارٍ التحميل… ' + Math.round(b * 100) + '%' : (saved ? 'محمّلة ✔ تعمل بلا إنترنت' : (hint || 'غير محمّلة (تُقرأ عبر الإنترنت)'))) + '</div></div>' +
-            (b ? '<button type="button" disabled>…</button>' : saved ? '<button type="button" data-a="del">حذف</button>' : '<button type="button" class="primary" data-a="get">⬇ تحميل</button>') + '</div>';
-    }
-    function riwDlUI() {
-        var box = $('mpRiwDl'); if (!box) return; var list = RIW.filter(function (r) { return r[2] && r[0] !== 'hafs'; });
-        Promise.all(list.map(function (r) { return riwSavedP(r[0]); })).then(function (st) {
-            var h = '<div class="mpRiwRow" data-id="hafs"><div><b>حفص عن عاصم</b><div class="mini" id="mpHafsSt">…</div></div><button type="button" data-a="delhafs">حذف المحفوظ</button></div>';
-            list.forEach(function (r, i) { h += riwRow(r[0], r[1], st[i]); });
-            box.innerHTML = h; hafsSt();
+    function riwName(id) { return (RIW.filter(function (r) { return r[0] === id; })[0] || [0, ''])[1]; }
+    function riwOneUI() {
+        var id = curRiw(); if (id === 'hafs') return; var st = $('mpRiwOneSt'), b = $('mpRiwOneBtn'), bar = $('mpRiwOneBar'); if (!st || !b) return;
+        if (riwBusy[id]) { st.textContent = 'جارٍ التحميل… ' + Math.round(riwBusy[id] * 100) + '%'; if (bar) bar.style.width = Math.round(riwBusy[id] * 100) + '%'; b.disabled = true; b.textContent = '…'; b.className = ''; return; }
+        riwSavedP(id).then(function (ok) {
+            if (curRiw() !== id) return; b.disabled = false; if (bar) bar.style.width = ok ? '100%' : '0';
+            if (ok) { st.textContent = 'نص «' + riwName(id) + '» محفوظ ✔ يعمل بلا إنترنت.'; b.textContent = '🗑 حذف المحفوظ من الجهاز'; b.className = ''; b.setAttribute('data-a', 'del'); }
+            else { st.textContent = 'نص «' + riwName(id) + '» يُقرأ الآن عبر الإنترنت. احفظه ليعمل بلا إنترنت (حجمه صغير).'; b.textContent = '⬇ حفظ نص الرواية'; b.className = 'primary'; b.setAttribute('data-a', 'get'); }
         });
+    }
+    /* ما يظهر في الإعدادات يتبع ما نملكه فعلًا للرواية المختارة: صفحات؟ تجويد؟ */
+    function capUI() {
+        var id = curRiw(), hf = id === 'hafs';
+        var pb = document.querySelector('#mpModeSw button[data-m="page"]'); if (pb) pb.style.display = hf ? '' : 'none';
+        var tj = $('mpTjRow'); if (tj) tj.style.display = hf ? '' : 'none';
+        var h = $('mpHafsDl'), o = $('mpRiwOne'); if (h) h.style.display = hf ? '' : 'none'; if (o) o.style.display = hf ? 'none' : '';
+        if (hf) hafsSt(); else riwOneUI();
     }
     function hafsSt() { var t = $('mpHafsSt'); if (!t || !window.caches) return; caches.open(MC).then(function (c) { return c.keys(); }).then(function (ks) { var p = 0; ks.forEach(function (k) { if (/pages\/\d{3}\.json$/.test(k.url)) p++; }); t.textContent = p ? 'محفوظ: ' + p + ' من 604 صفحة (يُدار بأزرار الحفظ أعلاه)' : 'غير محفوظ (يُقرأ عبر الإنترنت)'; }).catch(function () { }); }
     function riwDoGet(id) {
-        if (riwBusy[id]) return; riwBusy[id] = .01; riwDlUI(); riwNote();
-        riwDl(id, function (p) { riwBusy[id] = Math.max(.02, p); riwDlUI(); }).then(function () { delete riwBusy[id]; riwDlUI(); riwNote(); }).catch(function () { delete riwBusy[id]; riwDlUI(); riwNote(); var n = $('mpRiwNote'); if (n) n.textContent = 'تعذّر تحميل الرواية. تحقّق من الإنترنت وأعد المحاولة.'; });
+        if (riwBusy[id]) return; riwBusy[id] = .01; riwOneUI();
+        riwDl(id, function (p) { riwBusy[id] = Math.max(.02, p); riwOneUI(); }).then(function () { delete riwBusy[id]; riwOneUI(); }).catch(function () { delete riwBusy[id]; riwOneUI(); var t = $('mpRiwOneSt'); if (t) t.textContent = 'تعذّر الحفظ. تحقّق من الإنترنت وأعد المحاولة.'; });
     }
     function delHafs() {
         if (!window.caches || dl.run) return; if (!confirm('حذف مصحف حفص المحفوظ من جهازك؟ سيُقرأ بعدها عبر الإنترنت، ويمكنك حفظه من جديد.')) return;
         caches.delete(MC).then(function () { Object.keys(cache).forEach(function (k) { delete cache[k]; }); try { refreshJuz(0); } catch (e) { } var b = $('mpDlBtn'); if (b) b.textContent = '⬇ حفظ المصحف كاملًا (صفحات + نص)'; updDl(0, ''); var t = $('mpDlTx2'); if (t) t.textContent = ''; hafsSt(); });
     }
     function bindRiwDl() {
-        var box = $('mpRiwDl'); if (!box) return;
-        box.onclick = function (e) { var b = e.target.closest('button[data-a]'); if (!b) return; var id = b.parentNode.getAttribute('data-id'), a = b.getAttribute('data-a'); if (a === 'get') riwDoGet(id); else if (a === 'delhafs') delHafs(); else if (a === 'del') { if (confirm('حذف هذه الرواية المحمّلة من جهازك؟')) riwDel(id).then(function () { riwDlUI(); riwNote(); }); } };
-        riwDlUI();
+        var d = $('mpHafsDel'); if (d) d.onclick = delHafs;
+        var o = $('mpRiwOneBtn'); if (o) o.onclick = function () { var id = curRiw(); if (id === 'hafs') return; var a = o.getAttribute('data-a'); if (a === 'get') riwDoGet(id); else if (a === 'del' && confirm('حذف نص هذه الرواية المحفوظ من جهازك؟ ستُقرأ بعدها عبر الإنترنت.')) riwDel(id).then(riwOneUI); };
+        capUI();
     }
     function riwNote() {
         var n = $('mpRiwNote'); if (!n) return; var id = curRiw();
         n.textContent = id === 'hafs' ? 'حفص عن عاصم: مصحف المدينة بصفحاته، وبه التلاوة والتفسير وألوان التجويد.' : 'عرض «' + (RIW.filter(function (r) { return r[0] === id; })[0] || [0, ''])[1] + '» نصًّا لكل سورة بخط مجمع الملك فهد، وترقيم الآيات فيه قد يخالف حفصًا. التلاوة الصوتية والتفسير وألوان التجويد خاصة بحفص.';
-        if (id === 'hafs') return;
-        if (riwBusy[id]) { n.appendChild(document.createElement('br')); n.appendChild(document.createTextNode('جارٍ تحميل الرواية… ' + Math.round(riwBusy[id] * 100) + '%')); return; }
-        riwSavedP(id).then(function (ok) {
-            if (curRiw() !== id) return; n.appendChild(document.createElement('br'));
-            if (ok) { n.appendChild(document.createTextNode('✔ هذه الرواية محمّلة وتعمل بلا إنترنت.')); return; }
-            n.appendChild(document.createTextNode('تُقرأ الآن عبر الإنترنت. ')); var b = document.createElement('button'); b.type = 'button'; b.className = 'primary'; b.textContent = '⬇ تحميلها لتعمل بلا إنترنت'; b.onclick = function () { riwDoGet(id); }; n.appendChild(b);
-        });
     }
     function paper() {
         var c = cfg(), p = PAPERS[c.paper] || PAPERS.cream, el = $('mpPage');
