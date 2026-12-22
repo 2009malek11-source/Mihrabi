@@ -539,11 +539,14 @@
         return Promise.all([A.rest('stats_daily?select=day,metric,dim,value&day=gte.' + d14 + '&limit=5000'), A.rest('errors_daily?select=day,count&day=gte.' + d14 + '&limit=2000'), A.rest('admin_alerts?select=id,severity&archived=eq.false&limit=200'), A.rest('content_sources?select=label,status&status=in.(down,degraded)&limit=50')]).then(function (r) {
             var st = r[0] || [], er = r[1] || [], al = r[2] || [], bad = r[3] || [], M = {};
             st.forEach(function (x) { if (x.dim && x.dim !== '') return; var m = M[x.metric] = M[x.metric] || { a: 0, b: 0 }; if (x.day >= d7) m.a += +x.value; else m.b += +x.value; });
+            function top(metric) { var t = {}; st.forEach(function (x) { if (x.metric === metric && x.dim && x.day >= d7) t[x.dim] = (t[x.dim] || 0) + (+x.value); }); return Object.keys(t).sort(function (p, q) { return t[q] - t[p]; }).slice(0, 8).map(function (k) { return k + ' (' + A.ar(t[k]) + ')'; }); }
+            var topS = top('section'), topF = top('feature');
             var ea = 0, eb = 0; er.forEach(function (x) { if (x.day >= d7) ea += +x.count; else eb += +x.count; });
             function pc(a, b) { return b ? ((a - b) / b * 100 >= 0 ? '+' : '') + Math.round((a - b) / b * 100) + '٪' : (a ? 'جديد' : '—'); }
             var rows = Object.keys(M).sort(function (x, y) { return M[y].a - M[x].a; }).slice(0, 14).map(function (k) { return h('tr', null, [h('td', { text: k }), h('td', { text: A.ar(M[k].a) }), h('td', { text: A.ar(M[k].b) }), h('td', { text: pc(M[k].a, M[k].b) })]); });
             return h('div', null, [
                 A.card('ملخص آخر ٧ أيام مقابل الأسبوع الذي قبله', [h('div', { cls: 'mut', text: 'أرقام مجمّعة فقط من إحصاءات الموقع، دون أي بيانات تخصّ شخصًا بعينه.' }), h('table', { cls: 'tbl' }, [h('tr', null, [h('th', { text: 'المقياس' }), h('th', { text: 'هذا الأسبوع' }), h('th', { text: 'قبله' }), h('th', { text: 'التغيّر' })])].concat(rows.length ? rows : [h('tr', null, [h('td', { text: 'لا بيانات بعد', colspan: 4 })])]))]),
+                A.card('الأكثر استخدامًا هذا الأسبوع', [h('div', { text: 'الأقسام: ' + (topS.length ? topS.join('، ') : 'لا بيانات') }), h('div', { text: 'الميزات: ' + (topF.length ? topF.join('، ') : 'لا بيانات') })]),
                 A.card('الأخطاء والتنبيهات', [h('div', { text: 'أخطاء الواجهة: ' + A.ar(ea) + ' (الأسبوع السابق ' + A.ar(eb) + ' — ' + pc(ea, eb) + ')' }), h('div', { text: 'تنبيهات غير مؤرشفة: ' + A.ar(al.length) }), h('div', { text: bad.length ? 'مصادر بها مشكلة الآن: ' + bad.map(function (x) { return x.label; }).join('، ') : 'كل المصادر الخارجية تعمل ✔' })])
             ]);
         });
