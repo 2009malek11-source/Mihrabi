@@ -533,9 +533,25 @@
             A.card('الإشعارات المجدولة', [lBtn, lst]), A.card('حالة الأجهزة المشتركة', [stBtn, stBox]),
             A.card('ملاحظة', [h('div', { cls: 'mut', text: 'يصل الإشعار حتى لو كان الموقع مغلقًا (أندرويد/سطح المكتب، وآيفون بعد إضافة التطبيق للشاشة الرئيسية). تذكيرات الصلاة والأعمال تُرسَل تلقائيًا كل دقيقة لمن فعّلها. لا تحديث تلقائي لهذه الصفحة حفاظًا على رصيد Supabase.' })])]));
     }
+    /* ============ ملخص الأسبوع (مجمّع فقط — لا يقرأ بيانات أشخاص) ============ */
+    function weekly(A) {
+        var h = A.h, d7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), d14 = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+        return Promise.all([A.rest('stats_daily?select=day,metric,dim,value&day=gte.' + d14 + '&limit=5000'), A.rest('errors_daily?select=day,count&day=gte.' + d14 + '&limit=2000'), A.rest('admin_alerts?select=id,severity&archived=eq.false&limit=200'), A.rest('content_sources?select=label,status&status=in.(down,degraded)&limit=50')]).then(function (r) {
+            var st = r[0] || [], er = r[1] || [], al = r[2] || [], bad = r[3] || [], M = {};
+            st.forEach(function (x) { if (x.dim && x.dim !== '') return; var m = M[x.metric] = M[x.metric] || { a: 0, b: 0 }; if (x.day >= d7) m.a += +x.value; else m.b += +x.value; });
+            var ea = 0, eb = 0; er.forEach(function (x) { if (x.day >= d7) ea += +x.count; else eb += +x.count; });
+            function pc(a, b) { return b ? ((a - b) / b * 100 >= 0 ? '+' : '') + Math.round((a - b) / b * 100) + '٪' : (a ? 'جديد' : '—'); }
+            var rows = Object.keys(M).sort(function (x, y) { return M[y].a - M[x].a; }).slice(0, 14).map(function (k) { return h('tr', null, [h('td', { text: k }), h('td', { text: A.ar(M[k].a) }), h('td', { text: A.ar(M[k].b) }), h('td', { text: pc(M[k].a, M[k].b) })]); });
+            return h('div', null, [
+                A.card('ملخص آخر ٧ أيام مقابل الأسبوع الذي قبله', [h('div', { cls: 'mut', text: 'أرقام مجمّعة فقط من إحصاءات الموقع، دون أي بيانات تخصّ شخصًا بعينه.' }), h('table', { cls: 'tbl' }, [h('tr', null, [h('th', { text: 'المقياس' }), h('th', { text: 'هذا الأسبوع' }), h('th', { text: 'قبله' }), h('th', { text: 'التغيّر' })])].concat(rows.length ? rows : [h('tr', null, [h('td', { text: 'لا بيانات بعد', colspan: 4 })])]))]),
+                A.card('الأخطاء والتنبيهات', [h('div', { text: 'أخطاء الواجهة: ' + A.ar(ea) + ' (الأسبوع السابق ' + A.ar(eb) + ' — ' + pc(ea, eb) + ')' }), h('div', { text: 'تنبيهات غير مؤرشفة: ' + A.ar(al.length) }), h('div', { text: bad.length ? 'مصادر بها مشكلة الآن: ' + bad.map(function (x) { return x.label; }).join('، ') : 'كل المصادر الخارجية تعمل ✔' })])
+            ]);
+        });
+    }
+
     window.__admX = {
         tips: TIPS,
-        tabs: [['push', 'إرسال إشعار', pushTab], ['vis', 'مركز الزوار', visitors], ['dev', 'مركز الأجهزة', devices], ['jour', 'رحلة الزائر', journey], ['comms', 'المراسلات', comms], ['rep', 'البلاغات', reports], ['sug', 'الاقتراحات', suggestions], ['tasks', 'المهام التلقائية', tasks], ['src', 'مصادر المحتوى', sources], ['alerts', 'التنبيهات', alerts], ['maint', 'الصيانة المتقدمة', maint], ['devmode', 'وضع المطوّر', dev], ['backup', 'النسخ الاحتياطي', backup], ['status', 'تقرير حالة الميزات', status], ['guide', 'دليل الاستخدام', guide]],
+        tabs: [['push', 'إرسال إشعار', pushTab], ['vis', 'مركز الزوار', visitors], ['dev', 'مركز الأجهزة', devices], ['jour', 'رحلة الزائر', journey], ['comms', 'المراسلات', comms], ['rep', 'البلاغات', reports], ['sug', 'الاقتراحات', suggestions], ['tasks', 'المهام التلقائية', tasks], ['src', 'مصادر المحتوى', sources], ['alerts', 'التنبيهات', alerts], ['maint', 'الصيانة المتقدمة', maint], ['devmode', 'وضع المطوّر', dev], ['backup', 'النسخ الاحتياطي', backup], ['status', 'تقرير حالة الميزات', status], ['weekly', 'ملخص الأسبوع', weekly], ['guide', 'دليل الاستخدام', guide]],
         after: function (A, nav) {
             var cur = ''; try { cur = localStorage.getItem('adm-t') || ''; } catch (e) { }
             A.rest('admin_alerts?select=id&read=eq.false&archived=eq.false&limit=100').then(function (r) { if (!r || !r.length) return; var b = [].slice.call(nav.querySelectorAll('button')).filter(function (x) { return x.textContent.indexOf('التنبيهات') === 0; })[0]; if (b) b.appendChild(A.h('span', { cls: 'badge', text: String(r.length) })); }).catch(function () { });
