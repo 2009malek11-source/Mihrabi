@@ -173,7 +173,7 @@
         var o = cur; blob = null; $('vcPrev').innerHTML = '<span>جارٍ تجهيز البطاقة…</span>';
         draw(o, BGS[bgI]).then(function (cv) { $('vcPrev').innerHTML = ''; cv.setAttribute('aria-label', o.kicker || 'بطاقة'); $('vcPrev').appendChild(cv); return blobOf(cv); }).then(function (b) { blob = b; }).catch(function () { $('vcPrev').textContent = 'تعذّر تجهيز البطاقة'; });
     }
-    function fname() { return 'almuslim-card-' + Date.now() + '.png'; }
+    function fname() { return 'mihrabi-card-' + Date.now() + '.png'; }
     function save() {
         if (!blob) { $('vcNote').textContent = 'البطاقة قيد التجهيز'; return; }
         var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
