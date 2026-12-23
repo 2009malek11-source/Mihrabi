@@ -246,7 +246,8 @@
         fired[e.id] = Date.now();
         db.markFired(e.id, fired[e.id]).catch(function () { });
         var s = MN.settings.get(), now = Date.now(), vis = visible(), played = null;
-        var wantAudio = e.audio && s.sound.enabled && (now - e.t) <= AUDIO_WINDOW;
+        var quietNow = MN.isQuiet && MN.isQuiet(e, now);
+        var wantAudio = e.audio && s.sound.enabled && (now - e.t) <= AUDIO_WINDOW && !quietNow;
         if (wantAudio) {
             var canPlay = vis || (window.MuslimAudio && MuslimAudio.keepAlive.active());
             if (canPlay && window.MuslimAudio) {
@@ -279,7 +280,8 @@
             title: e.title,
             opts: {
                 body: e.body || '', tag: e.id, icon: './ic-192.png', badge: './ic-192.png', lang: 'ar', dir: 'rtl',
-                vibrate: s.sound.vibrate ? [250, 120, 250] : undefined, silent: !!o.silent,
+                vibrate: s.sound.vibrate && !(MN.isQuiet && MN.isQuiet(e)) ? [250, 120, 250] : undefined, silent: !!o.silent || !!(MN.isQuiet && MN.isQuiet(e)),
+                actions: /^(before|adhkar|quran|sunan|after)$/.test(String(e.kind)) ? [{ action: 'snooze', title: 'تأجيل ١٠ دقائق' }] : [],
                 requireInteraction: e.kind === 'adhan' || e.kind === 'iqama',
                 data: { open: e.open || 'prayer', adhan: e.kind === 'adhan', key: e.prayer || e.key || '', t: e.t, id: e.id, kind: e.kind }
             }

@@ -14,7 +14,9 @@
             sound: { enabled: true, volume: 1, maxSeconds: 0, vibrate: true },
             adhan: { enabled: true, muezzin: 'libya', mode: 'full' },
             iqama: { enabled: true, mode: 'full', perPrayer: { fajr: { on: true, min: 20 }, dhuhr: { on: true, min: 15 }, asr: { on: true, min: 15 }, maghrib: { on: true, min: 10 }, isha: { on: true, min: 15 } } },
-            before: { enabled: true, minutes: 10 }
+            before: { enabled: true, minutes: 10 },
+            sunan: { kahf: false, fast: false, white: false, duha: false, night: false },
+            quiet: { enabled: false, from: '23:00', to: '04:00', keepFajr: true }
         };
     }
     function clamp(n, a, b, d) { n = parseInt(n, 10); return isFinite(n) ? Math.max(a, Math.min(b, n)) : d; }
@@ -26,6 +28,7 @@
         o.sound.maxSeconds = [0, 15, 30, 60, 120, 180].indexOf(+o.sound.maxSeconds) >= 0 ? +o.sound.maxSeconds : 0;
         o.before.minutes = clamp(o.before.minutes, 1, 60, 10);
         PR.forEach(function (k) { o.iqama.perPrayer[k].min = clamp(o.iqama.perPrayer[k].min, 1, 60, 15); });
+        ['from', 'to'].forEach(function (k) { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(o.quiet[k]))) o.quiet[k] = k === 'from' ? '23:00' : '04:00'; });
         if (o.adhan.mode !== 'takbeer') o.adhan.mode = 'full';
         if (o.iqama.mode !== 'short') o.iqama.mode = 'full';
         if (!(window.ADHAN_MUEZZINS || []).some(function (m) { return m.id === o.adhan.muezzin; })) o.adhan.muezzin = 'libya';
@@ -104,6 +107,8 @@
         if (!mounted) return;
         var s = cur;
         ck('mnMaster', s.master); ck('mnAdhanOn', s.adhan.enabled); ck('mnIqamaOn', s.iqama.enabled); ck('mnBeforeOn', s.before.enabled);
+        ck('mnSunKahf', s.sunan.kahf); ck('mnSunFast', s.sunan.fast); ck('mnSunWhite', s.sunan.white); ck('mnSunDuha', s.sunan.duha); ck('mnSunNight', s.sunan.night);
+        ck('mnQuietOn', s.quiet.enabled); ck('mnQuietFajr', s.quiet.keepFajr); val('mnQuietFrom', s.quiet.from); val('mnQuietTo', s.quiet.to);
         ck('mnSound', s.sound.enabled); ck('mnVib', s.sound.vibrate); ck('mnKeep', s.keepAlive);
         val('mnMuezzin', s.adhan.muezzin); val('mnAdhanMode', s.adhan.mode); val('mnIqamaMode', s.iqama.mode); val('mnVol', s.sound.volume); val('mnMax', s.sound.maxSeconds);
         PR.forEach(function (k) { val('mnIqMin_' + k, s.iqama.perPrayer[k].min); });
@@ -148,6 +153,8 @@
         on('mnMaster', 'change', async function (ev) { if (ev.target.checked) { var r = await MN.enable(); noteFor(r); } else { await MN.disable(); } render(); });
         on('mnEnable', 'click', async function () { var r = await MN.enable(); noteFor(r); render(); });
         on('mnLoc', 'click', function () { try { if (typeof show === 'function') show('prayer'); } catch (e) { } });
+        chg('mnSunKahf', function (s, e) { s.sunan.kahf = e.checked; }); chg('mnSunFast', function (s, e) { s.sunan.fast = e.checked; }); chg('mnSunWhite', function (s, e) { s.sunan.white = e.checked; }); chg('mnSunDuha', function (s, e) { s.sunan.duha = e.checked; }); chg('mnSunNight', function (s, e) { s.sunan.night = e.checked; });
+        chg('mnQuietOn', function (s, e) { s.quiet.enabled = e.checked; }); chg('mnQuietFajr', function (s, e) { s.quiet.keepFajr = e.checked; }); chg('mnQuietFrom', function (s, e) { s.quiet.from = e.value; }); chg('mnQuietTo', function (s, e) { s.quiet.to = e.value; });
         chg('mnAdhanOn', function (s, e) { s.adhan.enabled = e.checked; });
         chg('mnMuezzin', function (s, e) { s.adhan.muezzin = e.value; });
         chg('mnAdhanMode', function (s, e) { s.adhan.mode = e.value; });

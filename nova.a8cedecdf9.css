@@ -165,7 +165,7 @@ body.nova .nvLoc{display:flex;align-items:center;gap:4px;font-size:calc(12px*var
 body.nova .nvLoc:empty{display:none}
 body.nova .nvPin{font-size:14px;color:hsl(calc(var(--ah,163) + -0.0), min(100%, calc(49.3% * var(--as,1))), 29.4%)}
 body.nova #nvNextBox .v107HeroNext{margin:0 0 8px;padding:7px 12px;border-radius:14px;background:hsla(calc(var(--ah,163) + 0.0), min(100%, calc(50.3% * var(--as,1))), 38.6%, 0.1);border:0;color:hsl(calc(var(--ah,163) - 0.3), min(100%, calc(46.4% * var(--as,1))), 19.0%);box-shadow:none;gap:8px}
-body.nova #nvNextBox .v107HeroNext b{font-size:calc(14px*var(--v105-fs,1));color:hsl(calc(var(--ah,163) + 0.0), min(100%, calc(50.3% * var(--as,1))), 38.6%);display:inline}
+body.nova #nvNextBox .v107HeroNext b{font-size:calc(14px*var(--v105-fs,1));color:hsl(calc(var(--ah,163) + 0.0), min(100%, calc(50.3% * var(--as,1))), 38.6%);display:inline;margin-inline:0 6px}
 body.nova #nvNextBox .v107HeroNext small{opacity:.8;font-size:calc(11px*var(--v105-fs,1))}
 body.nova #nvNextBox .v107HeroNext .cd{color:hsl(calc(var(--ah,163) - 0.3), min(100%, calc(46.4% * var(--as,1))), 19.0%);font-size:calc(15px*var(--v105-fs,1))}
 body.nova .nvTimes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
