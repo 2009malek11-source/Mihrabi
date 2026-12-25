@@ -388,7 +388,7 @@
                         function c(x) { x = String(x == null ? '' : x).replace(/"/g, '""'); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x + '"'; }
                         var L = [['الرقم', 'الاسم', 'المعرّف', 'أول ظهور', 'آخر ظهور', 'زيارات', 'الدولة', 'المدينة', 'IP', 'الشبكة', 'الجهاز', 'النظام', 'المتصفح', 'المنطقة'].map(c).join(',')];
                         (r[0] || []).forEach(function (v) { L.push([ser(v), (SV[v.vid] || {}).name || '', v.vid, v.first_seen, v.last_seen, v.visits, v.country, v.city, v.ip || v.ip_mask, v.net, v.device, v.os, v.browser, v.loc].map(c).join(',')); });
-                        var b = new Blob(['﻿' + L.join('\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'almuslim-devices.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+                        var b = new Blob(['﻿' + L.join('\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mihrabi-devices.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
                         A.toast('تم تصدير الأجهزة الظاهرة');
                     } });
                     return h('div', null, [A.card('تحليلات الأجهزة (آخر 4 أيام) — ' + A.ar(AV.length) + ' جهاز', [
@@ -440,7 +440,7 @@
             add('المهام الدورية pg_cron', (D.cron || []).filter(function (c) { return c.active; }).length >= 4, (D.cron || []).map(function (c) { return c.name; }).join('، '));
             add('فحص مصادر المحتوى', !!last && Date.now() - new Date(last.at) < 40 * 60000, last ? 'آخر فحص ' + A.ago(last.at) : 'لم يُنفَّذ');
             S.filter(function (s) { return !s.local; }).forEach(function (s) { add('مصدر: ' + s.label, s.status === 'ok' ? true : s.status === 'unknown' ? null : false, s.status); });
-            add('الحذف التلقائي بعد 4 أيام', (D.cron || []).some(function (c) { return c.name === 'almuslim-prune'; }), 'مهمة يومية 03:17 UTC');
+            add('الحذف التلقائي بعد 4 أيام', (D.cron || []).some(function (c) { return /^(almuslim|mihrabi)-prune$/.test(c.name); }), 'مهمة يومية 03:17 UTC');
             add('إشعارات Push', null, 'غير مفعّلة: تحتاج مفاتيح VAPID وإعدادًا إضافيًا (انظر التقرير)');
             add('القارئ عمير شميم', null, 'غير مضاف: لا تسجيلات مؤكدة كاملة/حقوق غير واضحة');
             return h('div', null, [h('h3', { text: 'تقرير حالة الميزات' }), A.card(null, [tbl(h, ['الميزة', 'الحالة', 'ملاحظة'], rows)]), h('div', { cls: 'mut', text: 'يُفحص حيًّا عند فتح الصفحة.' })]);
@@ -454,7 +454,7 @@
         var h = A.h, out = h('div', { cls: 'mut', text: '' });
         function save(name, obj) { var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' })), download: name }); document.body.appendChild(a); a.click(); a.remove(); }
         function exp() {
-            out.textContent = 'جارٍ التصدير…'; var res = { _meta: { app: 'almuslim', at: new Date().toISOString(), note: 'بلا بيانات شخصية للزوار؛ للاسترجاع تُستعاد جداول الإعدادات فقط' } };
+            out.textContent = 'جارٍ التصدير…'; var res = { _meta: { app: 'mihrabi', at: new Date().toISOString(), note: 'بلا بيانات شخصية للزوار؛ للاسترجاع تُستعاد جداول الإعدادات فقط' } };
             return BK_EXPORT.reduce(function (p, t) { return p.then(function () { return A.rest(t + '?select=*&limit=5000').then(function (d) { res[t] = d || []; }).catch(function () { res[t] = null; }); }); }, Promise.resolve()).then(function () {
                 save('mihrabi-backup-' + new Date().toISOString().slice(0, 10) + '.json', res); out.textContent = 'تم التصدير: ' + BK_EXPORT.map(function (t) { return t + '(' + (res[t] ? res[t].length : 'تعذّر') + ')'; }).join('، ');
             });
@@ -464,7 +464,7 @@
             var f = fi.files && fi.files[0]; if (!f) { A.toast('اختر ملف نسخة احتياطية أولًا'); return; }
             f.text().then(function (t) {
                 var d; try { d = JSON.parse(t); } catch (e) { A.toast('الملف ليس JSON صالحًا'); return; }
-                if (!d || !d._meta || d._meta.app !== 'almuslim') { A.toast('ليس ملف نسخة احتياطية لمحرابي'); return; }
+                if (!d || !d._meta || (d._meta.app !== 'almuslim' && d._meta.app !== 'mihrabi')) { A.toast('ليس ملف نسخة احتياطية لمحرابي'); return; }
                 var todo = BK_RESTORE.filter(function (k) { return Array.isArray(d[k]) && d[k].length; });
                 if (!todo.length) { A.toast('لا توجد جداول إعدادات في الملف'); return; }
                 return A.confirmBox('سيتم دمج (تحديث/إضافة) صفوف الإعدادات: ' + todo.join('، ') + '. لا يُحذف أي شيء. متابعة؟', false).then(function (ok) {

@@ -59,7 +59,7 @@
     b.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
     b.innerHTML = '<div style="background:var(--card,#fff);color:var(--text,#222);max-width:460px;width:100%;border-radius:16px;padding:18px;direction:rtl;font-family:inherit">' +
       '<h3 style="margin:0 0 8px">استيراد بيانات من موقع المسلم</h3>' +
-      '<p style="margin:0 0 10px;font-size:.9em;opacity:.8">افتح موقع المسلم القديم واضغط «انسخ كود الانتقال»، ثم الصقه هنا. يضيف الاستيراد ما ينقصك فقط ولا يحذف شيئًا.</p>' +
+      '<p style="margin:0 0 10px;font-size:.9em;opacity:.8">افتح الموقع القديم واضغط «انسخ كود الانتقال»، ثم الصقه هنا. يضيف الاستيراد ما ينقصك فقط ولا يحذف شيئًا.</p>' +
       '<textarea id="mvTxt" rows="4" dir="ltr" style="width:100%;box-sizing:border-box;border-radius:10px;padding:8px" placeholder="الصق الكود هنا"></textarea>' +
       '<div style="display:flex;gap:8px;margin-top:10px"><button id="mvGo" class="stgBtn" type="button" style="flex:1">استيراد</button><button id="mvX" class="stgBtn" type="button" style="flex:1">إغلاق</button></div></div>';
     document.body.appendChild(b);

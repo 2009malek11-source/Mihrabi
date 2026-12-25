@@ -114,7 +114,7 @@
             ctx.fillStyle = st.gold; roundRect(ctx, (W - lw) / 2, by, lw, 84, 42); ctx.fill();
             ctx.fillStyle = styleKey === 'cream' ? '#fff8e6' : '#0b2a22'; ctx.fillText(label, W / 2, by + 58);
             ctx.fillStyle = st.text; ctx.globalAlpha = 0.78; ctx.font = '500 30px ' + UIFONT;
-            ctx.fillText('تطبيق محرابي  •  \u2066@al_muslim0001\u2069', W / 2, H - 112); ctx.globalAlpha = 1;
+            ctx.fillText('تطبيق محرابي', W / 2, H - 112); ctx.globalAlpha = 1;
             return c;
         });
     }

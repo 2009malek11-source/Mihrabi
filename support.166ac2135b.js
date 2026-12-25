@@ -55,7 +55,7 @@
         body.textContent = '';
         var intro = el('div', 'supIntro', 'أرسل بلاغًا أو اقتراحًا للإدارة مباشرةً بدون أي حساب. الرسالة تصلنا باسم «مجهول»، ولا يُرسل اسمك أو موقعك.');
         body.appendChild(ch0());
-        body.appendChild(rateBox());
+        var rateEl = rateBox();
         body.appendChild(intro);
         var dv = el('div', 'supBox'); dv.appendChild(el('h5', '', 'جهازك'));
         var dn = el('div', 'supRow', 'رقم جهازك: …'), di = el('div', 'supRow'), cp = el('button', 'supLink', 'نسخ الرقم والمعرّف');
@@ -79,7 +79,7 @@
             if (tx.value.trim().length < 5) return mapErr(rm, { err: 'invalid' });
             sb.disabled = true;
             c.rpc('submit_report', { p_vid: c.vid(), p_cat: cs.value, p_section: ss.value, p_msg: tx.value.trim() }).then(function (j) {
-                sb.disabled = false; if (j && j.ok) { tx.value = ''; msg(rm, 'وصل بلاغك للإدارة. رقم المتابعة: ' + j.code + ' — احتفظ به لقراءة الرد.', true); keep(j.code); codeIn.value = j.code; } else mapErr(rm, j);
+                sb.disabled = false; if (j && j.ok) { tx.value = ''; msg(rm, 'وصل بلاغك للإدارة. رقم المتابعة: ' + j.code + ' — احتفظ به لقراءة الرد.', true); keep(j.code); codeIn.value = j.code; if (body.__pick) setTimeout(function () { body.__pick('trk'); }, 2500); } else mapErr(rm, j);
             }).catch(function () { sb.disabled = false; offline(rm); });
         };
         [lab('نوع المشكلة', cs), lab('القسم', ss), lab('التفاصيل', tx), cr2, sb, rm].forEach(function (x) { r.appendChild(x); }); body.appendChild(r);
@@ -148,6 +148,18 @@
         rsb.onclick = function () { var c = ctl(); if (!c) return offline(im); if (ri.value.trim().length < 2) return mapErr(im, { err: 'invalid' }); rsb.disabled = true; c.rpc('visitor_send', { p_vid: c.vid(), p_body: ri.value.trim() }).then(function (j) { rsb.disabled = false; if (j && j.ok) { ri.value = ''; msg(im, 'وصلت رسالتك.', true); loadIn(); } else mapErr(im, j); }).catch(function () { rsb.disabled = false; offline(im); }); };
         paint(); [on, il, ri, rsb, im].forEach(function (x) { ib.appendChild(x); }); body.appendChild(ib); loadIn();
 
+        /* تنظيم الأقسام في تبويبات: بلاغ | اقتراح | تقييم | متابعة | الإدارة — وجهازي في قسم مطويّ */
+        (function () {
+            var T = [['rep', 'بلاغ', r], ['sug', 'اقتراح', g], ['rate', 'تقييم', rateEl], ['trk', 'متابعة', tk], ['adm', 'الإدارة', ib]];
+            var bar = el('div', 'supTabs'), panes = el('div', 'supPanes'); bar.setAttribute('role', 'tablist');
+            function pick(k) { T.forEach(function (t) { t[3].classList.toggle('on', t[0] === k); t[3].setAttribute('aria-selected', t[0] === k ? 'true' : 'false'); t[2].style.display = t[0] === k ? '' : 'none'; }); }
+            T.forEach(function (t) { var b = el('button', 'supTab', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = function () { pick(t[0]); }; t[3] = b; bar.appendChild(b); panes.appendChild(t[2]); });
+            var det = el('details', 'supDev'); det.appendChild(el('summary', '', 'معلومات جهازي')); det.appendChild(dv);
+            body.appendChild(bar); body.appendChild(panes); body.appendChild(det);
+            body.__pick = pick; pick('rep');
+            /* بعد إرسال بلاغ يُفتح تبويب المتابعة تلقائيًا ليرى الزائر رقمه */
+            var oldKeep = keep; void oldKeep;
+        })();
         body.appendChild(el('small', 'supPriv', 'الخصوصية: يُحفظ معرّف عشوائي في متصفحك فقط لمنع التكرار وتصويت الشخص مرة واحدة. لا اسم ولا حساب. لحل المشكلات تُسجَّل للإدارة معلومات جهازك (النوع والمتصفح والشبكة وعنوان IP ومنطقتك التقريبية بدقة نحو ١١ كم وليس موقعك الدقيق) وأسماء الأزرار التي تضغطها ومدة استماعك (وليس ما تكتبه)، وتُحذف تلقائيًا بعد ٤ أيام. يمكنك إيقاف ذلك من الإعدادات ← «إحصاءات مجهولة». أعطِ رقم جهازك للإدارة عند الحاجة. يُفقد المعرّف إن مسحت بيانات المتصفح أو غيّرت الجهاز.'));
     }
     function codes() { try { return JSON.parse(localStorage.getItem('muslim-rep-codes') || '[]'); } catch (e) { return []; } }

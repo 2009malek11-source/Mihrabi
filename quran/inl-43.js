@@ -707,10 +707,10 @@
             }
         }
         catch (e) { }
-        const blob = new Blob([JSON.stringify({ app: 'almuslim', v: 100, data: o }, null, 1)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ app: 'mihrabi', v: 100, data: o }, null, 1)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'almuslim-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.download = 'mihrabi-backup-' + new Date().toISOString().slice(0, 10) + '.json';
         document.body.appendChild(a);
         a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
