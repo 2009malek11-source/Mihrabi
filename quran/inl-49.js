@@ -169,7 +169,7 @@
         return; const s = document.createElement('section'); s.id = id; s.className = 'page'; s.innerHTML = html; const ref = document.querySelector('section.page'); (ref ? ref.parentNode : document.body).appendChild(s); }
     const back = (t, d) => `<div class="section"><button class="back" onclick="show('home')">←</button><div><h2>${t}</h2><p>${d}</p></div></div>`;
     mkPage('downloads', back('📥 تنزيلاتي', 'كل ما حمّلته محفوظ داخل التطبyق نفسه ويبقى بعد التحديثات.').replace('التطبyق', 'التطبيق') + '<div class="card"><div id="v103DlInfo" class="notice">…</div></div><div id="v103DlList"></div>');
-    mkPage('assistant', back('💬 مساعد محرابي', 'اسأل عن محتويات التطبيق: قرّاء، رقية، أذكار، أقسام.') + '<div class="card v103Chat"><div id="v103Msgs" class="v103Msgs"></div><form id="v103Form" class="v103Form" autocomplete="off"><input id="v103In" class="field" placeholder="اكتب سؤالك عن التطبيق…" maxlength="200"><button class="primary" type="submit">إرسال</button></form><div class="mini" style="margin-top:6px">مساعد داخلي يعرف أقسام التطبيق وإعداداته وعلماءه ويفتحها لك، ويتسامح مع الأخطاء الإملائية. لا يجيب عن الفقه والفتاوى والتفسير.</div></div>');
+    mkPage('assistant', back('💬 مساعد مِحْرَابِي', 'اسأل عن محتويات التطبيق: قرّاء، رقية، أذكار، أقسام.') + '<div class="card v103Chat"><div id="v103Msgs" class="v103Msgs"></div><form id="v103Form" class="v103Form" autocomplete="off"><input id="v103In" class="field" placeholder="اكتب سؤالك عن التطبيق…" maxlength="200"><button class="primary" type="submit">إرسال</button></form><div class="mini" style="margin-top:6px">مساعد داخلي يعرف أقسام التطبيق وإعداداته وعلماءه ويفتحها لك، ويتسامح مع الأخطاء الإملائية. لا يجيب عن الفقه والفتاوى والتفسير.</div></div>');
     const os = window.show;
     window.show = function (id) {
         const r = os.call(this, id);
@@ -195,7 +195,7 @@
         t.id = 'v103Tile';
         t.className = 'tile';
         t.setAttribute('onclick', "show('assistant')");
-        t.innerHTML = '<span class="ico">💬</span><b>مساعد محرابي</b><small>اسأل عن محتويات التطبيق</small>';
+        t.innerHTML = '<span class="ico">💬</span><b>مساعد مِحْرَابِي</b><small>اسأل عن محتويات التطبيق</small>';
         menu.insertBefore(t, menu.children[1] || null);
     }
     function syncMini() {
@@ -732,7 +732,7 @@
     let greeted = false;
     function greet() { const m = $('v103Msgs'); if (!m)
         return; if (!m.children.length) {
-        botAdd('أهلًا بك في موقع محرابي 🌙<br>أنا مساعد التطبيق. اسألني عن أي شيء في محتوياته، مثل: «هل لديكم القارئ …؟» أو «هل توجد رقية …؟» أو «أين أجد الأذكار؟».<br><span class="mini">لا أجيب عن الفقه والفتاوى والأحكام.</span>', 'bot');
+        botAdd('أهلًا بك في موقع مِحْرَابِي 🌙<br>أنا مساعد التطبيق. اسألني عن أي شيء في محتوياته، مثل: «هل لديكم القارئ …؟» أو «هل توجد رقية …؟» أو «أين أجد الأذكار؟».<br><span class="mini">لا أجيب عن الفقه والفتاوى والأحكام.</span>', 'bot');
         botAdd('<div class="v103Chips">' + ['هل لديكم القارئ ماهر المعيقلي', 'هل لديكم رقية', 'أين أجد القبلة', 'هل توجد أذكار الصباح', 'كيف أغيّر حجم الخط', 'كيف أحمّل المصحف دون إنترنت'].map(x => `<button type="button" data-q="${E(x)}">${E(x)}</button>`).join('') + '</div>', 'bot');
     } }
     function btn(label, js) { return `<button type="button" class="v103Go" onclick="${js}">${E(label)}</button>`; }

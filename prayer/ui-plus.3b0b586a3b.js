@@ -34,7 +34,7 @@
         if ($('plusPrivRow')) return true;
         function row(id, t, sub, on, fn) { var l = document.createElement('label'); l.className = 'stgRow stgSw'; l.id = id; l.innerHTML = '<div><b>' + t + '</b><small>' + sub + '</small></div>'; var i = document.createElement('input'); i.type = 'checkbox'; i.checked = on; i.onchange = function () { fn(i.checked); }; l.appendChild(i); g.appendChild(l); }
         row('plusPrivRow', 'إحصاءات مجهولة', 'بلا اسم ولا حساب. تُرسل للإدارة معلومات الجهاز والشبكة وIP ومنطقتك التقريبية وأسماء الأزرار ومدة الاستماع لحل المشكلات، وتُحذف بعد ٤ أيام. لا تعمل إلا بموافقتك ويمكنك إيقافها في أي وقت.', LSG('muslim-stats-off') === '0', function (v) { LSS('muslim-stats-off', v ? '0' : '1'); LSS('muslim-consent', JSON.stringify({ v: 1, t: Date.now(), stats: v ? 1 : 0 })); try { document.dispatchEvent(new CustomEvent('muslim:consent', { detail: { stats: !!v } })); } catch (e) { } });
-        row('plusInboxRow', 'استقبال رسائل من إدارة محرابي', 'اختياري ومعطّل افتراضيًا. عند تفعيله يُنشأ معرّف عشوائي على جهازك فقط ليتمكن المدير من إرسال رسالة لك. لا يكشف هويتك.', LSG('muslim-inbox') === '1', function (v) { LSS('muslim-inbox', v ? '1' : '0'); if (!v) { try { localStorage.removeItem('muslim-vk'); } catch (e) { } } });
+        row('plusInboxRow', 'استقبال رسائل من إدارة مِحْرَابِي', 'اختياري ومعطّل افتراضيًا. عند تفعيله يُنشأ معرّف عشوائي على جهازك فقط ليتمكن المدير من إرسال رسالة لك. لا يكشف هويتك.', LSG('muslim-inbox') === '1', function (v) { LSS('muslim-inbox', v ? '1' : '0'); if (!v) { try { localStorage.removeItem('muslim-vk'); } catch (e) { } } });
         return true;
     }
 
@@ -82,13 +82,13 @@
     function skip(a) { var s = String(a.currentSrc || a.src || ''); return !s || a.loop || /^data:|adhan|iqama|tone-|silence|keepalive/i.test(s); }
     function nm() {
         var t = document.getElementById('v43AudioTitle'), b = document.getElementById('v43AudioBar'), r = document.getElementById('readerTitle');
-        var x = (t && b && b.classList.contains('show') && t.textContent) || (r && r.offsetParent && r.textContent) || document.title || 'محرابي';
+        var x = (t && b && b.classList.contains('show') && t.textContent) || (r && r.offsetParent && r.textContent) || document.title || 'مِحْرَابِي';
         return String(x).replace(/\s+/g, ' ').trim().slice(0, 80);
     }
     function meta(a) {
         try {
             var sub = document.getElementById('v43AudioSub');
-            ms.metadata = new MediaMetadata({ title: nm(), artist: (sub && sub.textContent && sub.textContent.trim().slice(0, 60)) || 'محرابي', album: 'محرابي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
+            ms.metadata = new MediaMetadata({ title: nm(), artist: (sub && sub.textContent && sub.textContent.trim().slice(0, 60)) || 'مِحْرَابِي', album: 'مِحْرَابِي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
         } catch (e) { }
     }
     function pos(a) {
@@ -126,7 +126,7 @@
     });
 })();
 
-/* ---- تهنئة ليلة الجمعة ويوم الجمعة + حقوق «محرابي كمصدر» ---- */
+/* ---- تهنئة ليلة الجمعة ويوم الجمعة + حقوق «مِحْرَابِي كمصدر» ---- */
 (function () {
     'use strict';
     var LSG = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -140,8 +140,8 @@
         var i = document.createElement('input'); i.type = 'checkbox'; i.checked = LSG('muslim-fri-off') !== '1'; i.onchange = function () { LSS('muslim-fri-off', i.checked ? '0' : '1'); showGreet(); }; l.appendChild(i); g.appendChild(l);
         var r = document.createElement('div'); r.className = 'stgRow'; r.id = 'srcRow';
         var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
-        r.innerHTML = '<div><b>حقوق المحتوى — «محرابي» كمصدر</b><small></small></div>';
-        r.querySelector('small').textContent = 'للجميع أخذ الأحاديث والأذكار والأدعية والصور من موقع محرابي وإعادة استخدامها مجانًا دون الحاجة إلى التواصل معنا، بشرط ذكر «المصدر: موقع محرابي» بشكل ظاهر. الملفات الصوتية ملك لأصحابها وتُحمَّل من مصادرها الأصلية.';
+        r.innerHTML = '<div><b>حقوق المحتوى — «مِحْرَابِي» كمصدر</b><small></small></div>';
+        r.querySelector('small').textContent = 'للجميع أخذ الأحاديث والأذكار والأدعية والصور من موقع مِحْرَابِي وإعادة استخدامها مجانًا دون الحاجة إلى التواصل معنا، بشرط ذكر «المصدر: موقع مِحْرَابِي» بشكل ظاهر. الملفات الصوتية ملك لأصحابها وتُحمَّل من مصادرها الأصلية.';
         g.appendChild(r); return true;
     }
     var tries = 0, iv = setInterval(function () { if (rows() || ++tries > 40) clearInterval(iv); }, 500);

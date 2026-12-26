@@ -12,13 +12,13 @@
     var ALL = [0, 1, 2, 3, 4, 5, 6];
     // type → {نص الإشعار، الوجهة داخل التطبيق، فئة الأذكار في التطبيق}
     var TYPES = {
-        morning: { label: 'أذكار الصباح', title: 'حان وقت أذكار الصباح', body: 'ابدأ يومك بذكر الله ﷻ', open: 'adhkar-morning', cat: 'صباح' },
-        evening: { label: 'أذكار المساء', title: 'حان وقت أذكار المساء', body: 'اختم نهارك بذكر الله ﷻ', open: 'adhkar-evening', cat: 'مساء' },
-        sleep: { label: 'أذكار النوم', title: 'حان وقت أذكار النوم', body: 'نم على ذكر الله ﷻ', open: 'adhkar-sleep', cat: 'نوم' },
+        morning: { label: 'أذكار الصباح', title: 'حان موعد أذكار الصباح', body: 'أصبحنا وأصبح الملك لله — ابدأ صباحك بذكر الله ﷻ وبركته', open: 'adhkar-morning', cat: 'صباح' },
+        evening: { label: 'أذكار المساء', title: 'حان موعد أذكار المساء', body: 'أمسينا وأمسى الملك لله — اختم نهارك بذكر الله ﷻ وطمأنينته', open: 'adhkar-evening', cat: 'مساء' },
+        sleep: { label: 'أذكار النوم', title: 'حان موعد أذكار النوم', body: 'باسمك اللهم أموت وأحيا — نم على ذكر الله ﷻ آمنًا مطمئنًا', open: 'adhkar-sleep', cat: 'نوم' },
         after: { label: 'أذكار ما بعد الصلاة', title: 'لا تنسَ أذكار ما بعد الصلاة', body: 'سبّح وحمّد وكبّر دبر كل صلاة', open: 'adhkar-after', cat: 'بعد الصلاة' },
-        quran: { label: 'تذكير القرآن', title: 'حان وقت وردك من القرآن', body: 'اقرأ ولو صفحة من كتاب الله', open: 'quran', cat: null },
-        wake: { label: 'أذكار الاستيقاظ', title: 'حان وقت أذكار الاستيقاظ', body: 'الحمد لله الذي أحيانا بعد ما أماتنا', open: 'adhkar-wake', cat: 'استيقاظ' },
-        istighfar: { label: 'الاستغفار', title: 'حان وقت الاستغفار', body: 'أستغفر الله وأتوب إليه', open: 'adhkar-istighfar', cat: 'استغفار' },
+        quran: { label: 'تذكير القرآن', title: 'حان موعد وردك من كتاب الله', body: 'اقرأ ولو صفحة؛ فبكل حرفٍ حسنة، والحسنة بعشر أمثالها', open: 'quran', cat: null },
+        wake: { label: 'أذكار الاستيقاظ', title: 'حان موعد أذكار الاستيقاظ', body: 'الحمد لله الذي أحيانا بعد ما أماتنا', open: 'adhkar-wake', cat: 'استيقاظ' },
+        istighfar: { label: 'الاستغفار', title: 'حان موعد الاستغفار', body: 'أستغفر الله وأتوب إليه', open: 'adhkar-istighfar', cat: 'استغفار' },
         mosque: { label: 'دعاء المسجد', title: 'تذكير بأذكار المسجد', body: 'ادعُ بدعاء دخول المسجد والخروج منه', open: 'adhkar-mosque', cat: 'مسجد' },
         travel: { label: 'دعاء السفر', title: 'تذكير بدعاء السفر', body: 'سبحان الذي سخّر لنا هذا', open: 'adhkar-travel', cat: 'سفر' },
         custom: { label: 'تذكير مخصص', title: '', body: 'ذكّر نفسك بالله ﷻ', open: 'adhkar', cat: null }

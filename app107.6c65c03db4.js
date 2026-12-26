@@ -231,8 +231,8 @@
         var d = document.createElement('nav');
         d.id = 'v107Drawer';
         d.setAttribute('aria-label', 'القائمة الجانبية');
-        var items = [['🏠', 'الرئيسية', "home"], ['🕌', 'مواقيت الصلاة', "prayer"], ['📖', 'المصحف', "mushaf107"], ['🎧', 'القراء', "readers"], ['📜', 'الأحاديث', "hadith107"], ['🤲', 'الأذكار والأدعية', "adhkar"], ['🕋', 'الرقية الشرعية', "ruqyah"], ['🧭', 'القبلة', "qibla"], ['🔁', 'تكرار الآية', "repeatAyah"], ['📅', 'المناسك والتقويم', "manasik"], ['📥', 'تنزيلاتي', "downloads"], ['💬', 'مساعد محرابي', "assistant"], ['📲', 'تثبيت ومشاركة', "install"], ['⚙️', 'الإعدادات', "settings"]];
-        d.innerHTML = '<div class="dh"><img src="ic-192.png" alt=""><div><b>مِحرابي</b><br><small>Mihrabi</small></div></div>' + items.map(function (x) { return '<button class="dl" data-go="' + x[2] + '"><span>' + x[0] + '</span>' + x[1] + '</button>'; }).join('');
+        var items = [['🏠', 'الرئيسية', "home"], ['🕌', 'مواقيت الصلاة', "prayer"], ['📖', 'المصحف', "mushaf107"], ['🎧', 'القراء', "readers"], ['📜', 'الأحاديث', "hadith107"], ['🤲', 'الأذكار والأدعية', "adhkar"], ['🕋', 'الرقية الشرعية', "ruqyah"], ['🧭', 'القبلة', "qibla"], ['🔁', 'تكرار الآية', "repeatAyah"], ['📅', 'المناسك والتقويم', "manasik"], ['📥', 'تنزيلاتي', "downloads"], ['💬', 'مساعد مِحْرَابِي', "assistant"], ['📲', 'تثبيت ومشاركة', "install"], ['⚙️', 'الإعدادات', "settings"]];
+        d.innerHTML = '<div class="dh"><img src="ic-192.png" alt=""><div><b>مِحْرَابِي</b><br><small>Mihrabi</small></div></div>' + items.map(function (x) { return '<button class="dl" data-go="' + x[2] + '"><span>' + x[0] + '</span>' + x[1] + '</button>'; }).join('');
         var hb = document.querySelector('header.top > div:last-child');
         if (hb) {
             b.classList.add('inHeader');
@@ -327,7 +327,7 @@
             c.className = 'v107Sec v107Rv';
             c.innerHTML = '<h3>✉️ تواصل معنا</h3><form class="v107Contact" id="v107ContactForm"><input name="n" placeholder="الاسم" required><textarea name="m" rows="3" placeholder="رسالتك" required></textarea><button class="primary" type="submit">إرسال</button></form>';
             home.appendChild(c);
-            $('v107ContactForm').onsubmit = function (e) { e.preventDefault(); var f = e.target; location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('رسالة من تطبيق محرابي — ' + f.n.value) + '&body=' + encodeURIComponent(f.m.value); };
+            $('v107ContactForm').onsubmit = function (e) { e.preventDefault(); var f = e.target; location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('رسالة من تطبيق مِحْرَابِي — ' + f.n.value) + '&body=' + encodeURIComponent(f.m.value); };
         }
         var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) {
             e.target.classList.add('in');
@@ -513,7 +513,7 @@
             if (!bar) {
                 bar = document.createElement('div');
                 bar.id = 'v107InstallBar';
-                bar.innerHTML = '<img src="ic-192.png" width="40" height="40" alt="" style="border-radius:10px"><div style="flex:1"><b>ثبّت تطبيق محرابي الآن</b><br><small>' + (first ? 'أهلًا بك! التثبيت يضمن لك أحدث نسخة، والعمل بلا إنترنت، وتنبيهات الصلاة والأذكار.' : 'يعمل بلا متصفح، ويصلك التذكير بسهولة') + '</small></div><button class="primary" id="v107InstBtn">تثبيت</button><button class="x" id="v107InstX" aria-label="إغلاق">✕</button>';
+                bar.innerHTML = '<img src="ic-192.png" width="40" height="40" alt="" style="border-radius:10px"><div style="flex:1"><b>ثبّت تطبيق مِحْرَابِي الآن</b><br><small>' + (first ? 'أهلًا بك! التثبيت يضمن لك أحدث نسخة، والعمل بلا إنترنت، وتنبيهات الصلاة والأذكار.' : 'يعمل بلا متصفح، ويصلك التذكير بسهولة') + '</small></div><button class="primary" id="v107InstBtn">تثبيت</button><button class="x" id="v107InstX" aria-label="إغلاق">✕</button>';
                 document.body.appendChild(bar);
                 $('v107InstBtn').onclick = async function () {
                     if (dp) {
@@ -721,7 +721,7 @@
     function standalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
     window.v107IconHelp = function () {
         var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        alert(ios ? 'آيفون: نظام iOS يحفظ أيقونة الشاشة الرئيسية وقت الإضافة ولا يسمح لأي موقع بتغييرها لاحقًا.\nلتظهر الأيقونة الجديدة: احذف اختصار «محرابي» من الشاشة الرئيسية، ثم افتح الموقع في Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية». بياناتك وإعداداتك لا تُفقد.'
+        alert(ios ? 'آيفون: نظام iOS يحفظ أيقونة الشاشة الرئيسية وقت الإضافة ولا يسمح لأي موقع بتغييرها لاحقًا.\nلتظهر الأيقونة الجديدة: احذف اختصار «مِحْرَابِي» من الشاشة الرئيسية، ثم افتح الموقع في Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية». بياناتك وإعداداتك لا تُفقد.'
             : 'أندرويد/كروم: تُحدَّث الأيقونة تلقائيًا بعد فتح التطبيق (قد يستغرق حتى يومًا لأن النظام هو من يطبّقها).\nلتسريعها: افتح التطبيق ثم أغلقه وافتحه مرة واحدة، أو احذف الاختصار وأعد التثبيت من «تثبيت ومشاركة». بياناتك لا تُفقد.');
     };
     function iconNotice() {

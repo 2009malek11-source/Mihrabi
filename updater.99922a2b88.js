@@ -150,7 +150,7 @@
         if (accepted || $('updNotice')) return;
         if (Date.now() - later < 30 * 60000) return;
         var box = document.createElement('div'); box.id = 'updNotice'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-label', 'تحديث جديد');
-        var t = document.createElement('span'); t.textContent = 'يتوفر تحديث جديد لموقع محرابي';
+        var t = document.createElement('span'); t.textContent = 'يتوفر تحديث جديد لموقع مِحْرَابِي';
         var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'updGo'; ok.textContent = 'تحديث الآن';
         var no = document.createElement('button'); no.type = 'button'; no.className = 'updLater'; no.textContent = 'لاحقًا'; no.setAttribute('aria-label', 'لاحقًا');
         ok.onclick = function () { accept(v); };

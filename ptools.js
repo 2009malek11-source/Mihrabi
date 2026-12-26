@@ -239,7 +239,7 @@
             lines.forEach(function (ln, i) { x.fillText(ln, W / 2, y + i * lh); });
             x.font = '40px "Amiri","Scheherazade New",serif'; x.fillStyle = '#e8c46e';
             x.fillText('سورة ' + SN[s] + ' • الآية ' + arNum(a) + (b2 > a ? '–' + arNum(b2) : ''), W / 2, H - 150);
-            x.font = '30px "Amiri",serif'; x.fillStyle = 'rgba(247,241,220,.7)'; x.fillText('محرابي', W / 2, H - 95);
+            x.font = '30px "Amiri",serif'; x.fillStyle = 'rgba(247,241,220,.7)'; x.fillText('مِحْرَابِي', W / 2, H - 95);
             cv.toBlob(function (bl) {
                 var f = new File([bl], 'ayah.png', { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () { });

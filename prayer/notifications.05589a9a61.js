@@ -171,7 +171,7 @@
                 list = list.concat(await testEvents(now));
             }
             var seen = {};
-            /* تذكيرات الصلاة (قبل/أذان/إقامة/بعد/شروق) خاصة بالموقع الأصل وموقع «محرابي الصلاة» فقط */
+            /* تذكيرات الصلاة (قبل/أذان/إقامة/بعد/شروق) خاصة بالموقع الأصل وموقع «مِحْرَابِي الصلاة» فقط */
             var noPrayer = /\/(adhkar|quran)\//.test(location.pathname);
             list = list.filter(function (e) {
                 if (!e || !isFinite(e.t) || seen[e.id]) return false;
@@ -304,7 +304,7 @@
         } catch (x) { try { new Notification(p.title, { body: p.opts.body, tag: p.opts.tag, icon: p.opts.icon }); return true; } catch (y) { return false; } }
     };
     MN.testNow = async function () {
-        var e = { id: 'test-now:' + Date.now(), t: Date.now(), kind: 'test', key: 'test', title: 'اختبار الإشعار 🔔', body: 'هكذا ستظهر تنبيهات محرابي على جهازك.', open: 'home', grace: 60e3 };
+        var e = { id: 'test-now:' + Date.now(), t: Date.now(), kind: 'test', key: 'test', title: 'اختبار الإشعار 🔔', body: 'هكذا ستظهر تنبيهات مِحْرَابِي على جهازك.', open: 'home', grace: 60e3 };
         var ok = await MN.show(e, {});
         if (!ok) MN.ui.banner(e, {});
         return ok;

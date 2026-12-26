@@ -5,13 +5,13 @@
     function title() {
         try { var t = document.getElementById('audioTitle'); if (t && t.textContent.trim()) return t.textContent.replace(/^[^؀-ۿA-Za-z0-9]+/, '').trim(); } catch (e) { }
         try { var d = cur && cur.getAttribute && cur.getAttribute('data-v107title'); if (d) return d.replace(/^[^؀-ۿA-Za-z0-9]+/, ''); } catch (e) { }
-        return 'محرابي — تلاوة';
+        return 'مِحْرَابِي — تلاوة';
     }
     function meta() {
         if (!ms || !window.MediaMetadata) return;
         try {
             var t = title(), p = t.split('—');
-            ms.metadata = new MediaMetadata({ title: (p[1] || p[0]).trim(), artist: p[1] ? p[0].trim() : 'محرابي', album: 'محرابي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
+            ms.metadata = new MediaMetadata({ title: (p[1] || p[0]).trim(), artist: p[1] ? p[0].trim() : 'مِحْرَابِي', album: 'مِحْرَابِي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
         } catch (e) { }
     }
     function pos() {

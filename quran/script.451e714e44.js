@@ -1060,9 +1060,9 @@
     function chat(n, q) {
         var short = n.length < 60;
         if (short && /^(السلام عليكم|سلام عليكم|سلام|مرحبا|اهلا|هلا|صباح الخير|مساء الخير|هاي|هلو|السلام)( |$)/.test(n))
-            return 'وعليكم السلام ورحمة الله وبركاته 🌿 أنا مساعد محرابي. كيف أخدمك اليوم؟' + secBtns(MAIN.slice(0, 6));
+            return 'وعليكم السلام ورحمة الله وبركاته 🌿 أنا مساعد مِحْرَابِي. كيف أخدمك اليوم؟' + secBtns(MAIN.slice(0, 6));
         if (/(من انت|منو انت|مين انت|انت مين|انت من|ما انت|ما اسمك|اسمك ايه|شنو اسمك|عرفني بنفسك|عرف بنفسك|وش انت|ايش انت)/.test(n))
-            return 'أنا <b>«مساعد محرابي»</b>، المساعد الموجود داخل تطبيق محرابي. أفهم طلبك وأوصلك إلى ما تريد: القرّاء والتلاوات، تكرار الآيات، الأذكار والأدعية، الرقية، الأوضاع، القبلة، المساجد القريبة، والختمة — وأُشغّلها لك بزر واحد. لا أُفتي في الأحكام الشرعية.' + secBtns(MAIN.slice(0, 6));
+            return 'أنا <b>«مساعد مِحْرَابِي»</b>، المساعد الموجود داخل تطبيق مِحْرَابِي. أفهم طلبك وأوصلك إلى ما تريد: القرّاء والتلاوات، تكرار الآيات، الأذكار والأدعية، الرقية، الأوضاع، القبلة، المساجد القريبة، والختمة — وأُشغّلها لك بزر واحد. لا أُفتي في الأحكام الشرعية.' + secBtns(MAIN.slice(0, 6));
         if (/(هل انت (انسان|بشر|روبوت|بوت|ذكاء)|انت (انسان|روبوت|بشر|بوت))/.test(n))
             return 'أنا برنامج آلي داخل التطبيق، لست إنسانًا. أفهم الأسئلة المتعلقة بالتطبيق وأوجّهك أو أُشغّل لك ما تطلب، وإن لم يكن عندي الجواب أعتذر وأدلّك على مصدر مناسب.';
         if (/(ماذا تفعل|ماذا تستطيع|ايش تقدر|شنو تقدر|ماذا يمكنك|وش تسوي|كيف تساعدني|كيف استخدمك|ماذا عندك|ماذا تعرف|^مساعده$|^help$)/.test(n))
@@ -1076,7 +1076,7 @@
         if (/(من صنعك|من صمم|من طورك|من برمجك|من صاحب (التطبيق|الموقع)|من مطور|من انشا|من صانع|من يملك)/.test(n))
             return 'عذرًا، لا توجد لديّ معلومات مؤكدة عن صاحب التطبيق أو مطوّره، فلا أريد أن أخمّن. يمكنك سؤال من شاركك رابط التطبيق، أو تفقّد صفحة الإعدادات إن وُجدت فيها وسيلة تواصل.' + secBtns(['settings']);
         if (/(ما هو (التطبيق|الموقع|محرابي)|ما هذا (التطبيق|الموقع)|عن (التطبيق|الموقع)|ما فائده (التطبيق|الموقع)|ماذا في (التطبيق|الموقع))/.test(n))
-            return 'تطبيق «محرابي» يجمع: قرّاء وتلاوات بأصوات كثيرة، تكرار الآيات للحفظ، الأذكار والأدعية بتسجيلات بشرية، الرقية الشرعية، أوضاع تشغيل متتالية (نوم/صباح/مساء…)، ختمة القرآن، القبلة، المساجد القريبة، التقويم الهجري، وعالم الأطفال. ويعمل جزء كبير منه بلا إنترنت بعد التحميل.' + secBtns(MAIN);
+            return 'تطبيق «مِحْرَابِي» يجمع: قرّاء وتلاوات بأصوات كثيرة، تكرار الآيات للحفظ، الأذكار والأدعية بتسجيلات بشرية، الرقية الشرعية، أوضاع تشغيل متتالية (نوم/صباح/مساء…)، ختمة القرآن، القبلة، المساجد القريبة، التقويم الهجري، وعالم الأطفال. ويعمل جزء كبير منه بلا إنترنت بعد التحميل.' + secBtns(MAIN);
         if (/(كم الساعه|الساعه كم|ما الوقت|الوقت الان|كم الوقت|ما التاريخ|تاريخ اليوم|اي يوم|ما هو اليوم|التاريخ الهجري|كم التاريخ|اليوم كم)/.test(n))
             return nowReply();
         return null;
@@ -1560,7 +1560,7 @@
     catch (e) {
         return location.href;
     } }
-    var SHARE_TXT = 'تطبيق «محرابي» — قرّاء وتلاوات، أذكار ورقية، قبلة، مساجد قريبة، تكرار الآيات للحفظ، ويعمل بلا إنترنت.';
+    var SHARE_TXT = 'تطبيق «مِحْرَابِي» — قرّاء وتلاوات، أذكار ورقية، قبلة، مساجد قريبة، تكرار الآيات للحفظ، ويعمل بلا إنترنت.';
     function mkPage(id, title, sub, body) {
         if ($(id))
             return $(id);
@@ -1580,14 +1580,14 @@
         if ($('install'))
             return;
         var body = ''
-            + '<div class="card vHero"><div class="vHeroIc">' + svg('install') + '</div><h3>ثبّت «محرابي» كتطبيق حقيقي</h3><p class="mini">يفتح بملء الشاشة بلا شريط المتصفح، وبأيقونة على شاشتك الرئيسية، ويعمل بلا إنترنت.</p>'
+            + '<div class="card vHero"><div class="vHeroIc">' + svg('install') + '</div><h3>ثبّت «مِحْرَابِي» كتطبيق حقيقي</h3><p class="mini">يفتح بملء الشاشة بلا شريط المتصفح، وبأيقونة على شاشتك الرئيسية، ويعمل بلا إنترنت.</p>'
             + '<div id="vInstStatus" class="notice" hidden></div>'
             + '<button type="button" class="primary vBtn" id="vInstallNow" hidden>' + svg('install') + ' <span>تثبيت الآن</span></button></div>'
             + '<div class="card"><h3>' + svg('phone') + ' الآيفون (iOS Safari)</h3>' + steps([
             'افتح الموقع في <b>Safari</b> (وليس من داخل تطبيق آخر).',
             'اضغط زر المشاركة ' + svg('shareios', 'vInline') + ' أسفل المتصفح.',
             'مرّر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b> ' + svg('plussq', 'vInline') + '.',
-            'اضغط <b>«إضافة»</b> أعلى الشاشة ← يظهر «محرابي» على شاشتك ويعمل بملء الشاشة.'
+            'اضغط <b>«إضافة»</b> أعلى الشاشة ← يظهر «مِحْرَابِي» على شاشتك ويعمل بملء الشاشة.'
         ]) + '<p class="mini">على iOS 16.4 فما فوق يمكن أيضًا من Chrome وEdge عبر قائمة المشاركة.</p></div>'
             + '<div class="card"><h3>' + svg('phone') + ' سامسونج وأندرويد (Chrome)</h3>' + steps([
             'اضغط قائمة النقاط الثلاث ' + svg('dots', 'vInline') + ' أعلى المتصفح.',
@@ -1605,7 +1605,7 @@
             + '<div id="vShareMsg" class="mini" role="status" aria-live="polite"></div>'
             + '<div class="vSocial" id="vSocial"></div></div>'
             + '<div class="card vQr"><h3>' + svg('qr') + ' رمز QR للتطبيق</h3>'
-            + '<img id="vQrImg" alt="رمز QR لفتح تطبيق محرابي مباشرة" width="220" height="220" decoding="async">'
+            + '<img id="vQrImg" alt="رمز QR لفتح تطبيق مِحْرَابِي مباشرة" width="220" height="220" decoding="async">'
             + '<p>امسح الرمز بكاميرا هاتفك لفتح التطبيق مباشرة، أو نزّل الصورة وشاركها.</p>'
             + '<a id="vQrDl" class="vBtn primary" href="qr.png" download="Mihrabi-QR.png" style="display:inline-flex;text-decoration:none;justify-content:center">⬇ تنزيل صورة الرمز</a>'
             + '<p id="vQrMissing" class="mini" hidden>صورة الرمز غير موجودة: ضع ملف <b>qr.png</b> في المجلد الرئيسي للمستودع على GitHub.</p></div>';
@@ -1620,7 +1620,7 @@
         $('vSocial').innerHTML = [['واتساب', 'https://wa.me/?text=' + enc(SHARE_TXT + ' ' + url)], ['تليجرام', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(SHARE_TXT)], ['فيسبوك', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)], ['X', 'https://twitter.com/intent/tweet?text=' + enc(SHARE_TXT) + '&url=' + enc(url)]]
             .map(function (x) { return '<a class="vSoc" href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '</a>'; }).join('');
         $('vShareBtn').onclick = function () {
-            var data = { title: 'تطبيق محرابي', text: SHARE_TXT, url: url };
+            var data = { title: 'تطبيق مِحْرَابِي', text: SHARE_TXT, url: url };
             if (navigator.share) {
                 navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError')
                     copy(); });
@@ -1714,7 +1714,7 @@
             b.id = 'vIosHint';
             b.setAttribute('role', 'dialog');
             b.setAttribute('aria-label', 'تثبيت التطبيق');
-            b.innerHTML = '<div>' + svg('shareios', 'vInline') + ' ثبّت «محرابي» كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div><div class="vHintBtns"><button type="button" id="vHintMore">التفاصيل</button><button type="button" id="vHintX" aria-label="إغلاق">✕</button></div>';
+            b.innerHTML = '<div>' + svg('shareios', 'vInline') + ' ثبّت «مِحْرَابِي» كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div><div class="vHintBtns"><button type="button" id="vHintMore">التفاصيل</button><button type="button" id="vHintX" aria-label="إغلاق">✕</button></div>';
             document.body.appendChild(b);
             function close() { LSset('muslim-v105-ioshint', '1'); b.remove(); }
             $('vHintX').onclick = close;

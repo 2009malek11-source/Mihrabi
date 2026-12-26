@@ -112,7 +112,7 @@
             c.fillStyle = G; [[44, 44], [W - 44, 44], [44, Ht - 44], [W - 44, Ht - 44]].forEach(function (p) { c.beginPath(); c.moveTo(p[0], p[1] - 18); c.lineTo(p[0] + 18, p[1]); c.lineTo(p[0], p[1] + 18); c.lineTo(p[0] - 18, p[1]); c.closePath(); c.fill(); });
             c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
             if (LG) { c.save(); c.beginPath(); c.arc(W / 2, 200, 62, 0, 7); c.clip(); c.drawImage(LG, W / 2 - 62, 138, 124, 124); c.restore(); c.strokeStyle = G; c.lineWidth = 4; c.beginPath(); c.arc(W / 2, 200, 63, 0, 7); c.stroke(); }
-            c.fillStyle = G; c.font = '700 54px ' + FF; c.fillText('محرابي', W / 2, 322);
+            c.fillStyle = G; c.font = '700 54px ' + FF; c.fillText('مِحْرَابِي', W / 2, 322);
             if (o.kicker) { c.fillStyle = 'rgba(227,185,79,.85)'; c.font = '700 38px ' + FF; c.fillText(o.kicker, W / 2, 400); }
             var size = 70, lines, lh, maxH = 520;
             for (; size >= 30; size -= 4) { c.font = '700 ' + size + 'px ' + FF; lines = wrap(c, o.body, W - 260); lh = size * 1.8; if (lines.length * lh <= maxH) break; }
@@ -122,7 +122,7 @@
             c.fillStyle = G; c.beginPath(); c.moveTo(W / 2, 1030); c.lineTo(W / 2 + 10, 1040); c.lineTo(W / 2, 1050); c.lineTo(W / 2 - 10, 1040); c.closePath(); c.fill();
             c.font = '700 46px ' + FF; c.fillText(o.source || '', W / 2, 1100);
             if (o.note) { c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '400 32px ' + FF; wrap(c, o.note, 700).slice(0, 2).forEach(function (ln, i) { c.fillText(ln, W / 2, 1160 + i * 44); }); }
-            c.fillStyle = 'rgba(255,255,255,.65)'; c.font = '400 30px ' + FF; c.fillText('تطبيق محرابي — قرآن وأذكار ومواقيت الصلاة', W / 2, 1250);
+            c.fillStyle = 'rgba(255,255,255,.65)'; c.font = '400 30px ' + FF; c.fillText('تطبيق مِحْرَابِي — قرآن وأذكار ومواقيت الصلاة', W / 2, 1250);
             return cv;
         });
     }
@@ -147,7 +147,7 @@
             var y = 250 + maxH + 80;
             c.fillStyle = '#f0c86e'; c.font = '700 40px ' + FF; c.fillText(o.source || '', W / 2, y);
             if (o.note) { c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '400 34px ' + FF; var nl = wrap(c, o.note, W - 240).slice(0, 3); nl.forEach(function (ln, i) { c.fillText(ln, W / 2, y + 64 + i * 50); }); }
-            c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '700 36px ' + FF; c.fillText('محرابي — Mihrabi', W / 2, Ht - 96);
+            c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '700 36px ' + FF; c.fillText('مِحْرَابِي — Mihrabi', W / 2, Ht - 96);
             return cv;
         }); });
     }
@@ -182,7 +182,7 @@
     function share() {
         if (!blob) { $('vcNote').textContent = 'البطاقة قيد التجهيز'; return; }
         var f; try { f = new File([blob], fname(), { type: 'image/png' }); } catch (e) { f = null; }
-        if (f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share) navigator.share({ files: [f], title: (cur && cur.kicker) || 'محرابي' }).catch(function (e) { if (e && e.name !== 'AbortError') save(); });
+        if (f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share) navigator.share({ files: [f], title: (cur && cur.kicker) || 'مِحْرَابِي' }).catch(function (e) { if (e && e.name !== 'AbortError') save(); });
         else { save(); $('vcNote').textContent = 'المشاركة المباشرة غير متاحة في هذا المتصفح — تم حفظ الصورة بدلًا منها.'; }
     }
     function open(o) {

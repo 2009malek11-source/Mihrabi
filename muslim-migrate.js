@@ -1,6 +1,6 @@
-/* الانتقال من موقع «المسلم» القديم إلى «محرابي»:
+/* الانتقال من موقع «المسلم» القديم إلى «مِحْرَابِي»:
    1) استيراد حزمة بيانات من رابط الانتقال (#mv=...) أو من كود يُلصق يدويًا.
-   2) إلغاء اشتراك الإشعارات القديم (مسار /Muslim/) بعد نجاح اشتراك محرابي، لمنع الإشعار المزدوج.
+   2) إلغاء اشتراك الإشعارات القديم (مسار /Muslim/) بعد نجاح اشتراك مِحْرَابِي، لمنع الإشعار المزدوج.
    لا يحذف أي شيء من بيانات المستخدم؛ يضيف المفاتيح الناقصة فقط، ولا ينقل أي ملف صوتي (الملفات المنزَّلة تُعاد من مصدرها). */
 (function () {
   'use strict';
@@ -44,7 +44,7 @@
       if (LSG(DONE) === sig) { if (!silent) toast('هذه البيانات مستوردة من قبل.'); return 0; }
       var o = await decode(code), n = apply(o);
       LSS(DONE, sig);
-      toast(n ? 'تم نقل بياناتك من المسلم إلى محرابي ✅ (' + n + ' عنصر).' : 'لا توجد عناصر جديدة للنقل.');
+      toast(n ? 'تم نقل بياناتك من المسلم إلى مِحْرَابِي ✅ (' + n + ' عنصر).' : 'لا توجد عناصر جديدة للنقل.');
       if (n) setTimeout(function () { try { location.replace(location.pathname + location.search); } catch (e) { location.reload(); } }, 1200);
       return n;
     } catch (e) {
@@ -67,7 +67,7 @@
     document.getElementById('mvGo').onclick = function () { var t = document.getElementById('mvTxt').value; if (!t.trim()) return; importCode(t).then(function (n) { if (n) b.remove(); }); };
   }
 
-  /* إلغاء اشتراك الإشعارات القديم بعد أن يصبح اشتراك محرابي فعّالًا */
+  /* إلغاء اشتراك الإشعارات القديم بعد أن يصبح اشتراك مِحْرَابِي فعّالًا */
   function retireOldPush() {
     try {
       if (!('serviceWorker' in navigator) || !window.v115Push || !window.v115Push.active || !window.v115Push.active()) return;

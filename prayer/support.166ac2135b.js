@@ -23,7 +23,7 @@
     }
     /* تقييم الموقع: 5 نجوم + ملاحظة اختيارية — تصل إلى المدير مباشرةً */
     function rateBox() {
-        var bx = el('div', 'supBox supRate'); bx.appendChild(el('h5', '', '⭐ قيّم موقع محرابي'));
+        var bx = el('div', 'supBox supRate'); bx.appendChild(el('h5', '', '⭐ قيّم موقع مِحْرَابِي'));
         var row = el('div', 'supStars'), stars = [], val = 0, KEY = 'muslim-rating-v1';
         try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.s) val = o.s; } catch (e) { }
         var note = el('textarea', 'supIn'); note.placeholder = 'ملاحظتك (اختياري): ما الذي أعجبك؟ وما الذي نحسّنه؟'; note.maxLength = 500; note.rows = 2;

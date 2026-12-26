@@ -418,7 +418,7 @@
         el.textContent = t; }
     function setMeta(title, artist) { try {
         if ('mediaSession' in navigator) {
-            navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: artist, album: 'محرابي — تكرار الآية' });
+            navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: artist, album: 'مِحْرَابِي — تكرار الآية' });
         }
     }
     catch (e) { } }

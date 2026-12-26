@@ -225,3 +225,4 @@ body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-ev
 .supTab{flex:1 1 0;min-width:0;white-space:nowrap;min-height:42px;padding:8px 2px;font-size:.88em;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;cursor:pointer}
 .supTab.on{background:var(--green,#1d7a5b);color:#fff;border-color:transparent;font-weight:700}
 .supDev{margin:4px 0 12px;border:1px dashed var(--line);border-radius:12px;padding:6px 10px}.supDev summary{cursor:pointer;min-height:36px;display:flex;align-items:center;opacity:.8}
+.devLetterBody{line-height:2;font-size:15px}.devLetterBody p{margin:.55em 0}.devLetterBody .devSig{font-weight:700;margin-top:1.1em}
