@@ -169,9 +169,9 @@
             catch (e) {
                 $('v101MarkMsg').textContent = 'تعذّر الحفظ';
             } };
-            $('v101Share').onclick = async () => { const r = (typeof currentReader !== 'undefined' && currentReader) || {}; const t = 'أستمع إلى ' + (typeof S !== 'undefined' && S[currentSurah - 1] || 'القرآن') + ' بصوت ' + (r.name || '') + ' على تطبيق محرابي\n' + location.origin + location.pathname; try {
+            $('v101Share').onclick = async () => { const r = (typeof currentReader !== 'undefined' && currentReader) || {}; const t = 'أستمع إلى ' + (typeof S !== 'undefined' && S[currentSurah - 1] || 'القرآن') + ' بصوت ' + (r.name || '') + ' على تطبيق مِحْرَابِي\n' + location.origin + location.pathname; try {
                 if (navigator.share)
-                    await navigator.share({ title: 'محرابي', text: t });
+                    await navigator.share({ title: 'مِحْرَابِي', text: t });
                 else {
                     await navigator.clipboard.writeText(t);
                     $('v101MarkMsg').textContent = '📋 تم نسخ الرابط';

@@ -131,7 +131,7 @@
     function media(title) {
         try {
             if (!navigator.mediaSession || !window.MediaMetadata) return;
-            navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'محرابي', album: 'الأذان', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
+            navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'مِحْرَابِي', album: 'الأذان', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }, { src: 'ic-512.png', sizes: '512x512', type: 'image/png' }] });
             navigator.mediaSession.setActionHandler('stop', function () { stop(); });
             navigator.mediaSession.setActionHandler('pause', function () { stop(); });
         } catch (e) { }
@@ -209,7 +209,7 @@
             kaOn = true;
             try {
                 if (navigator.mediaSession && window.MediaMetadata) {
-                    navigator.mediaSession.metadata = new MediaMetadata({ title: 'محرابي — في انتظار موعد الأذان', artist: 'وضع الاستعداد الصوتي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }] });
+                    navigator.mediaSession.metadata = new MediaMetadata({ title: 'مِحْرَابِي — في انتظار موعد الأذان', artist: 'وضع الاستعداد الصوتي', artwork: [{ src: 'ic-192.png', sizes: '192x192', type: 'image/png' }] });
                     navigator.mediaSession.setActionHandler('pause', function () { keepAliveStop(); });
                 }
             } catch (e) { }

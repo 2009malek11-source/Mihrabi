@@ -22,7 +22,7 @@
                     var nm = (k === 'dhuhr' && date.getDay() === 5) ? 'الجمعة' : MN.NAMES[k];
                     out.push({
                         id: 'iqama:' + k + ':' + ymd + ':' + cfg.min, t: t[k].getTime() + cfg.min * 60000, kind: 'iqama', key: k, prayer: k,
-                        title: 'إقامة صلاة ' + nm, body: 'قد قامت الصلاة، قد قامت الصلاة', open: 'prayer', audio: 'iqama'
+                        title: 'إقامة صلاة ' + nm, body: 'قد قامت الصلاة — فاستقبل القبلة وسوِّ الصفّ، وأقبل على ربّك بقلبك', open: 'prayer', audio: 'iqama'
                     });
                 });
             });

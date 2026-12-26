@@ -58,10 +58,10 @@
     async function doReciter() {
         var R = await wait(function () { return G('RECITERS'); }); if (!R) return; await wait(function () { return typeof G('openReader') === 'function' && typeof G('playSurah') === 'function'; });
         var i = findReciter(rq, R), n = surahNo(sq), S = G('S') || [];
-        if (i < 0) { if (window.show) show('readers'); var inp = $('readerSearch'); if (inp) { inp.value = rq; inp.dispatchEvent(new Event('input', { bubbles: true })); } meta(rq + ' — تلاوات | محرابي', 'استمع إلى تلاوات ' + rq + ' على موقع محرابي.'); return; }
+        if (i < 0) { if (window.show) show('readers'); var inp = $('readerSearch'); if (inp) { inp.value = rq; inp.dispatchEvent(new Event('input', { bubbles: true })); } meta(rq + ' — تلاوات | مِحْرَابِي', 'استمع إلى تلاوات ' + rq + ' على موقع مِحْرَابِي.'); return; }
         var r = R[i]; if (window.show) show('readerDetail'); try { await G('openReader')(i); } catch (e) { }
         var nm = n ? 'سورة ' + S[n - 1] : '';
-        meta(r.name + (nm ? ' — ' + nm : ' — تلاوات كاملة') + ' | محرابي', 'استمع إلى ' + (nm ? nm + ' بصوت ' : 'تلاوات ') + r.name + (r.rewaya ? ' برواية ' + r.rewaya : '') + ' — موقع محرابي، مجانًا وبلا إعلانات.');
+        meta(r.name + (nm ? ' — ' + nm : ' — تلاوات كاملة') + ' | مِحْرَابِي', 'استمع إلى ' + (nm ? nm + ' بصوت ' : 'تلاوات ') + r.name + (r.rewaya ? ' برواية ' + r.rewaya : '') + ' — موقع مِحْرَابِي، مجانًا وبلا إعلانات.');
         if (!n) return;
         var go = function () { return G('playSurah')(n); };
         try { await go(); } catch (e) { }
@@ -70,20 +70,20 @@
     async function doSurah() {
         var n = surahNo(sq); if (!n) return; var S = await wait(function () { return G('S'); }); await wait(function () { return typeof G('openSurahDetail') === 'function'; });
         try { await G('openSurahDetail')(n); } catch (e) { }
-        meta('سورة ' + (S ? S[n - 1] : n) + ' — قراءة وتفسير واستماع | محرابي', 'اقرأ سورة ' + (S ? S[n - 1] : n) + ' كاملة واستمع إليها بأصوات كبار القرّاء على موقع محرابي.');
+        meta('سورة ' + (S ? S[n - 1] : n) + ' — قراءة وتفسير واستماع | مِحْرَابِي', 'اقرأ سورة ' + (S ? S[n - 1] : n) + ' كاملة واستمع إليها بأصوات كبار القرّاء على موقع مِحْرَابِي.');
     }
     async function doHadith() {
         var b = String(hb).toLowerCase().replace(/[^a-z]/g, ''); if (!b || !window.show) return; await wait(function () { return $('hadith107'); }); show('hadith107');
         var tab = await wait(function () { return document.querySelector('.hdTabs button[data-b="' + b + '"]'); }); if (!tab) return; tab.click();
         var N = { bukhari: 'صحيح البخاري', muslim: 'صحيح مسلم', abudawud: 'سنن أبي داود', tirmidhi: 'جامع الترمذي', nasai: 'سنن النسائي', ibnmajah: 'سنن ابن ماجه', malik: 'موطأ مالك', ahmed: 'مسند أحمد', darimi: 'سنن الدارمي' }[b] || b;
-        meta(N + (hc ? ' — الباب ' + hc : '') + ' | محرابي', 'اقرأ ' + N + (hc ? ' (الباب رقم ' + hc + ')' : '') + ' بنص عربي واضح مع أرقام الأحاديث، على موقع محرابي.');
+        meta(N + (hc ? ' — الباب ' + hc : '') + ' | مِحْرَابِي', 'اقرأ ' + N + (hc ? ' (الباب رقم ' + hc + ')' : '') + ' بنص عربي واضح مع أرقام الأحاديث، على موقع مِحْرَابِي.');
         if (!hc) return; var c = await wait(function () { return document.querySelector('[data-c="' + (+hc) + '"]'); }, 200, 100); if (c) c.click();
     }
     async function doRepeat() {
         await wait(function () { return $('repeatSurah'); }); if (window.show) show('repeatAyah');
         var n = surahNo(sq); var s = $('repeatSurah'); if (s && n) { s.value = String(n); s.dispatchEvent(new Event('change', { bubbles: true })); }
         setTimeout(function () { var f = $('repeatFrom'), t = $('repeatTo'); if (f && Q.get('from')) { f.value = Q.get('from'); f.dispatchEvent(new Event('change', { bubbles: true })); } if (t && Q.get('to')) { t.value = Q.get('to'); t.dispatchEvent(new Event('change', { bubbles: true })); } }, 600);
-        meta('تكرار الآية للحفظ | محرابي', 'كرّر أي آية أو مقطعًا من القرآن بصوت قارئك المفضل لتسهيل الحفظ — موقع محرابي.');
+        meta('تكرار الآية للحفظ | مِحْرَابِي', 'كرّر أي آية أو مقطعًا من القرآن بصوت قارئك المفضل لتسهيل الحفظ — موقع مِحْرَابِي.');
     }
     function run() {
         setTimeout(function () {

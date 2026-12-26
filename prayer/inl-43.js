@@ -80,7 +80,7 @@
             pi.style.width = (Q.tracks.length ? ((Q.i + 1) / Q.tracks.length * 100) : 0) + '%';
         try {
             if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = new MediaMetadata({ title: (t.text || t.label || '').slice(0, 80), artist: Q.title || 'محرابي', album: 'محرابي' });
+                navigator.mediaSession.metadata = new MediaMetadata({ title: (t.text || t.label || '').slice(0, 80), artist: Q.title || 'مِحْرَابِي', album: 'مِحْرَابِي' });
             }
         }
         catch (e) { }
@@ -650,7 +650,7 @@
         s.oninput = e => window.renderRuqyah(e.target.value); })();
     window.shareApp = async function () {
         const url = location.href.split('#')[0].split('?')[0];
-        const data = { title: 'محرابي', text: 'تطبيق محرابي: قرآن وتلاوات وأذكار وأوضاع صوتية وتقويم هجري ومناسك.', url };
+        const data = { title: 'مِحْرَابِي', text: 'تطبيق مِحْرَابِي: قرآن وتلاوات وأذكار وأوضاع صوتية وتقويم هجري ومناسك.', url };
         try {
             if (navigator.share) {
                 await navigator.share(data);

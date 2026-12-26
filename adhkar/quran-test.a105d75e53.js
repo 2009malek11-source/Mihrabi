@@ -415,7 +415,7 @@
         $('qtAgain').onclick = function () { var t = Q.type, lb = Q.label, qs = Q.qs.map(function (x) { return x; }); shuffle(qs); start(t, lb, qs); };
         var rb = $('qtRetryBad'); if (rb) rb.onclick = function () { var qs = Q.res.filter(function (r) { return !r.ok; }).map(function (r) { return { q: r.q, a: r.a, ctx: [] }; }); shuffle(qs); start(Q.type, Q.label + ' — الأخطاء', qs); };
         $('qtShare').onclick = function () {
-            var t = 'اختبار القرآن — ' + TYPES[Q.type] + ' (' + Q.label + ')\nالنتيجة: ' + d.pct + '% — ' + d.ok + ' صحيحة من ' + d.n + ' (' + lv[0] + ')\nتطبيق محرابي';
+            var t = 'اختبار القرآن — ' + TYPES[Q.type] + ' (' + Q.label + ')\nالنتيجة: ' + d.pct + '% — ' + d.ok + ' صحيحة من ' + d.n + ' (' + lv[0] + ')\nتطبيق مِحْرَابِي';
             if (navigator.share) navigator.share({ text: t }).catch(function () { }); else try { navigator.clipboard.writeText(t).then(function () { toast('تم نسخ النتيجة'); }); } catch (e) { }
         };
         var ob = $('qtOnlyBad'); if (ob) ob.onchange = function () { resultView(this.checked); };

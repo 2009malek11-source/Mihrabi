@@ -1,4 +1,4 @@
-/* السيرة النبوية وقصص الأنبياء والصحابة — ملخصات مختصرة أُعدّت لموقع محرابي، مع مواضع ذكرهم في القرآن */
+/* السيرة النبوية وقصص الأنبياء والصحابة — ملخصات مختصرة أُعدّت لموقع مِحْرَابِي، مع مواضع ذكرهم في القرآن */
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
@@ -68,7 +68,7 @@
     function ensure() {
         if ($('stories')) return;
         var s = document.createElement('section'); s.id = 'stories'; s.className = 'page';
-        s.innerHTML = '<div class="section"><button class="back" onclick="show(\'home\')">←</button><div><h2>📚 السيرة والأنبياء والصحابة</h2><p>ملخصات مختصرة مع مواضع ذكرهم في القرآن</p></div></div><div class="hdTabs" id="stTabs"></div><input id="stSearch" class="search" placeholder="🔎 ابحث بالاسم أو الكلمة…" autocomplete="off"><div id="stBody"></div><div class="mini" style="margin:12px">هذه ملخصات موجزة للتعريف، وللتوسع راجع القرآن الكريم وكتب التفسير والسيرة المعتمدة (مثل «قصص الأنبياء» و«البداية والنهاية» لابن كثير، و«السيرة النبوية» لابن هشام). مصدر العرض: موقع محرابي.</div>';
+        s.innerHTML = '<div class="section"><button class="back" onclick="show(\'home\')">←</button><div><h2>📚 السيرة والأنبياء والصحابة</h2><p>ملخصات مختصرة مع مواضع ذكرهم في القرآن</p></div></div><div class="hdTabs" id="stTabs"></div><input id="stSearch" class="search" placeholder="🔎 ابحث بالاسم أو الكلمة…" autocomplete="off"><div id="stBody"></div><div class="mini" style="margin:12px">هذه ملخصات موجزة للتعريف، وللتوسع راجع القرآن الكريم وكتب التفسير والسيرة المعتمدة (مثل «قصص الأنبياء» و«البداية والنهاية» لابن كثير، و«السيرة النبوية» لابن هشام). مصدر العرض: موقع مِحْرَابِي.</div>';
         var ref = document.getElementById('settings'); (ref && ref.parentNode ? ref.parentNode : document.body).insertBefore(s, ref || null);
         var tb = $('stTabs'); TABS.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-t', t[0]); b.textContent = t[1]; b.onclick = function () { cur = t[0]; draw(); }; tb.appendChild(b); });
         $('stSearch').oninput = function () { q = this.value.trim(); draw(); };

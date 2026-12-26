@@ -346,7 +346,7 @@
         return; const path = o.z.a || o.g.ga; if (path && await pathCached(path) && b.isConnected)
         b.replaceWith(dlBadge()); }); }
     function textOf(btn) { const card = btn.closest('.adk'); if (!card)
-        return ''; const o = items().find(x => itemId(x.g, x.z) === card.dataset.id); return o ? `${o.z.t}\n\n— ${o.g.c} • محرابي` : ''; }
+        return ''; const o = items().find(x => itemId(x.g, x.z) === card.dataset.id); return o ? `${o.z.t}\n\n— ${o.g.c} • مِحْرَابِي` : ''; }
     async function copyText(btn) { const t = textOf(btn); if (!t)
         return; try {
         await navigator.clipboard.writeText(t);

@@ -405,7 +405,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
             var prev = 0; try { prev = +localStorage.getItem('mp-saved-n') || 0; } catch (e) { }
             var db = $('mpDlBtn'); if (db) db.textContent = k >= 604 ? 'المصحف محفوظ ✔' : (k ? '▶ استئناف التنزيل' : 'حفظ المصحف كاملًا');
             if (prev > k + 2) {
-                updDl(k, '⚠️ المتصفح حذف جزءًا مما حُفظ (كان ' + prev + ' صفحة والآن ' + k + ') — اضغط «استئناف التنزيل» لإكمال الباقي. لتقليل ذلك: ثبّت محرابي على الشاشة الرئيسية ولا تمسح «بيانات الموقع».');
+                updDl(k, '⚠️ المتصفح حذف جزءًا مما حُفظ (كان ' + prev + ' صفحة والآن ' + k + ') — اضغط «استئناف التنزيل» لإكمال الباقي. لتقليل ذلك: ثبّت مِحْرَابِي على الشاشة الرئيسية ولا تمسح «بيانات الموقع».');
                 try { localStorage.setItem('mp-saved-n', String(k)); } catch (e) { }
             } else {
                 updDl(k, k ? 'محفوظ على الجهاز: ' + k + ' من 604 صفحة' : 'لم يُحفظ شيء بعد');
@@ -852,7 +852,7 @@ var IC = { x: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
         $('mpSheetT').textContent = 'سورة ' + surahName(+p[0]) + ' — آية ' + p[1];
         $('mpSheet').classList.add('show'); barsShow();
         var rv = curRiw() !== 'hafs'; ['mpPlay', 'mpTaf', 'mpRep'].forEach(function (id) { var el = $(id); if (el) el.style.display = rv ? 'none' : ''; });
-        if (rv) { var tx = function () { var j = riwData[curRiw()], t = j && j.s[+p[0] - 1] && j.s[+p[0] - 1][+p[1] - 1]; return t ? t + ' ﴿' + arNum(+p[1]) + '﴾ — سورة ' + surahName(+p[0]) + ' (' + (RIW.filter(function (r) { return r[0] === curRiw(); })[0] || [0, ''])[1] + ') — تطبيق محرابي' : ''; }; $('mpCopy').onclick = function () { var t = tx(); if (!t) return; try { navigator.clipboard.writeText(t).then(function () { if (window.showToast) showToast('تم النسخ'); }); } catch (e) { } }; $('mpShare').onclick = function () { var t = tx(); if (!t) return; try { if (navigator.share) navigator.share({ text: t }); else navigator.clipboard.writeText(t); } catch (e) { } }; return; }
+        if (rv) { var tx = function () { var j = riwData[curRiw()], t = j && j.s[+p[0] - 1] && j.s[+p[0] - 1][+p[1] - 1]; return t ? t + ' ﴿' + arNum(+p[1]) + '﴾ — سورة ' + surahName(+p[0]) + ' (' + (RIW.filter(function (r) { return r[0] === curRiw(); })[0] || [0, ''])[1] + ') — تطبيق مِحْرَابِي' : ''; }; $('mpCopy').onclick = function () { var t = tx(); if (!t) return; try { navigator.clipboard.writeText(t).then(function () { if (window.showToast) showToast('تم النسخ'); }); } catch (e) { } }; $('mpShare').onclick = function () { var t = tx(); if (!t) return; try { if (navigator.share) navigator.share({ text: t }); else navigator.clipboard.writeText(t); } catch (e) { } }; return; }
         $('mpPlay').onclick = function () { playAyah(+p[0], +p[1]); };
         $('mpTaf').onclick = function () { if (window.MushafTafsir) MushafTafsir.open(vk); };
         $('mpCopy').onclick = function () { if (window.MushafPlus) MushafPlus.copy(vk); };

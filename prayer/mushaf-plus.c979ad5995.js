@@ -1,4 +1,4 @@
-/* مصحف محرابي — إضافات: معلومات السورة، الانتقال لآية، تثبيت السورة، نسخ الآية، مشاركة الآية كصورة، تكرار الآية/الصفحات */
+/* مصحف مِحْرَابِي — إضافات: معلومات السورة، الانتقال لآية، تثبيت السورة، نسخ الآية، مشاركة الآية كصورة، تكرار الآية/الصفحات */
 (function () {
     'use strict';
     var $ = function (i) { return document.getElementById(i); };
@@ -97,7 +97,7 @@
             /* الشعار واسم التطبيق */
             if (logo) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 178, 72, 0, 7); ctx.clip(); ctx.drawImage(logo, W / 2 - 72, 106, 144, 144); ctx.restore(); ctx.strokeStyle = st.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, 178, 74, 0, 7); ctx.stroke(); }
             ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.textBaseline = 'alphabetic';
-            ctx.fillStyle = st.gold; ctx.font = '700 58px ' + UIFONT; ctx.fillText('محرابي', W / 2, 324);
+            ctx.fillStyle = st.gold; ctx.font = '700 58px ' + UIFONT; ctx.fillText('مِحْرَابِي', W / 2, 324);
             ctx.strokeStyle = st.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 250, 370); ctx.lineTo(W / 2 - 24, 370); ctx.moveTo(W / 2 + 24, 370); ctx.lineTo(W / 2 + 250, 370); ctx.stroke();
             ctx.fillStyle = st.gold; star(ctx, W / 2, 370, 12); ctx.fill();
             /* نص الآية */
@@ -114,7 +114,7 @@
             ctx.fillStyle = st.gold; roundRect(ctx, (W - lw) / 2, by, lw, 84, 42); ctx.fill();
             ctx.fillStyle = styleKey === 'cream' ? '#fff8e6' : '#0b2a22'; ctx.fillText(label, W / 2, by + 58);
             ctx.fillStyle = st.text; ctx.globalAlpha = 0.78; ctx.font = '500 30px ' + UIFONT;
-            ctx.fillText('تطبيق محرابي', W / 2, H - 112); ctx.globalAlpha = 1;
+            ctx.fillText('تطبيق مِحْرَابِي', W / 2, H - 112); ctx.globalAlpha = 1;
             return c;
         });
     }

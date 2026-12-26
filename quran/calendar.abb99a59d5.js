@@ -25,7 +25,7 @@
     }
     function vevent(o) {
         var L = ['BEGIN:VEVENT', 'UID:' + o.uid, 'DTSTAMP:' + o.stamp, 'DTSTART' + (o.floating ? ':' : ':') + o.start, 'DTEND:' + o.end,
-            'SUMMARY:' + esc(o.summary), 'DESCRIPTION:' + esc(o.desc || o.summary), 'CATEGORIES:محرابي', 'TRANSP:TRANSPARENT', 'STATUS:CONFIRMED',
+            'SUMMARY:' + esc(o.summary), 'DESCRIPTION:' + esc(o.desc || o.summary), 'CATEGORIES:مِحْرَابِي', 'TRANSP:TRANSPARENT', 'STATUS:CONFIRMED',
             'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(o.summary), 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT'];
         return L.map(fold).join('\r\n');
     }
@@ -68,7 +68,7 @@
             });
         }
         return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Muslim//Prayer Times//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-            'X-WR-CALNAME:مواقيت الصلاة — محرابي', 'X-WR-TIMEZONE:' + (opt.tz || 'UTC')].map(fold).concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+            'X-WR-CALNAME:مواقيت الصلاة — مِحْرَابِي', 'X-WR-TIMEZONE:' + (opt.tz || 'UTC')].map(fold).concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
     }
     function toast(m) { try {
         window.showToast ? window.showToast(m) : alert(m);
@@ -83,7 +83,7 @@
         catch (e) { }
         var ios = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         if (ios && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-            return navigator.share({ files: [file], title: 'مواقيت الصلاة — محرابي' }).catch(function () { });
+            return navigator.share({ files: [file], title: 'مواقيت الصلاة — مِحْرَابِي' }).catch(function () { });
         }
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -137,11 +137,11 @@
                 'اضغط «تنزيل الملف» أعلاه. إن ظهرت ورقة مشاركة فاختر «حفظ في الملفات».',
                 'افتح تطبيق <b>الملفات</b> ← <b>التنزيلات</b> (أو اضغط أيقونة التنزيل في Safari) ← اضغط الملف <b>muslim-prayer-times</b>.',
                 'تظهر شاشة «إضافة أحداث». اضغط <b>إضافة الكل</b> أسفل الشاشة.',
-                'اختر تقويماً. الأفضل <b>تقويم جديد</b> باسم «محرابي» لتحذفه بسهولة لاحقاً، ثم اضغط <b>تم</b>.',
+                'اختر تقويماً. الأفضل <b>تقويم جديد</b> باسم «مِحْرَابِي» لتحذفه بسهولة لاحقاً، ثم اضغط <b>تم</b>.',
                 'فعّل الإشعارات: <b>الإعدادات ← الإشعارات ← التقويم ← السماح بالإشعارات</b> (وفعّل «الأصوات» وشاشة القفل).',
                 'اختر الصوت: <b>الإعدادات ← الأصوات والاهتزاز ← تنبيهات التقويم</b> ثم اختر نغمة واضحة.',
                 'تأكد أن وضع <b>التركيز / عدم الإزعاج</b> لا يكتم التقويم وقت الصلاة، وأن الجهاز ليس على الصامت (مفتاح الجانب).',
-                'للتأكد: افتح تطبيق <b>التقويم</b> وانظر يوم اليوم، يجب أن ترى الأذان والإقامة. لحذفها: التقويم ← التقويمات ← زر (i) بجانب «محرابي» ← حذف التقويم.']],
+                'للتأكد: افتح تطبيق <b>التقويم</b> وانظر يوم اليوم، يجب أن ترى الأذان والإقامة. لحذفها: التقويم ← التقويمات ← زر (i) بجانب «مِحْرَابِي» ← حذف التقويم.']],
             android: ['🤖 أندرويد', [
                 'اضغط «تنزيل الملف» أعلاه، ثم افتحه من إشعار التنزيل أو من تطبيق <b>الملفات ← التنزيلات</b>.',
                 'اختر <b>تقويم Google</b> (أو «تقويم Samsung» في أجهزة سامسونج) ثم اضغط <b>إضافة / استيراد</b>.',

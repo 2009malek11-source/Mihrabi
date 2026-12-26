@@ -1,4 +1,4 @@
-/* مِحرابي — وضع التطبيق المستقل (القرآن / الأذكار / الصلاة). يعمل فقط إن كان <body data-app="..."> موجودًا.
+/* مِحْرَابِي — وضع التطبيق المستقل (القرآن / الأذكار / الصلاة). يعمل فقط إن كان <body data-app="..."> موجودًا.
    لا يحذف شيئًا من الشيفرة: يمنع الوصول لأقسام التطبيقات الأخرى ويُخفي أزرارها وروابطها. المشروع الأصلي (الجذر) لا يحمل data-app فلا يتأثر. */
 (function () {
     'use strict';
@@ -45,8 +45,8 @@
     }
     function extra() { [].forEach.call(document.querySelectorAll('#nvSearch,#v103Tile'), function (e) { e.setAttribute('data-am', '1'); }); }
     function brand() {
-        var N = { quran: 'مِحرابي القرآن', adhkar: 'مِحرابي الأذكار', prayer: 'مِحرابي الصلاة' }[APP];
-        [].forEach.call(document.querySelectorAll('.nvBrand b,.nvSbBrand b,.brand > div > b,#v107Drawer .dh b'), function (b) { if (b.textContent.trim() === 'مِحرابي') b.textContent = N; });
+        var N = { quran: 'مِحْرَابِي القرآن', adhkar: 'مِحْرَابِي الأذكار', prayer: 'مِحْرَابِي الصلاة' }[APP];
+        [].forEach.call(document.querySelectorAll('.nvBrand b,.nvSbBrand b,.brand > div > b,#v107Drawer .dh b'), function (b) { if (b.textContent.trim() === 'مِحْرَابِي') b.textContent = N; });
         var sm = document.querySelector('.brand small'); if (sm) sm.textContent = { quran: 'المصحف • التلاوات • الاختبار', adhkar: 'الأذكار • الأدعية • الأحاديث • الرقية', prayer: 'المواقيت • الأذان • القبلة • المساجد' }[APP];
     }
     function run() { guard(); sweep(); extra(); brand(); }

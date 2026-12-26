@@ -208,7 +208,7 @@
     }
     function card(x) {
         var d = x.d < 1 ? Math.round(x.d * 1000) + ' متر' : x.d.toFixed(2) + ' كم';
-        var badge = x.w === 'yes' ? '<span class="mqB ok">✓ مخصص/متاح للنساء</span>' : (x.w === 'no' ? '<span class="mqB no">للرجال فقط</span>' : '<span class="mqB">قسم النساء غير مسجّل</span>');
+        var badge = x.w === 'yes' ? (x.wl === 'strong' ? '<span class="mqB ok">✓ موسوم في الخريطة بأنه مصلى للنساء</span>' : (x.wl === 'search' ? '<span class="mqB">ظهر في بحث «مصلى نساء» — غير موثّق</span>' : '<span class="mqB">الوسم يشير إلى إتاحة النساء — غير مؤكد</span>')) : (x.w === 'no' ? '<span class="mqB no">للرجال فقط</span>' : '<span class="mqB">قسم النساء غير مسجّل</span>');
         var src = x.src.map(function (s) { return '<span class="mqB">' + s + '</span>'; }).join(' ');
         var addr = [x.t['addr:street'], x.t['addr:housenumber'], x.t['addr:city']].filter(Boolean).join('، ');
         return '<div class="mosqueItem mqItem" data-k="' + x.k + '"><div style="flex:1;min-width:0"><b class="mqName">' + (x.musalla ? '🤲 ' : '🕌 ') + esc(x.name) + '</b>' +
@@ -224,13 +224,14 @@
         last = { items: items, R: R, final: final, srcs: srcs }; paintSaved();
         var list = $('mosqueList'), st = $('mosqueStatus'), via = srcs.length ? ' (المصادر: ' + srcs.join('، ') + ')' : '';
         if (type === 'women') {
-            var yes = flt(items).filter(function (x) { return x.w === 'yes'; }), rest = items.filter(function (x) { return x.w === 'unknown' && !x.musalla; }).slice(0, 10);
+            var yes = flt(items).filter(function (x) { return x.w === 'yes'; }).sort(function (a, b) { var k = { strong: 3, weak: 2, search: 1 }; return ((k[b.wl] || 0) - (k[a.wl] || 0)) || (a.d - b.d); }), rest = items.filter(function (x) { return x.w === 'unknown' && !x.musalla; }).slice(0, 10);
             var h = '';
-            h += yes.length ? yes.slice(0, 40).map(card).join('') : '<div class="card mini">لم نجد حتى ' + (R / 1000) + ' كم مكانًا <b>مؤكدًا</b> للنساء في المصادر المتاحة.</div>';
+            h += '<div class="card mini">تعتمد النتائج على وسوم متطوعي OpenStreetMap وعلى أسماء الأماكن، وقد تكون ناقصة أو قديمة؛ تأكّد بالسؤال أو الاتصال قبل الذهاب.</div>';
+            h += yes.length ? yes.slice(0, 40).map(card).join('') : '<div class="card mini">لم نجد حتى ' + (R / 1000) + ' كم مكانًا <b>موسومًا</b> للنساء في المصادر المتاحة.</div>';
             if (final && rest.length)
                 h += '<details class="card" style="margin-top:8px"><summary><b>مساجد قريبة لم يُسجَّل فيها قسم النساء (غير مؤكد)</b></summary><div class="mini" style="margin:6px 0">قد يكون فيها مصلى للنساء لكنه غير مسجّل؛ يُنصح بالسؤال أو الاتصال قبل الذهاب.</div>' + rest.map(card).join('') + '</details>';
             list.innerHTML = h + (final ? googleBar() : '');
-            st.textContent = yes.length ? ('✅ ' + yes.length + ' مكانًا مؤكدًا للنساء ضمن ' + (R / 1000) + ' كم' + via + (final ? '' : ' — يستمر البحث…')) : (final ? 'لا يوجد مؤكد ضمن النطاق المبحوث.' : '⏳ جارٍ التوسيع حتى ' + (R / 1000) + ' كم…');
+            st.textContent = yes.length ? ('✅ ' + yes.length + ' مكانًا موسومًا للنساء ضمن ' + (R / 1000) + ' كم' + via + (final ? '' : ' — يستمر البحث…')) : (final ? 'لا يوجد موسوم ضمن النطاق المبحوث.' : '⏳ جارٍ التوسيع حتى ' + (R / 1000) + ' كم…');
         }
         else {
             var m = flt(items).filter(function (x) { return x.w !== 'only'; }).slice(0, 60);
@@ -243,11 +244,15 @@
         var t = e.tags || {}, la = e.lat != null ? e.lat : (e.center && e.center.lat), lo = e.lon != null ? e.lon : (e.center && e.center.lon);
         if (la == null || lo == null)
             return;
-        var mus = isMusalla(t), nm = nameOf(t, mus), w = womenState(t);
+        var mus = isMusalla(t), nm = nameOf(t, mus), w = womenState(t), wl = '';
+        if (w === 'yes') {
+            var fs = [t.female, t.women, t['female:access']].map(lc);
+            wl = (fs.indexOf('only') >= 0 || fs.indexOf('designated') >= 0 || lc(t.gender) === 'female' || WOMEN_NAME.test([t.name, t['name:ar'], t.description, t['description:ar']].join(' '))) ? 'strong' : 'weak';
+        }
         if (lc(t.female) === 'only' && !WOMEN_NAME.test(t.name || ''))
-            w = 'yes';
+            { w = 'yes'; wl = 'strong'; }
         if (t._womenq && w === 'unknown')
-            w = 'yes';
+            { w = 'yes'; wl = 'search'; }
         var d = hav(my.lat, my.lon, la, lo);
         for (var i = 0; i < all.length; i++) {
             var o = all[i];
@@ -259,12 +264,14 @@
                     o.rawName = nm.n;
                     o.real = true;
                 }
-                if (o.w === 'unknown' && w !== 'unknown')
-                    o.w = w;
+                if (o.w === 'unknown' && w !== 'unknown') {
+                    o.w = w; o.wl = wl;
+                } else if (w === 'yes' && ({ strong: 3, weak: 2, search: 1 }[wl] || 0) > ({ strong: 3, weak: 2, search: 1 }[o.wl] || 0))
+                    o.wl = wl;
                 return;
             }
         }
-        all.push({ k: e.type + e.id, t: t, la: la, lo: lo, d: d, b: bearing(my.lat, my.lon, la, lo), name: nm.n, rawName: nm.real ? nm.n : '', real: nm.real, musalla: mus, w: w, src: [srcName] });
+        all.push({ k: e.type + e.id, t: t, la: la, lo: lo, d: d, b: bearing(my.lat, my.lon, la, lo), name: nm.n, rawName: nm.real ? nm.n : '', real: nm.real, musalla: mus, w: w, wl: wl, src: [srcName] });
     }
     var revBusy = false;
     async function nameUnnamed(items, my) {

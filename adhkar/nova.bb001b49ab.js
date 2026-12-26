@@ -82,7 +82,7 @@
         ['وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ', 'سورة النحل - الآية 127']
     ];
     var SLIDES = [
-        ['مرحباً بك في', 'محرابي', 'موقع محرابي', 'رفيقك في رحلتك الإيمانية والمعرفية', 'اكتشف المزيد', null],
+        ['مرحباً بك في', 'مِحْرَابِي', 'موقع مِحْرَابِي', 'رفيقك في رحلتك الإيمانية والمعرفية', 'اكتشف المزيد', null],
         ['القرآن الكريم', 'بين يديك', 'بين يديك', 'مصحف المدينة بالتشكيل الكامل، ويُقرأ دون إنترنت بعد التنزيل', 'افتح المصحف', 'mushaf107'],
         ['مواقيت الصلاة', 'بدقة', 'بدقة', 'بحسب موقعك مع تنبيه الأذان والإقامة', 'المواقيت', 'prayer'],
         ['أذكار', 'وأدعية', 'وأدعية', 'أذكار الصباح والمساء وغيرها بأصوات بشرية', 'الأذكار', 'adhkar']
@@ -341,8 +341,8 @@
     function header() {
         var top = document.querySelector('header.top'); if (!top || top.dataset.nv) return; top.dataset.nv = 1;
         top.innerHTML =
-            '<div class="nvBrand" onclick="show(\'home\')" role="button" tabindex="0">' + logo() + '<b>مِحرابي الأذكار</b></div>' +
-            '<button type="button" class="nvSearch" id="nvSearch">' + ic('search') + '<span>ابحث في موقع محرابي ...</span></button>' +
+            '<div class="nvBrand" onclick="show(\'home\')" role="button" tabindex="0">' + logo() + '<b>مِحْرَابِي الأذكار</b></div>' +
+            '<button type="button" class="nvSearch" id="nvSearch">' + ic('search') + '<span>ابحث في موقع مِحْرَابِي ...</span></button>' +
             '<div class="nvTools"><button type="button" class="nvBack" aria-label="الرئيسية" onclick="show(\'home\')">' + ic('chev') + '</button><div class="nvPill"><button type="button" class="nvBell" id="nvBell" aria-label="الإشعارات">' + ic('bell') + '<em class="nvBadge" hidden></em></button><button type="button" class="nvGear" aria-label="الإعدادات" onclick="show(\'settings\')">' + ic('settings') + '</button><button type="button" id="nvDark" class="nvMoon" aria-label="الوضع الليلي/النهاري"></button></div></div>';
         $('nvSearch').onclick = function () { show('assistant'); setTimeout(function () { var i = document.querySelector('#assistant input'); if (i) i.focus(); }, 250); };
         $('nvBell').onclick = openNotif;
@@ -365,7 +365,7 @@
     window.v123More = openMore; window.v123Notif = openNotif;
     function nav() {
         var n = document.querySelector('nav.nav'); if (!n || n.dataset.nv) return; n.dataset.nv = 1;
-        n.innerHTML = '<div class="nvSbBrand" onclick="show(\'home\')">' + logo() + '<b>مِحرابي الأذكار</b></div>' +
+        n.innerHTML = '<div class="nvSbBrand" onclick="show(\'home\')">' + logo() + '<b>مِحْرَابِي الأذكار</b></div>' +
             NAV.map(function (x) {
                 var f = ' ' + x[5] + ' ';
                 return '<button type="button" data-ids="' + x[4] + '" data-n="' + x[0] + '" class="' + (f.indexOf(' c ') > -1 ? 'nvC ' : '') + (f.indexOf(' dx ') > -1 ? 'nvDx ' : '') + (f.indexOf(' s ') > -1 ? 'nvS ' : '') + (f.indexOf(' mo ') > -1 ? 'nvMo ' : '') + (f.indexOf(' mq ') > -1 ? 'nvMq ' : '') + '" onclick="' + x[3] + '"><span class="nvIc">' + ic(x[2]) + (x[0] === 'prayer' ? img('mosque').replace('class="nvPic"', 'class="nvCi"') : '') + (x[0] === 'notif' ? '<em class="nvBadge" hidden></em>' : '') + '</span><b>' + x[1] + '</b></button>';

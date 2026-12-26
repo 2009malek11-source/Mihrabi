@@ -31,7 +31,7 @@
         ['from', 'to'].forEach(function (k) { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(o.quiet[k]))) o.quiet[k] = k === 'from' ? '23:00' : '04:00'; });
         if (o.adhan.mode !== 'takbeer') o.adhan.mode = 'full';
         if (o.iqama.mode !== 'short') o.iqama.mode = 'full';
-        if (!(window.ADHAN_MUEZZINS || []).some(function (m) { return m.id === o.adhan.muezzin; })) o.adhan.muezzin = 'libya';
+        if (o.adhan.muezzin !== 'custom' && !(window.ADHAN_MUEZZINS || []).some(function (m) { return m.id === o.adhan.muezzin; })) o.adhan.muezzin = 'custom';
         return o;
     }
 
@@ -97,7 +97,7 @@
         if (!$('mnMaster')) return false;
         if (!$('mnCss')) { var st = document.createElement('style'); st.id = 'mnCss'; st.textContent = CSS; document.head.appendChild(st); }
         var m = $('mnMuezzin');
-        if (m && window.MuslimAudio) m.innerHTML = MuslimAudio.muezzins().map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('');
+        if (m && window.MuslimAudio) m.innerHTML = MuslimAudio.muezzins().map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }).join('') + '<option value="custom">أذان من ملفاتك</option>';
         mounted = true; bind(); render();
         return true;
     }
@@ -145,6 +145,7 @@
         var st = await MuslimAudio.status(), a = $('mnAudioState');
         var need = MuslimAudio.muezzins().reduce(function (n, m) { return n.concat([m.file, m.takbeer].filter(Boolean)); }, MuslimAudio.IQAMA_FILES.slice());
         var have = need.filter(function (u) { return st.files[u]; }).length;
+        if (a && !need.length) { a.textContent = 'لا توجد أصوات أذان مضمّنة في التطبيق. أضف أذانك من ملفاتك في إعدادات الصلاة، أو اعتمد نغمة التنبيه.'; var dl = $('mnAudioDl'); if (dl) dl.style.display = 'none'; return; }
         if (a) a.innerHTML = have === need.length ? '<span style="color:#1d8a5a">✔ كل الأصوات محفوظة وتعمل دون إنترنت</span>' : 'محفوظ ' + have + ' من ' + need.length + ' — اضغط «تنزيل الأصوات» مع الإنترنت';
     }
     function bind() {

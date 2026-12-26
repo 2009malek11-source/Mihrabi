@@ -1,4 +1,4 @@
-/* sites.js — هوية المواقع الفرعية لمحرابي (الأذكار / القرآن / الصلاة) + قسم «من مشاريعنا» في كل المواقع.
+/* sites.js — هوية المواقع الفرعية لمِحْرَابِي (الأذكار / القرآن / الصلاة) + قسم «من مشاريعنا» في كل المواقع.
  * الموقع الأصلي: لا يتغيّر تصميمه؛ يُضاف له فقط قسم «من مشاريعنا» أسفل الرئيسية.
  * المواقع الفرعية: بانر خاص + صف بلاطات خاص + بطاقة خاصة (ذكر/دعاء بلا عدّاد في الأذكار، «آخر قراءة» في القرآن). */
 (function () {
@@ -147,8 +147,8 @@
         }).join('');
     }
     function heroHTML() {
-        if (SITE === 'prayer') return '<div class="stHeroTx"><span class="stK">مِحرابي</span><b>الصلاة</b><i class="stOrn"></i><span class="stSub">حافظوا على الصلوات .. نورٌ وطمأنينة</span></div>';
-        var alt = SITE === 'adhkar' ? 'محرابي الأذكار — ذكر الله راحة للقلب وطمأنينة للنفس' : 'القرآن الكريم — نور قلبك وهدايتك في كل وقت';
+        if (SITE === 'prayer') return '<div class="stHeroTx"><span class="stK">مِحْرَابِي</span><b>الصلاة</b><i class="stOrn"></i><span class="stSub">حافظوا على الصلوات .. نورٌ وطمأنينة</span></div>';
+        var alt = SITE === 'adhkar' ? 'مِحْرَابِي الأذكار — ذكر الله راحة للقلب وطمأنينة للنفس' : 'القرآن الكريم — نور قلبك وهدايتك في كل وقت';
         return '<img src="hero-' + SITE + '.webp" alt="' + alt + '" width="' + (SITE === 'adhkar' ? 1112 : 1400) + '" height="' + (SITE === 'adhkar' ? 306 : 279) + '" decoding="async" fetchpriority="high">';
     }
     var dhIdx = 0, dhKey = dhSet();
@@ -329,14 +329,14 @@
 
     /* ---------------- من مشاريعنا ---------------- */
     var PROJ = [
-        { id: 'root', n: 'مِحرابي', d: 'الموقع الأم: القرآن والأذكار والصلاة والقبلة في مكان واحد', u: ROOT, qr: 'qr-main.png', ic: 'mosque' },
-        { id: 'prayer', n: 'محرابي الصلاة', d: 'مواقيت دقيقة، أذان وإقامة، القبلة والمساجد', u: ROOT + 'prayer/', qr: 'qr-prayer.png', ic: 'clock' },
-        { id: 'adhkar', n: 'محرابي الأذكار', d: 'أذكار الصباح والمساء والنوم والأدعية', u: ROOT + 'adhkar/', qr: 'qr-adhkar.png', ic: 'hands' },
-        { id: 'quran', n: 'محرابي القرآن', d: 'قراءة واستماع وتكرار وختمة واختبار', u: ROOT + 'quran/', qr: 'qr-quran.png', ic: 'book' },
-        { id: 'bot', n: 'بوت محرابي', d: 'مساعد محرابي على تيليجرام', u: 'https://t.me/MyMihrabiBot', qr: 'qr-bot.png', ic: 'bot', ach: 1 }
+        { id: 'root', n: 'مِحْرَابِي', d: 'الموقع الأم: القرآن والأذكار والصلاة والقبلة في مكان واحد', u: ROOT, qr: 'qr-main.png', ic: 'mosque' },
+        { id: 'prayer', n: 'مِحْرَابِي الصلاة', d: 'مواقيت دقيقة، أذان وإقامة، القبلة والمساجد', u: ROOT + 'prayer/', qr: 'qr-prayer.png', ic: 'clock' },
+        { id: 'adhkar', n: 'مِحْرَابِي الأذكار', d: 'أذكار الصباح والمساء والنوم والأدعية', u: ROOT + 'adhkar/', qr: 'qr-adhkar.png', ic: 'hands' },
+        { id: 'quran', n: 'مِحْرَابِي القرآن', d: 'قراءة واستماع وتكرار وختمة واختبار', u: ROOT + 'quran/', qr: 'qr-quran.png', ic: 'book' },
+        { id: 'bot', n: 'بوت مِحْرَابِي', d: 'مساعد مِحْرَابِي على تيليجرام', u: 'https://t.me/MyMihrabiBot', qr: 'qr-bot.png', ic: 'bot', ach: 1 }
     ];
     function projHTML() {
-        return '<div class="nvHd stPjHd"><h3>من مشاريعنا</h3><span>مواقع محرابي وإنجازاتنا</span></div><div class="stPj">' + PROJ.map(function (p, i) {
+        return '<div class="nvHd stPjHd"><h3>من مشاريعنا</h3><span>مواقع مِحْرَابِي وإنجازاتنا</span></div><div class="stPj">' + PROJ.map(function (p, i) {
             var here = p.id === SITE;
             return '<div class="stPjC' + (here ? ' here' : '') + (p.ach ? ' ach' : '') + '" data-i="' + i + '">' +
                 (p.ach ? '<span class="stTag">من إنجازاتنا</span>' : here ? '<span class="stTag here">أنت هنا</span>' : '') +
@@ -357,7 +357,7 @@
     }
     function buildProj() {
         var home = $('home'); if (!home || $('stProj')) return;
-        var sec = document.createElement('section'); sec.id = 'stProj'; sec.className = 'stProj'; sec.innerHTML = '<button type="button" class="stPjOpen" aria-haspopup="dialog"><span class="stPjOi">' + IC.star + '</span><span class="stPjOt"><b>من مشاريعنا</b><small>مواقع محرابي وإنجازاتنا</small></span><span class="stPjOg">' + IC.next + '</span></button><div class="stPjSheet" role="dialog" aria-label="من مشاريعنا" hidden><div class="stPjIn"><div class="stPjBar"><button type="button" class="stPjClose stPjBack" aria-label="رجوع">' + IC.next + '<span>رجوع</span></button><b>من مشاريعنا</b></div>' + projHTML() + '</div></div>';
+        var sec = document.createElement('section'); sec.id = 'stProj'; sec.className = 'stProj'; sec.innerHTML = '<button type="button" class="stPjOpen" aria-haspopup="dialog"><span class="stPjOi">' + IC.star + '</span><span class="stPjOt"><b>من مشاريعنا</b><small>مواقع مِحْرَابِي وإنجازاتنا</small></span><span class="stPjOg">' + IC.next + '</span></button><div class="stPjSheet" role="dialog" aria-label="من مشاريعنا" hidden><div class="stPjIn"><div class="stPjBar"><button type="button" class="stPjClose stPjBack" aria-label="رجوع">' + IC.next + '<span>رجوع</span></button><b>من مشاريعنا</b></div>' + projHTML() + '</div></div>';
         var sheet = sec.querySelector('.stPjSheet');
         document.body.appendChild(sheet); /* خارج أي حاوية بها transform حتى يثبت فوق كل شيء ولا يظهر فراغ */
         function pj(o, fromPop) { if (!!o === !sheet.hidden) return; sheet.hidden = !o; document.documentElement.classList.toggle('stNoScroll', o); if (o) { sheet.scrollTop = 0; try { history.pushState({ stPj: 1 }, ''); } catch (e) { } } else if (!fromPop && history.state && history.state.stPj) { try { history.back(); } catch (e) { } } }

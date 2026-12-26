@@ -225,7 +225,7 @@
     var RC = { mushaf: 'المصحف', audio: 'الصوت', reciter: 'قارئ لا يعمل', prayer: 'مواقيت الصلاة', design: 'التصميم', slow: 'بطء', other: 'أخرى' }, RS = { new: 'جديد', reviewing: 'قيد المراجعة', waiting_user: 'بانتظار رد المستخدم', fixing: 'قيد الإصلاح', fixed: 'تم الحل', rejected: 'مرفوض' };
     function copy(A, text) { var done = function () { A.toast('نُسخ'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { A.toast('تعذّر النسخ'); }); else { var t = A.h('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { A.toast('تعذّر النسخ'); } t.remove(); } }
     function diag(r, dv, ev, ver) {
-        var L = ['# تقرير تشخيص — موقع محرابي', '(منظَّم ليُلصق في ChatGPT يدويًا؛ لا يحوي أسرارًا)', '', '## البلاغ', 'الرقم: ' + r.code, 'النوع: ' + (RC[r.category] || r.category), 'القسم: ' + sn(r.section), 'الحالة: ' + (RS[r.status] || r.status), 'الوقت: ' + dt(r.at), 'النص: ' + r.message, ''];
+        var L = ['# تقرير تشخيص — موقع مِحْرَابِي', '(منظَّم ليُلصق في ChatGPT يدويًا؛ لا يحوي أسرارًا)', '', '## البلاغ', 'الرقم: ' + r.code, 'النوع: ' + (RC[r.category] || r.category), 'القسم: ' + sn(r.section), 'الحالة: ' + (RS[r.status] || r.status), 'الوقت: ' + dt(r.at), 'النص: ' + r.message, ''];
         if (r.solution) L.push('الحل المطبّق سابقًا: ' + r.solution, '');
         L.push('## الجهاز');
         if (dv) L.push('الرقم التسلسلي: #' + dv.serial, 'الجهاز/النظام/المتصفح: ' + [DEVN[dv.device] || dv.device, dv.os, dv.browser].join(' / '), 'الشاشة: ' + (dv.scr || '—'), 'الموقع التقريبي: ' + cname(dv.country) + (dv.city ? ' - ' + dv.city : ''), 'زيارات: ' + dv.visits + ' | أول ظهور: ' + dt(dv.first_seen)); else L.push('غير متوفر');
@@ -464,7 +464,7 @@
             var f = fi.files && fi.files[0]; if (!f) { A.toast('اختر ملف نسخة احتياطية أولًا'); return; }
             f.text().then(function (t) {
                 var d; try { d = JSON.parse(t); } catch (e) { A.toast('الملف ليس JSON صالحًا'); return; }
-                if (!d || !d._meta || (d._meta.app !== 'almuslim' && d._meta.app !== 'mihrabi')) { A.toast('ليس ملف نسخة احتياطية لمحرابي'); return; }
+                if (!d || !d._meta || (d._meta.app !== 'almuslim' && d._meta.app !== 'mihrabi')) { A.toast('ليس ملف نسخة احتياطية لمِحْرَابِي'); return; }
                 var todo = BK_RESTORE.filter(function (k) { return Array.isArray(d[k]) && d[k].length; });
                 if (!todo.length) { A.toast('لا توجد جداول إعدادات في الملف'); return; }
                 return A.confirmBox('سيتم دمج (تحديث/إضافة) صفوف الإعدادات: ' + todo.join('، ') + '. لا يُحذف أي شيء. متابعة؟', false).then(function (ok) {

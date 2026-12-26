@@ -27,7 +27,7 @@
         var el = document.createElement('div'); el.id = 'mPP'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
         var ios = mode === 'ios';
         var items = ios
-            ? ['١) اضغط زر «مشاركة» في Safari', '٢) اختر «إضافة إلى الشاشة الرئيسية»', '٣) افتح «محرابي» من الشاشة الرئيسية ثم فعّل الإشعارات']
+            ? ['١) اضغط زر «مشاركة» في Safari', '٢) اختر «إضافة إلى الشاشة الرئيسية»', '٣) افتح «مِحْرَابِي» من الشاشة الرئيسية ثم فعّل الإشعارات']
             : ['🕌 تنبيه بموعد كل صلاة (حتى والتطبيق مغلق)', '🌿 تذكير بالأعمال المستحبة في وقتها', '📣 إعلانات مهمة من الموقع — بلا إزعاج'];
         el.innerHTML = '<div class="sh"><div class="ic">🔔</div><h3></h3><p></p><ul></ul><div class="note"></div><div class="bt"></div></div>';
         var q = function (s) { return el.querySelector(s); };

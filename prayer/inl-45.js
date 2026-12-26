@@ -17,8 +17,8 @@
             if (!('mediaSession' in navigator))
                 return;
             const t = (document.getElementById('audioTitle') || {}).textContent || 'تلاوة القرآن';
-            const r = (typeof currentReader !== 'undefined' && currentReader && currentReader.name) || 'محرابي';
-            navigator.mediaSession.metadata = new MediaMetadata({ title: t.replace(/^🎙️\s*/, ''), artist: r, album: 'محرابي' });
+            const r = (typeof currentReader !== 'undefined' && currentReader && currentReader.name) || 'مِحْرَابِي';
+            navigator.mediaSession.metadata = new MediaMetadata({ title: t.replace(/^🎙️\s*/, ''), artist: r, album: 'مِحْرَابِي' });
         }
         catch (e) { }
     }
