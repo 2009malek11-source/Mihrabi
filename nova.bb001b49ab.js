@@ -331,7 +331,16 @@
             var id = cats[i].id.replace('stgcat-', '');
             if (SEC.indexOf(id) > -1) { if (!hub) { hub = document.createElement('button'); hub.type = 'button'; hub.id = 'nvSecHub'; hub.innerHTML = '<span class="si">' + ic('more') + '</span><b>إعدادات الأقسام</b><span class="sg">' + ic('go') + '</span>'; hub.onclick = openHub; grid.insertBefore(hub, b); } sg.appendChild(b); }
         });
-        cats[0].parentNode.insertBefore(bar, cats[0]); cats[0].parentNode.insertBefore(grid, cats[0]); cats[0].parentNode.insertBefore(sg, cats[0]);
+        /* أساسية / متقدمة: إخفاء بطاقات الإعدادات الدقيقة خلف زر قابل للطيّ، دون حذف أي خيار */
+        var ADV = ['bg', 'colors', 'hadith', 'adhkar', 'modes', 'repeat', 'calendar', 'daily', 'travel', 'nav', 'features', 'about'];
+        var advT = {}; cats.forEach(function (d) { if (ADV.indexOf(d.id.replace('stgcat-', '')) > -1) advT[setTitle(d)] = 1; });
+        [grid, sg].forEach(function (g) { [].forEach.call(g.children, function (b) { var bb = b.querySelector('b'); if (bb && advT[bb.textContent.trim()]) b.setAttribute('data-adv', '1'); }); });
+        var adv = document.createElement('button'); adv.type = 'button'; adv.id = 'stgAdvBtn';
+        var advOn = false; try { advOn = localStorage.getItem('stg-adv') === '1'; } catch (e) { }
+        function advPaint() { if (advOn) s.setAttribute('data-adv-open', '1'); else s.removeAttribute('data-adv-open'); adv.setAttribute('aria-expanded', advOn ? 'true' : 'false'); adv.textContent = advOn ? 'إخفاء الإعدادات المتقدمة ▴' : 'إعدادات متقدمة وتخصيص دقيق ▾'; }
+        adv.onclick = function () { advOn = !advOn; try { localStorage.setItem('stg-adv', advOn ? '1' : '0'); } catch (e) { } advPaint(); };
+        advPaint();
+        cats[0].parentNode.insertBefore(bar, cats[0]); cats[0].parentNode.insertBefore(grid, cats[0]); cats[0].parentNode.insertBefore(sg, cats[0]); cats[0].parentNode.insertBefore(adv, cats[0]);
     }
     window.v123Settings = function (id) { window.show('settings'); settingsBuild(); openSet(id); };
 
