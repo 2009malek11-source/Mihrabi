@@ -86,7 +86,7 @@
             return { code: 'denied', text: 'الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات المتصفح ثم أعد المحاولة.' };
         var sub = await getSub(), s = st();
         if (sub && Notification.permission === 'granted' && s.on)
-            return { code: 'on', text: '✅ الإشعارات في الخلفية مفعّلة على هذا الجهاز' + (s.syncedAt ? ' — آخر مزامنة مع الخدمة: ' + clock(s.syncedAt) : '') + (s.lastError ? ' (تنبيه: ' + s.lastError + ')' : '') };
+            return { code: 'on', text: (s.needsLocation ? '⚠️ مفعّلة، لكن لن تصلك إشعارات الصلاة حتى تحدّد موقعك من صفحة المواقيت. ' : '') + '✅ الإشعارات في الخلفية مفعّلة على هذا الجهاز' + (s.syncedAt ? ' — آخر مزامنة مع الخدمة: ' + clock(s.syncedAt) : '') + (s.lastError ? ' (تنبيه: ' + s.lastError + ')' : '') };
         if (sub && Notification.permission === 'granted')
             return { code: 'needs-sync', text: 'الاشتراك موجود لكن لم يُسجَّل على الخدمة بعد — اضغط «تفعيل الإشعارات».' };
         return { code: 'off', text: 'الإشعارات في الخلفية غير مفعّلة على هذا الجهاز — اضغط «تفعيل الإشعارات».' };
@@ -171,7 +171,7 @@
         if (!sub)
             return false;
         var payload = collect(), h = hash(JSON.stringify(payload)), s = st();
-        if (!force && h === s.hash && Date.now() - (s.syncedAt || 0) < 12 * 3600e3)
+        if (!force && h === s.hash && Date.now() - (s.syncedAt || 0) < 3 * 3600e3)
             return true;
         busy = true;
         try {
