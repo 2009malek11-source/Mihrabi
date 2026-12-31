@@ -251,3 +251,24 @@ body.nova .nvMenu>.tile.nf[data-nv=readers] .ico svg{width:48px;height:48px;colo
 body.nova .nvMenu>.nvHd{order:6!important}
 body.nova .nvMenu>.tile:not(.nf){order:7!important}
 @media(min-width:1024px){body.nova #home .nvMenu>.tile.nf[data-nv=adhkar]{display:flex!important}}
+/* ===== ألوان بطاقات «كل الأقسام»: تتبع لون التطبيق (--ah/--as) مع تدرّج خفيف لكل قسم ===== */
+body.nova .nvMenu>.tile:not(.nf){--th:0;--hh:calc(var(--ah,163) + var(--th));--sa:min(100%,calc(46% * var(--as,1)));border:1px solid hsla(var(--hh),var(--sa),42%,.30);background:linear-gradient(150deg,hsla(var(--hh),var(--sa),42%,.16),hsla(calc(var(--hh) + 10),var(--sa),30%,.07));box-shadow:0 6px 16px hsla(var(--hh),var(--sa),20%,.14),inset 0 1px 0 rgba(255,255,255,.16)}
+body.nova .nvMenu>.tile:not(.nf):hover{border-color:hsla(var(--hh),var(--sa),55%,.7)}
+body.nova .nvMenu>.tile:not(.nf) .ico{background:linear-gradient(145deg,hsl(var(--hh),var(--sa),46%),hsl(calc(var(--hh) + 8),var(--sa),30%))!important;color:#fff!important;box-shadow:0 4px 10px hsla(var(--hh),var(--sa),18%,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+body.nova .nvMenu>.tile:not(.nf) .ico svg{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+body.nova .nvMenu>.tile:not(.nf) .nvGo{background:hsla(var(--hh),var(--sa),42%,.22);color:hsl(var(--hh),var(--sa),38%)}
+body.nova.dark .nvMenu>.tile:not(.nf) .nvGo{color:hsl(var(--hh),calc(var(--sa)),72%)}
+body.nova .nvMenu>.tile[data-nv=assistant]:not(.nf){--th:-8}
+body.nova .nvMenu>.tile[data-nv=info]:not(.nf){--th:10}
+body.nova .nvMenu>.tile[data-nv=khatmah]:not(.nf){--th:-14}
+body.nova .nvMenu>.tile[data-nv=ruqyah]:not(.nf){--th:14}
+body.nova .nvMenu>.tile[data-nv=hadith]:not(.nf){--th:-4}
+body.nova .nvMenu>.tile[data-nv=children]:not(.nf){--th:22}
+body.nova .nvMenu>.tile[data-nv=qibla]:not(.nf){--th:6}
+body.nova .nvMenu>.tile[data-nv=repeat]:not(.nf){--th:-18}
+body.nova .nvMenu>.tile[data-nv=qtest]:not(.nf){--th:16}
+body.nova .nvMenu>.tile[data-nv=mosques]:not(.nf){--th:-10}
+body.nova .nvMenu>.tile[data-nv=modes]:not(.nf){--th:26}
+body.nova .nvMenu>.tile[data-nv=manasik]:not(.nf){--th:-22}
+body.nova .nvMenu>.tile[data-nv=daily]:not(.nf){--th:32}
+body.nova .nvMenu>.tile[data-nv=travel]:not(.nf){--th:-26}
