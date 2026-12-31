@@ -247,3 +247,7 @@ body.nova .nvMenu>.tile.nf[data-nv=readers] .ico svg{width:48px;height:48px;colo
 
 /* سجل الإصدارات في الإعدادات */
 .relLog details{margin-top:6px}.relLog summary{cursor:pointer;font-weight:700}.relLog ul{margin:6px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.9;opacity:.92}
+/* «كل الأقسام» تأتي مباشرة بعد البطاقات الأربع (لا في أسفل الصفحة) */
+body.nova .nvMenu>.nvHd{order:6!important}
+body.nova .nvMenu>.tile:not(.nf){order:7!important}
+@media(min-width:1024px){body.nova #home .nvMenu>.tile.nf[data-nv=adhkar]{display:flex!important}}
