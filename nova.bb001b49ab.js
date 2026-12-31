@@ -62,7 +62,7 @@
         ['readers', 'readers'], ['khatmah', 'khatmah'], ['ruqyah', 'ruqyah'], ['hadith107', 'hadith'], ['children', 'children'], ['repeatAyah', 'repeat'],
         ['modes', 'modes'], ['manasik', 'manasik'], ['daily', 'daily']
     ];
-    var FEAT = { quran: 1, prayer: 1, qibla: 1, mosques: 1, qtest: 1, adhkar: 1 };
+    var FEAT = { quran: 1, prayer: 1, readers: 1, adhkar: 1 };
     /* صور الأقسام الستة (مقصوصة من التصميم) + نصوص الشاشة العريضة (d) والضيقة (m) */
     var TL = {
         quran: ['book', 'القرآن الكريم', 'تلاوة وتدبر بلا حدود', 'بأصوات متعددة'],
@@ -190,7 +190,10 @@
         menu.classList.add('nvMenu');
         var row = document.createElement('div'); row.className = 'nvRow'; row.appendChild(verseCard()); row.appendChild(prayerCard());
         if (old) old.style.display = 'none';
-        var hd = document.createElement('div'); hd.className = 'nvHd'; hd.id = 'nvAll'; hd.innerHTML = '<span>كل الأقسام</span>';
+        var hd = document.createElement('div'); hd.className = 'nvHd'; hd.id = 'nvAll'; hd.innerHTML = '<button type="button" class="nvHdB" aria-expanded="false"><span>كل الأقسام</span><i aria-hidden="true">▾</i></button>';
+        (function () { var open = false; try { open = localStorage.getItem('nv-all-open') === '1'; } catch (e) { }
+            function paint() { menu.classList.toggle('hcOpen', open); var bt = hd.querySelector('button'); bt.setAttribute('aria-expanded', open ? 'true' : 'false'); bt.querySelector('i').textContent = open ? '▴' : '▾'; }
+            hd.querySelector('button').onclick = function () { open = !open; try { localStorage.setItem('nv-all-open', open ? '1' : '0'); } catch (e) { } paint(); }; paint(); })();
         menu.appendChild(row); menu.appendChild(hd); if (next) $('nvNextBox').appendChild(next); tag();
         new MutationObserver(function () { tag(); }).observe(menu, { childList: true });
         slides(); times(); setInterval(times, 30000); verseTick(); setInterval(verseTick, 30000);

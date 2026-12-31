@@ -204,5 +204,13 @@
     window.V101_JUZ = JUZ;
     window.renderKhatmah = render;
     window.saveKhatmah = () => act({ dataset: { kh: 'save' } });
+    /* واجهة لسؤال «سجّل وصولك» عند إغلاق المصحف */
+    window.khatmahApi = {
+        used: () => !!(plan() || (J(K_LOG, []) || []).length || posG() > 0),
+        gOf: (s, a) => toG(+s, +a),
+        pos: () => posG(),
+        mark: (s, a) => { setG(toG(+s, +a), true); render(); },
+        total: TOTAL
+    };
     window.resetKhatmah = () => act({ dataset: { kh: 'reset' } });
 })();

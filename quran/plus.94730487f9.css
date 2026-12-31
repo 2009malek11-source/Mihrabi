@@ -230,3 +230,17 @@ body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-ev
 #settings:not([data-adv-open]):not([data-sub="sections"]) .nvSetGrid>button[data-adv]{display:none!important}
 #stgAdvBtn{display:block;margin:14px auto 6px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
 #settings[data-sub] #stgAdvBtn{display:none}
+
+/* الرئيسية المبسّطة: 4 بطاقات رئيسية، وبقية الأقسام داخل «كل الأقسام» (تُطوى وتُفتح) */
+body.nova .nvMenu:not(.hcOpen)>.tile:not(.nf){display:none!important}
+body.nova .nvHdB{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;color:inherit;text-shadow:inherit;padding:4px 2px}
+body.nova .nvHdB:focus-visible{outline:2px solid var(--gold2,#c59b27);outline-offset:3px;border-radius:8px}
+body.nova .nvHdB i{font-style:normal;opacity:.8}
+body.nova #home .nvMenu:not(.hcOpen)>.tile[onclick*="show('mosques')"]:not(.nf){display:none!important}
+body.nova .nvMenu>.tile.nf{grid-column:span 6}
+body.nova .nvMenu>.tile[data-nv=readers]{order:3;background:linear-gradient(165deg,hsl(calc(var(--ah,163) + 18), min(100%, calc(45% * var(--as,1))), 46%),hsl(calc(var(--ah,163) + 12), min(100%, calc(48% * var(--as,1))), 30%))}
+body.nova .nvMenu>.tile.nf[data-nv=readers] .ico svg{width:48px;height:48px;color:#fff}
+@media(min-width:1024px){body.nova .nvMenu>.tile.nf{grid-column:span 5}}
+/* خط «أميري قرآن» (رخصة SIL OFL 1.1) للقراءة النصية الخفيفة بلا تنزيل خطوط الصفحات */
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran/amiri-quran-arabic-400-normal.woff2) format("woff2");unicode-range:U+20, U+A0, U+60C, U+615, U+617-61B, U+61E-61F, U+621-63A, U+640-658, U+65C, U+660-669, U+66E-671, U+67A, U+6A1, U+6BA, U+6CC, U+6D6-6ED, U+6F0-6F9, U+8F0-8F3, U+200C-200E, U+FD3E-FD3F, U+FDFA, U+FDFD}
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran/amiri-quran-extra-400-normal.woff2) format("woff2");unicode-range:U+305,U+30A,U+325,U+2000-2001,U+2003-2008,U+200A,U+200F,U+2028-202F,U+25CC}
