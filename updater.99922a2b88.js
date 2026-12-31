@@ -111,26 +111,25 @@
         reg.addEventListener('updatefound', function () {
             var w = reg.installing; if (!w) return;
             w.addEventListener('statechange', function () {
-                if (w.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = reg.waiting || w; showNotice(); if (document.hidden) autoSwap(); }
+                if (w.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = reg.waiting || w; showNotice(); }
             });
         });
     }
     /* التبديل التلقائي: النسخة الجديدة جاهزة (waiting) → تُفعَّل عند ابتعاد المستخدم أو عند الفتح، دون مقاطعة صوت */
     var swapped = false;
     function autoSwap() {
-        if (!waitingSW || swapped || playing()) return;
+        if (!waitingSW || swapped || playing() || (window.performance && performance.now() > 15000)) return;
         swapped = true;
         try {
             navigator.serviceWorker.addEventListener('controllerchange', function () {
                 if (accepted) return;
-                if (document.hidden) { try { sessionStorage.setItem('muslim-upd-onshow', '1'); } catch (e) { } }
-                else if (!playing() && reloadGuard()) location.reload();
+                if (!document.hidden && !playing() && performance.now() < 20000 && reloadGuard()) location.reload();
             });
             waitingSW.postMessage({ type: 'skip-waiting' });
         } catch (e) { swapped = false; }
     }
     document.addEventListener('visibilitychange', function () {
-        if (document.hidden) { autoSwap(); return; }
+        if (document.hidden) return;
         try { if (sessionStorage.getItem('muslim-upd-onshow') === '1') { sessionStorage.removeItem('muslim-upd-onshow'); if (!playing() && reloadGuard()) location.reload(); } } catch (e) { }
     });
     function swUpdate() {
@@ -174,7 +173,7 @@
             if (!hadCtl || accepted || swapped || window.__mCC) return; window.__mCC = 1;
             var ie = $('v6Intro');
             if (ie && !/\bout\b/.test(ie.className) && !playing()) { window.__mReloading = 1; if (reloadGuard()) location.reload(); else window.__mReloading = 0; }
-            else { try { sessionStorage.setItem('muslim-upd-onshow', '1'); } catch (e) { } }
+            else { /* لا إعادة تحميل أثناء استخدام الموقع */ }
         });
         navigator.serviceWorker.getRegistration().then(track).catch(function () { });
         setInterval(function () { if (document.visibilityState === 'visible') swUpdate(); }, 30 * 60000);
@@ -232,7 +231,7 @@
                 /* ما دامت المقدمة ظاهرة فالموقع لم يُعرض بعد: نحدّث قبل إظهاره (لا يرى المستخدم النسخة القديمة أبدًا) */
                 var ie = $('v6Intro'), inWindow = (ie && !/\bout\b/.test(ie.className)) || document.documentElement.classList.contains('v6-intro') || (window.performance && performance.now ? performance.now() : 0) < 3600;
                 if (inWindow && allowed(v.b) && !playing() && !busy) { busy = true; note(v.b); reloadTo(v.b); window.__mChecking = true; }
-                else if (!playing() && !busy && allowed(v.b) && (window.performance && performance.now ? performance.now() : 0) < 180000) { busy = true; note(v.b); toast('جارٍ التحديث إلى آخر نسخة…'); reloadTo(v.b); window.__mChecking = true; }   /* الشبكة بطيئة: وصل الجواب بعد فتح الموقع — نحدّث تلقائيًا بدل إبقاء النسخة القديمة */
+                else if (!playing() && !busy && allowed(v.b) && false) { busy = true; note(v.b); toast('جارٍ التحديث إلى آخر نسخة…'); reloadTo(v.b); window.__mChecking = true; }   /* الشبكة بطيئة: وصل الجواب بعد فتح الموقع — نحدّث تلقائيًا بدل إبقاء النسخة القديمة */
                 else { pending(v); fin(); }
             });
         })();
