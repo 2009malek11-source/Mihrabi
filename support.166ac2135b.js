@@ -9,7 +9,7 @@
     var SECS = [['', 'غير محدد'], ['home', 'الرئيسية'], ['mushaf', 'المصحف'], ['readers', 'القرّاء والتلاوات'], ['prayer', 'مواقيت الصلاة'], ['adhkar', 'الأذكار'], ['hadith', 'الأحاديث'], ['qibla', 'القبلة'], ['settings', 'الإعدادات']];
     var SCATS = [['feature', 'ميزة جديدة'], ['design', 'تصميم'], ['content', 'محتوى'], ['audio', 'صوت وقرّاء'], ['other', 'أخرى']];
     var ST = { new: 'جديد', study: 'قيد الدراسة', accepted: 'مقبول', done: 'نُفّذ' };
-    var LINKS = [['✉️', 'mailto:al.mislim.malek@gmail.com', 'البريد'], ['✈️', 'https://t.me/Almuslim09', 'تيليجرام'], ['📷', 'https://www.instagram.com/al_muslim0001', 'إنستغرام'], ['🎵', 'https://www.tiktok.com/@al_muslim0001', 'تيك توك']];
+    var LINKS = [['✉️', 'mailto:al.mislim.malek@gmail.com', 'البريد'], ['✈️', 'https://t.me/mi_hrabi', 'تيليجرام'], ['📷', 'https://www.instagram.com/mi_hrabi', 'إنستغرام'], ['🎵', 'https://www.tiktok.com/@mi_hrabi', 'تيك توك']];
 
     function select(opts) { var s = el('select', 'supIn'); opts.forEach(function (o) { var p = el('option', '', o[1]); p.value = o[0]; s.appendChild(p); }); return s; }
     function msg(box, t, ok) { box.textContent = t; box.className = 'supMsg ' + (ok ? 'ok' : 'bad'); }
