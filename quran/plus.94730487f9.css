@@ -272,3 +272,117 @@ body.nova .nvMenu>.tile[data-nv=modes]:not(.nf){--th:26}
 body.nova .nvMenu>.tile[data-nv=manasik]:not(.nf){--th:-22}
 body.nova .nvMenu>.tile[data-nv=daily]:not(.nf){--th:32}
 body.nova .nvMenu>.tile[data-nv=travel]:not(.nf){--th:-26}
+/* شريط النزول التلقائي يختفي عند ظهور شريط الآية كي لا يتداخلا */
+body.mpSheetOn #mpAuto,body.mpSheetOn.mpReading #mushaf107[data-txt="1"] #mpAuto{display:none!important}
+/* علامات الأرباع/الأثمان/الأجزاء: مسافة حولها كي لا تحجب حرفًا مجاورًا، ولا تُحدَّد الآية بلمسها */
+.mpLine .w.mpQ{padding-inline:.2em;position:relative;z-index:0;pointer-events:none;overflow:visible}
+
+/* ===== معرض خلفيات البطاقة ===== */
+.cardBgs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cardBgs .cbT{flex:0 0 auto;width:64px;height:84px;border-radius:14px;border:2px solid transparent;background-size:cover;background-position:center;position:relative;display:grid;place-items:end center;padding:0 0 6px;cursor:pointer;scroll-snap-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);color:#fff;font:inherit;font-size:11px}
+.cardBgs .cbT.on{border-color:var(--gold,#d9b765);box-shadow:0 0 0 2px rgba(217,183,101,.35),0 4px 12px rgba(0,0,0,.3)}
+.cardBgs .cbT span{font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cardBgs .cbAdd{background:transparent;border:2px dashed var(--line);box-shadow:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cardBgs .cbAdd b{font-size:26px;line-height:1}
+.cardBgs .cbAdd span{text-shadow:none;color:inherit;opacity:.8}
+.cardBgs .cbDel{position:absolute;top:-6px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;background:#b3261e;color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cardEd{margin:8px 0;border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.cardEd summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none}
+.cardEd summary::-webkit-details-marker{display:none}
+.cardEd summary:after{content:"▾";float:left;opacity:.6}
+.cardEd[open] summary:after{content:"▴"}
+.cardCtl{display:grid;gap:12px;padding:2px 0 14px}
+.cbRow{display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:10px;font-size:14px}
+.cbRow input[type=range]{width:100%;accent-color:var(--green)}
+.cbRow output{font-size:12px;opacity:.7;text-align:center}
+.cbRow:has(.cbSeg){grid-template-columns:84px 1fr}
+.cbSeg{display:flex;gap:6px}
+.cbSeg button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.cbSeg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.cbReset{height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+/* زر تثبيت السورة: أيقونة ونص متمركزان دون قصّ */
+.mpSel #mpPin{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:88px;width:auto!important;padding:0 12px!important;line-height:1}
+.mpSel #mpPin svg{width:18px;height:18px;flex:0 0 18px;margin:0}
+.mpSel #mpPin svg{color:currentColor!important;stroke:currentColor!important}
+/* خطوط بطاقة الصورة: كلها بترخيص SIL OFL 1.1 (انظر fonts/card/LICENSES.txt) */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/amiri-arabic-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+600-604, U+606-6FF, U+750-77F, U+890-891, U+8A0, U+8AC, U+8B6-8BD, U+8D1, U+8E4-8FE, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FBC1, U+FBD3-FD3F, U+FD50-FD8F, U+FD92-FDC7, U+FDF0-FDFD, U+FE70-FE72, U+FE74, U+FE76-FEFC, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/amiri-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+305, U+312, U+315, U+325-326, U+2000-2001, U+2003-2008, U+200A, U+200F, U+2012, U+2015, U+201B, U+201F, U+2021, U+2024, U+2028-202E, U+2030, U+2038, U+203E, U+2042, U+2070, U+2074-2079, U+2213, U+221A, U+25CC;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/scheherazade-new-arabic-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FBC6-FBC7, U+FD3E-FD4F, U+FD90-FD91, U+FDCF, U+FDF2, U+FDFA-FDFF, U+10EC2-10EC7, U+10ED0, U+10EFA-10EFF;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/scheherazade-new-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+34F, U+3C0, U+8E2, U+2000-2001, U+2003-2008, U+200A, U+200F, U+2012, U+2015, U+201B, U+201F, U+2021, U+2027-202E, U+2030, U+2060, U+206C-206D, U+2074, U+2126, U+2202, U+2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2423, U+25CA, U+25CC, U+29F5, U+F130-F131, U+FB01-FB02, U+FE00-FE0F, U+FFFC;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/noto-naskh-arabic-arabic-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+898-8E1, U+8E3-8FF, U+200C-200E, U+2010, U+204F, U+2E41, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7, U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10EFD-10EFF;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/noto-naskh-arabic-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+8E2, U+200F;
+}
+@font-face {
+  font-family: 'Lateef';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/lateef-arabic-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FBC6-FBC7, U+FD3E-FD4F, U+FD90-FD91, U+FDCF, U+FDF2, U+FDFA-FDFF, U+10EC2-10EC7, U+10ED0, U+10EFA-10EFF;
+}
+@font-face {
+  font-family: 'Lateef';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/card/lateef-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+34F, U+3C0, U+8E2, U+2000-2001, U+2003-2008, U+200A, U+200F, U+2012, U+2015, U+201B, U+201F, U+2021, U+2027-202E, U+2030, U+2060, U+206C-206D, U+2074, U+2126, U+2202, U+2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2423, U+25CA, U+25CC, U+29F5, U+F130-F131, U+FB01-FB02, U+FE00-FE0F, U+FFFC;
+}
+
+.cardFonts{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.cardFonts button{flex:0 0 auto;min-width:72px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.cardFonts button.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* زر «كل الأقسام»: زر حقيقي بارز بلون التطبيق */
+body.nova .nvMenu>.nvHd{margin:10px 0 2px}
+body.nova .nvHd::after{display:none}
+body.nova .nvHdB{all:unset;box-sizing:border-box;width:100%;min-height:54px;display:flex!important;align-items:center;gap:12px;padding:0 18px;border-radius:18px;cursor:pointer;font:inherit;font-weight:800;font-size:calc(17px*var(--v105-fs,1));color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;
+ background:linear-gradient(135deg,hsl(var(--ah,163),calc(46%*var(--as,1)),34%),hsl(calc(var(--ah,163) + 14),calc(46%*var(--as,1)),22%));border:1.5px solid rgba(233,200,110,.75);box-shadow:0 8px 20px hsla(var(--ah,163),45%,12%,.35),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s,box-shadow .15s,filter .15s}
+body.nova .nvHdB:hover{filter:brightness(1.08)}
+body.nova .nvHdB:active{transform:scale(.985);box-shadow:0 4px 10px hsla(var(--ah,163),45%,12%,.35)}
+body.nova .nvHdB .nvHdT{flex:1;text-align:start}
+body.nova .nvHdB .nvHdI{flex:0 0 22px;color:#f3d98e}
+body.nova .nvHdB .nvHdN{font-style:normal;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:rgba(243,217,142,.2);color:#f3d98e;font-size:14px;display:grid;place-items:center}
+body.nova .nvHdB .nvHdN:empty{display:none}
+body.nova .nvHdB i{opacity:1;font-size:18px;color:#f3d98e}

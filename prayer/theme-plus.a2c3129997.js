@@ -160,7 +160,7 @@
     var KM = 'muslim-theme-mode', MODES = [['auto', 'تلقائي', 'يتبع نظام الجهاز'], ['light', 'نهاري', 'فاتح مريح'], ['dark', 'ليلي', 'داكن أنيق'], ['black', 'أسود', 'OLED يوفّر البطارية'], ['time', 'بالوقت', 'ليلي من ٦م إلى ٥ص']];
     var LG = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
     var LS = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } };
-    function mode() { var m = LG(KM); if (/^(auto|light|dark|black|time)$/.test(m || '')) return m; var o = LG('quran-m09-dark'); return o === '1' ? 'dark' : o === '0' ? 'light' : 'auto'; }
+    function mode() { var m = LG(KM); if (/^(auto|light|dark|black|time)$/.test(m || '')) return m; return 'light'; /* الافتراضي موحّد (نهاري) لكل الأجهزة؛ لا يتبع النظام إلا إذا اختار المستخدم «تلقائي» صراحةً */ }
     function sysDark() { try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
     function timeDark() { var h = new Date().getHours(); return h >= 18 || h < 5; }
     function wantDark(m) { return m === 'dark' || m === 'black' || (m === 'auto' && sysDark()) || (m === 'time' && timeDark()); }
