@@ -190,9 +190,9 @@
         menu.classList.add('nvMenu');
         var row = document.createElement('div'); row.className = 'nvRow'; row.appendChild(verseCard()); row.appendChild(prayerCard());
         if (old) old.style.display = 'none';
-        var hd = document.createElement('div'); hd.className = 'nvHd'; hd.id = 'nvAll'; hd.innerHTML = '<button type="button" class="nvHdB" aria-expanded="false"><span>كل الأقسام</span><i aria-hidden="true">▾</i></button>';
+        var hd = document.createElement('div'); hd.className = 'nvHd'; hd.id = 'nvAll'; hd.innerHTML = '<button type="button" class="nvHdB" aria-expanded="false"><svg class="nvHdI" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="nvHdT">كل الأقسام</span><em class="nvHdN"></em><i aria-hidden="true">▾</i></button>';
         (function () { var open = false; try { open = localStorage.getItem('nv-all-open') === '1'; } catch (e) { }
-            function paint() { menu.classList.toggle('hcOpen', open); var bt = hd.querySelector('button'); bt.setAttribute('aria-expanded', open ? 'true' : 'false'); bt.querySelector('i').textContent = open ? '▴' : '▾'; }
+            function paint() { menu.classList.toggle('hcOpen', open); var bt = hd.querySelector('button'); bt.setAttribute('aria-expanded', open ? 'true' : 'false'); bt.querySelector('i').textContent = open ? '▴' : '▾'; bt.querySelector('.nvHdT').textContent = open ? 'إخفاء الأقسام' : 'كل الأقسام'; var n = menu.querySelectorAll(':scope>.tile:not(.nf)').length; bt.querySelector('.nvHdN').textContent = n ? String(n) : ''; }
             hd.querySelector('button').onclick = function () { open = !open; try { localStorage.setItem('nv-all-open', open ? '1' : '0'); } catch (e) { } paint(); }; paint(); })();
         menu.appendChild(row); menu.appendChild(hd); if (next) $('nvNextBox').appendChild(next); tag();
         new MutationObserver(function () { tag(); }).observe(menu, { childList: true });
@@ -397,7 +397,6 @@
 
     function init() {
         document.body.classList.add('nova');
-        if (ls('quran-m09-dark') === null) document.body.classList.toggle('dark', innerWidth < 1024);
         header(); nav(); overlays(); wrapShow(); homeBuild(); paintDark(); hookN(); badge(); setInterval(badge, 60000);
     }
     var n = 0, iv = setInterval(function () {

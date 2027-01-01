@@ -52,10 +52,46 @@
     /* ---------- بطاقة الآية: صورة قابلة للمشاركة والحفظ ---------- */
     var STY = {
         green: { n: 'أخضر', bg: null, text: '#fbf4dc', gold: '#d9b765', soft: 'rgba(217,183,101,.55)' },
-        cream: { n: 'كريمي', bg: ['#fbf5e3', '#efe1bf'], text: '#1d1a10', gold: '#a8802f', soft: 'rgba(168,128,47,.5)' },
-        night: { n: 'ليلي', bg: ['#0c1424', '#142039'], text: '#f4f1e6', gold: '#d9b765', soft: 'rgba(217,183,101,.5)' }
+        cream: { n: 'كريمي', bg: ['#fbf5e3', '#efe1bf'], text: '#1d1a10', gold: '#a8802f', soft: 'rgba(168,128,47,.5)', light: 1 },
+        night: { n: 'ليلي', bg: ['#0c1424', '#142039'], text: '#f4f1e6', gold: '#d9b765', soft: 'rgba(217,183,101,.5)' },
+        dawn: { n: 'فجر', bg: ['#0f3b3a', '#e2b184'], mid: '#1f6f66', text: '#fffaf0', gold: '#f6dc98', soft: 'rgba(246,220,152,.55)', draw: 'dawn' },
+        sea: { n: 'بحر', bg: ['#0b4658', '#062230'], text: '#eefbfb', gold: '#e6cd86', soft: 'rgba(230,205,134,.5)', draw: 'waves' },
+        sky: { n: 'نجوم', bg: ['#070d24', '#1b2150'], text: '#f6f3e4', gold: '#e8cc85', soft: 'rgba(232,204,133,.5)', draw: 'stars' },
+        desert: { n: 'رمال', bg: ['#f8ebcd', '#dcb57a'], text: '#2a1d0a', gold: '#8a5a14', soft: 'rgba(138,90,20,.5)', draw: 'dunes', light: 1 },
+        mosaic: { n: 'زخرفة', bg: null, text: '#fbf4dc', gold: '#e0c170', soft: 'rgba(224,193,112,.6)', draw: 'mosaic' },
+        rose: { n: 'وردي', bg: ['#3b1831', '#63294a'], text: '#fdeef3', gold: '#f1cc8b', soft: 'rgba(241,204,139,.5)' }
     };
-    var card = { vk: null, tokens: null, blob: null, style: LG('muslim-card-style', 'green') };
+    var IMGST = { n: 'صورة', bg: ['#111', '#000'], text: '#ffffff', gold: '#f2d98f', soft: 'rgba(242,217,143,.6)', img: 1 };
+    var FONTS = [{ k: 'aq', n: 'أميري قرآن', f: 'Amiri Quran' }, { k: 'am', n: 'أميري', f: 'Amiri' }, { k: 'sh', n: 'شهرزاد', f: 'Scheherazade New' }, { k: 'nn', n: 'نسخ', f: 'Noto Naskh Arabic' }, { k: 'la', n: 'لطيف', f: 'Lateef' }];
+    function famOf(k) { if (k === 'riw' && card.riw) return card.riw; for (var i = 0; i < FONTS.length; i++) if (FONTS[i].k === k) return FONTS[i].f; return 'Amiri Quran'; }
+    var OPT0 = { font: 'aq', dim: 35, blur: 0, orn: 1, frame: 1, tone: 'auto', zoom: 100, ox: 0, oy: 0 };
+    function loadOpts() { try { var o = JSON.parse(localStorage.getItem('muslim-card-opts') || '{}'); var r = {}; for (var k in OPT0) r[k] = (o[k] === undefined ? OPT0[k] : o[k]); return r; } catch (e) { var z = {}; for (var k2 in OPT0) z[k2] = OPT0[k2]; return z; } }
+    function saveOpts() { try { localStorage.setItem('muslim-card-opts', JSON.stringify(card.o)); } catch (e) { } }
+    /* ---- صور المستخدم للخلفية: تُحفظ على الجهاز فقط (IndexedDB) ---- */
+    var CBDB = 'muslim-card-bg', CBST = 'imgs', CBMAX = 12, imgCache = {}, userBgs = [];
+    function cbOpen() { return new Promise(function (ok, no) { if (!window.indexedDB) return no(new Error('idb')); var q = indexedDB.open(CBDB, 1); q.onupgradeneeded = function () { q.result.createObjectStore(CBST, { keyPath: 'id' }); }; q.onsuccess = function () { ok(q.result); }; q.onerror = function () { no(q.error); }; }); }
+    function cbTx(mode, fn) { return cbOpen().then(function (db) { return new Promise(function (ok, no) { var t = db.transaction(CBST, mode), r = fn(t.objectStore(CBST)); t.oncomplete = function () { ok(r && r.result); }; t.onerror = function () { no(t.error); }; }); }); }
+    function cbAll() { return cbTx('readonly', function (st) { return st.getAll(); }).then(function (a) { return (a || []).sort(function (x, y) { return x.t - y.t; }); }).catch(function () { return []; }); }
+    function cbGet(id) { return cbTx('readonly', function (st) { return st.get(id); }); }
+    function cbPut(rec) { return cbTx('readwrite', function (st) { return st.put(rec); }); }
+    function cbDel(id) { return cbTx('readwrite', function (st) { return st.delete(id); }); }
+    function decodeImg(blob) { return new Promise(function (ok, no) { if (window.createImageBitmap) { createImageBitmap(blob).then(ok, function () { via(); }); } else via(); function via() { var u = URL.createObjectURL(blob), im = new Image(); im.onload = function () { URL.revokeObjectURL(u); ok(im); }; im.onerror = function () { URL.revokeObjectURL(u); no(new Error('decode')); }; im.src = u; } }); }
+    function shrinkTo(im, max, q) { var w = im.width || im.naturalWidth, h = im.height || im.naturalHeight, k = Math.min(1, max / Math.max(w, h)), W = Math.round(w * k), H = Math.round(h * k), c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0, W, H); return { c: c, W: W, H: H }; }
+    function addUserBg(file) {
+        return decodeImg(file).then(function (im) {
+            var big = shrinkTo(im, 1600), th = shrinkTo(im, 120);
+            return new Promise(function (ok, no) { big.c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/jpeg', 0.85); }).then(function (blob) {
+                var rec = { id: 'u' + Date.now().toString(36), t: Date.now(), blob: blob, th: th.c.toDataURL('image/jpeg', 0.7) };
+                return cbPut(rec).then(function () { return rec; });
+            });
+        });
+    }
+    function bgLoad(key) {
+        if (String(key).indexOf('img:') !== 0) return Promise.resolve(null);
+        var id = key.slice(4); if (imgCache[id]) return Promise.resolve(imgCache[id]);
+        return cbGet(id).then(function (rec) { if (!rec) return null; return decodeImg(rec.blob).then(function (im) { imgCache[id] = im; return im; }); }).catch(function () { return null; });
+    }
+    var card = { vk: null, tokens: null, blob: null, style: LG('muslim-card-style', 'green'), o: null, seq: 0, text: '', glyph: null, riw: '', fk: 'aq' };
     var logoImg = null;
     function getLogo() { if (logoImg) return Promise.resolve(logoImg); return new Promise(function (ok) { var i = new Image(); i.onload = function () { logoImg = i; ok(i); }; i.onerror = function () { ok(null); }; i.src = 'ic-512.png'; }); }
     function hue() { var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ah')); return isFinite(v) ? v : 163; }
@@ -63,7 +99,7 @@
     function bgColors(st) { if (st.bg) return st.bg; var h = hue(), s = Math.min(100, 52 * sat()); return ['hsl(' + h + ',' + s + '%,17%)', 'hsl(' + h + ',' + s + '%,9%)']; }
     function star(ctx, x, y, r) { ctx.beginPath(); for (var i = 0; i < 16; i++) { var a = Math.PI * i / 8, rr = i % 2 ? r * 0.62 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); }
     function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-    var UIFONT = '"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif';
+    var UIFONT = '"Amiri Quran","Amiri","Noto Naskh Arabic","Traditional Arabic",serif';
     function layout(ctx, tokens, size, maxW) {
         var lines = [], cur = [], w = 0;
         tokens.forEach(function (t) {
@@ -74,30 +110,62 @@
         if (cur.length) lines.push({ t: cur, w: w });
         return lines;
     }
-    function renderCard(tokens, meta, styleKey) {
-        return getLogo().then(function (logo) {
-            var st = STY[styleKey] || STY.green, W = 1080, textTop = 430, bottomPad = 400, maxW = 800;
+    function seeded(seed) { var x = seed >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+    var DRAW = {
+        dawn: function (ctx, W, H, st) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, st.bg[0]); g.addColorStop(0.55, st.mid); g.addColorStop(1, st.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); var r = ctx.createRadialGradient(W / 2, H, 10, W / 2, H, W * 0.75); r.addColorStop(0, 'rgba(255,226,170,.55)'); r.addColorStop(1, 'rgba(255,226,170,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H); },
+        waves: function (ctx, W, H, st) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, st.bg[0]); g.addColorStop(1, st.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 3; for (var y = 120; y < H; y += 70) { ctx.beginPath(); for (var x = 0; x <= W; x += 20) { var yy = y + Math.sin(x / 90 + y / 40) * 16; x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); } ctx.restore(); },
+        stars: function (ctx, W, H, st) { var g = ctx.createLinearGradient(0, 0, W * 0.3, H); g.addColorStop(0, st.bg[0]); g.addColorStop(1, st.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); var R = seeded(20270101); ctx.save(); for (var i = 0; i < 140; i++) { var x = R() * W, y = R() * H, r = 0.8 + R() * 2.2; ctx.globalAlpha = 0.25 + R() * 0.6; ctx.fillStyle = '#fff6d8'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; ctx.fillStyle = '#f3dc9a'; ctx.beginPath(); ctx.arc(W - 190, 210, 58, 0, 7); ctx.moveTo(W - 168 + 52, 196); ctx.arc(W - 168, 196, 52, 0, 7, true); ctx.fill('evenodd'); ctx.restore(); },
+        dunes: function (ctx, W, H, st) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, st.bg[0]); g.addColorStop(1, st.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); [[0.72, 'rgba(190,140,70,.28)', 0.9], [0.82, 'rgba(150,100,40,.30)', 1.4], [0.92, 'rgba(110,70,25,.32)', 0.7]].forEach(function (d) { ctx.fillStyle = d[1]; ctx.beginPath(); ctx.moveTo(0, H); for (var x = 0; x <= W; x += 20) ctx.lineTo(x, H * d[0] + Math.sin(x / 170 * d[2] + d[0] * 9) * 60); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); }); },
+        mosaic: function (ctx, W, H, st) { var bg = bgColors(st), g = ctx.createLinearGradient(0, 0, W * 0.3, H); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.strokeStyle = st.gold; ctx.globalAlpha = 0.2; ctx.lineWidth = 2; for (var y = 40; y < H + 80; y += 110) for (var x = (Math.round(y / 110) % 2 ? 95 : 40); x < W + 80; x += 110) { star(ctx, x, y, 44); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.stroke(); } ctx.restore(); }
+    };
+    function blurred(im, W, H, px) { if (!px) return im; var k = 1 + px * 1.6, c1 = document.createElement('canvas'); c1.width = Math.max(8, Math.round((im.width || im.naturalWidth) / k)); c1.height = Math.max(8, Math.round((im.height || im.naturalHeight) / k)); var x1 = c1.getContext('2d'); x1.imageSmoothingQuality = 'high'; x1.drawImage(im, 0, 0, c1.width, c1.height); return c1; }
+    function drawCover(ctx, im, W, H, o) {
+        var src = blurred(im, W, H, o.blur), iw = src.width || src.naturalWidth, ih = src.height || src.naturalHeight, k = Math.max(W / iw, H / ih) * (o.zoom / 100), dw = iw * k, dh = ih * k;
+        var ox = Math.max(-1, Math.min(1, o.ox / 100)) * Math.max(0, (dw - W) / 2), oy = Math.max(-1, Math.min(1, o.oy / 100)) * Math.max(0, (dh - H) / 2);
+        ctx.imageSmoothingQuality = 'high'; ctx.drawImage(src, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh);
+    }
+    function lumaOf(c) { var t = document.createElement('canvas'); t.width = t.height = 16; var x = t.getContext('2d'); x.drawImage(c, 0, 0, 16, 16); var d = x.getImageData(0, 0, 16, 16).data, s = 0; for (var i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return s / (d.length / 4); }
+    function renderCard(tokens, meta, styleKey, o) {
+        o = o || card.o || loadOpts();
+        return Promise.all([getLogo(), bgLoad(styleKey)]).then(function (rs) {
+            var logo = rs[0], bgImg = rs[1], isImg = String(styleKey).indexOf('img:') === 0 && bgImg;
+            var st = Object.assign({}, isImg ? IMGST : (STY[styleKey] || STY.green)), W = 1080, textTop = 430, bottomPad = 400, maxW = 800;
             var c = document.createElement('canvas'), ctx = c.getContext('2d');
             c.width = W; c.height = 1350; ctx = c.getContext('2d');
             var size = 84, lines, lh;
             for (; size >= 28; size -= 2) { lines = layout(ctx, tokens, size, maxW); lh = size * 1.95; if (lines.length * lh <= 560) break; }
             lines = layout(ctx, tokens, size, maxW); lh = size * 1.95;
-            var H = Math.max(1350, Math.round(textTop + lines.length * lh + bottomPad));
+            var H = Math.max(1350, Math.round(textTop + lines.length * lh + bottomPad + (meta.sub ? 60 : 0)));
             c.height = H; ctx = c.getContext('2d');
-            var bg = bgColors(st), g = ctx.createLinearGradient(0, 0, W * 0.3, H); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]);
-            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            /* الخلفية */
+            if (isImg) {
+                drawCover(ctx, bgImg, W, H, o);
+                ctx.fillStyle = 'rgba(0,0,0,' + (o.dim / 100) + ')'; ctx.fillRect(0, 0, W, H);
+                var vg = ctx.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, 'rgba(0,0,0,.18)'); vg.addColorStop(0.5, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.28)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+            } else if (st.draw && DRAW[st.draw]) DRAW[st.draw](ctx, W, H, st);
+            else { var bg = bgColors(st), g = ctx.createLinearGradient(0, 0, W * 0.3, H); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+            /* لون الخط: تلقائي بحسب سطوع الخلفية، أو فاتح/داكن بيد المستخدم */
+            var dark = st.light ? 1 : 0;
+            if (o.tone === 'auto') { if (isImg) dark = lumaOf(c) > 150 ? 1 : 0; } else dark = o.tone === 'dark' ? 1 : 0;
+            if (dark && !st.light) { st.text = '#1b1408'; st.gold = '#7a5210'; st.soft = 'rgba(122,82,16,.55)'; }
+            else if (!dark && st.light) { st.text = '#fbf4dc'; st.gold = '#e0c170'; st.soft = 'rgba(224,193,112,.55)'; }
+            st.light = dark;
             /* نقش نجمي خفيف */
-            ctx.save(); ctx.globalAlpha = styleKey === 'cream' ? 0.07 : 0.06; ctx.strokeStyle = st.gold; ctx.lineWidth = 1.5;
-            for (var y = 60; y < H; y += 150) for (var x = (Math.round(y / 150) % 2 ? 135 : 60); x < W; x += 150) { star(ctx, x, y, 46); ctx.stroke(); }
-            ctx.restore();
+            if (o.orn && !st.draw) { ctx.save(); ctx.globalAlpha = dark ? 0.07 : 0.06; ctx.strokeStyle = st.gold; ctx.lineWidth = 1.5;
+                for (var y = 60; y < H; y += 150) for (var x = (Math.round(y / 150) % 2 ? 135 : 60); x < W; x += 150) { star(ctx, x, y, 46); ctx.stroke(); }
+                ctx.restore(); }
             /* إطار مزدوج */
-            ctx.strokeStyle = st.gold; ctx.lineWidth = 4; roundRect(ctx, 44, 44, W - 88, H - 88, 36); ctx.stroke();
-            ctx.strokeStyle = st.soft; ctx.lineWidth = 1.6; roundRect(ctx, 66, 66, W - 132, H - 132, 24); ctx.stroke();
-            [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(function (p) { ctx.save(); ctx.fillStyle = st.gold; star(ctx, p[0], p[1], 22); ctx.fill(); ctx.restore(); });
+            if (o.frame) {
+                ctx.strokeStyle = st.gold; ctx.lineWidth = 4; roundRect(ctx, 44, 44, W - 88, H - 88, 36); ctx.stroke();
+                ctx.strokeStyle = st.soft; ctx.lineWidth = 1.6; roundRect(ctx, 66, 66, W - 132, H - 132, 24); ctx.stroke();
+                [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(function (p) { ctx.save(); ctx.fillStyle = st.gold; star(ctx, p[0], p[1], 22); ctx.fill(); ctx.restore(); });
+            }
+            /* ظل خفيف للنص فوق الصور لضمان الوضوح */
+            if (isImg) { ctx.shadowColor = dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.65)'; ctx.shadowBlur = 14; }
             /* الشعار واسم التطبيق */
             if (logo) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 178, 72, 0, 7); ctx.clip(); ctx.drawImage(logo, W / 2 - 72, 106, 144, 144); ctx.restore(); ctx.strokeStyle = st.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, 178, 74, 0, 7); ctx.stroke(); }
             ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.textBaseline = 'alphabetic';
-            ctx.fillStyle = st.gold; ctx.font = '700 58px ' + UIFONT; ctx.fillText('مِحْرَابِي', W / 2, 324);
+            ctx.fillStyle = st.gold; ctx.font = '400 60px ' + UIFONT; ctx.fillText('مِحْرَابِي', W / 2, 324);
             ctx.strokeStyle = st.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 250, 370); ctx.lineTo(W / 2 - 24, 370); ctx.moveTo(W / 2 + 24, 370); ctx.lineTo(W / 2 + 250, 370); ctx.stroke();
             ctx.fillStyle = st.gold; star(ctx, W / 2, 370, 12); ctx.fill();
             /* نص الآية */
@@ -106,15 +174,18 @@
                 var yy = textTop + i * lh + size, xr = (W + ln.w) / 2;
                 ln.t.forEach(function (it) { ctx.font = size + 'px ' + it.t.f; xr -= it.w; ctx.fillText(it.t.t, xr, yy); });
             });
+            ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
             /* السورة ورقم الآية */
             var by = textTop + lines.length * lh + 70;
             ctx.textAlign = 'center'; ctx.direction = 'rtl';
             var label = meta.surah + '  •  الآية ' + AR(meta.ayah);
-            ctx.font = '700 44px ' + UIFONT; var lw = ctx.measureText(label).width + 90;
+            ctx.font = '400 46px ' + UIFONT; var lw = ctx.measureText(label).width + 90;
             ctx.fillStyle = st.gold; roundRect(ctx, (W - lw) / 2, by, lw, 84, 42); ctx.fill();
-            ctx.fillStyle = styleKey === 'cream' ? '#fff8e6' : '#0b2a22'; ctx.fillText(label, W / 2, by + 58);
-            ctx.fillStyle = st.text; ctx.globalAlpha = 0.78; ctx.font = '500 30px ' + UIFONT;
-            ctx.fillText('تطبيق مِحْرَابِي', W / 2, H - 112); ctx.globalAlpha = 1;
+            ctx.fillStyle = dark ? '#fff8e6' : '#0b2a22'; ctx.fillText(label, W / 2, by + 58);
+            if (isImg) { ctx.shadowColor = dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.65)'; ctx.shadowBlur = 12; }
+            if (meta.sub) { ctx.fillStyle = st.text; ctx.globalAlpha = 0.85; ctx.font = '400 34px ' + UIFONT; ctx.fillText('رواية ' + meta.sub, W / 2, by + 150); }
+            ctx.fillStyle = st.text; ctx.globalAlpha = 0.8; ctx.font = '400 32px ' + UIFONT;
+            ctx.fillText('تطبيق مِحْرَابِي', W / 2, H - 112); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
             return c;
         });
     }
@@ -124,42 +195,108 @@
         if ($('mpCard')) return;
         var d = document.createElement('div'); d.id = 'mpCard'; d.className = 'plusOv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'مشاركة الآية كصورة');
         d.innerHTML = '<div class="plusBox"><div class="plusHd"><b>مشاركة الآية كصورة</b><button type="button" id="mpCardX" aria-label="إغلاق">✕</button></div>' +
-            '<div class="cardStyles" id="mpCardSt" role="group" aria-label="نمط البطاقة">' + Object.keys(STY).map(function (k) { return '<button type="button" data-s="' + k + '">' + STY[k].n + '</button>'; }).join('') + '</div>' +
+            '<div class="cardBgs" id="mpCardSt" role="group" aria-label="اختيار الخلفية"></div>' +
+            '<div class="cardFonts" id="mpCardFt" role="group" aria-label="اختيار الخط"></div>' +
             '<div class="cardPrev" id="mpCardPrev"><span class="mini">جارٍ تجهيز البطاقة…</span></div>' +
+            '<details class="cardEd" id="mpCardEd"><summary>تعديل الخلفية والشكل</summary><div class="cardCtl">' +
+            '<label class="cbRow isImg"><span>تعتيم الصورة</span><input type="range" id="cbDim" min="0" max="80" step="1"><output id="cbDimV"></output></label>' +
+            '<label class="cbRow isImg"><span>ضبابية</span><input type="range" id="cbBlur" min="0" max="12" step="1"><output id="cbBlurV"></output></label>' +
+            '<label class="cbRow isImg"><span>تكبير</span><input type="range" id="cbZoom" min="100" max="250" step="5"><output id="cbZoomV"></output></label>' +
+            '<label class="cbRow isImg"><span>أفقيًا</span><input type="range" id="cbOx" min="-100" max="100" step="2"><output id="cbOxV"></output></label>' +
+            '<label class="cbRow isImg"><span>رأسيًا</span><input type="range" id="cbOy" min="-100" max="100" step="2"><output id="cbOyV"></output></label>' +
+            '<div class="cbRow"><span>لون النص</span><div class="cbSeg" id="cbTone"><button type="button" data-v="auto">تلقائي</button><button type="button" data-v="light">فاتح</button><button type="button" data-v="dark">داكن</button></div></div>' +
+            '<div class="cbRow"><span>الإطار والنقش</span><div class="cbSeg" id="cbDeco"><button type="button" data-k="frame">الإطار</button><button type="button" data-k="orn">النقش</button></div></div>' +
+            '<button type="button" class="cbReset" id="cbReset">إعادة الضبط</button></div></details>' +
             '<div class="cardAct"><button type="button" class="primary" id="mpCardShare">مشاركة</button><button type="button" id="mpCardSave">حفظ الصورة</button></div>' +
-            '<div class="mini" id="mpCardNote"></div></div>';
+            '<div class="mini" id="mpCardNote"></div><input type="file" id="mpCardFile" accept="image/*" hidden></div>';
         document.body.appendChild(d);
         d.onclick = function (e) { if (e.target === d) closeCard(); };
         $('mpCardX').onclick = closeCard;
-        $('mpCardSt').onclick = function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; card.style = b.getAttribute('data-s'); LS('muslim-card-style', card.style); drawCard(); };
+        $('mpCardSt').onclick = function (e) {
+            var del = e.target.closest('[data-del]');
+            if (del) { e.stopPropagation(); var id = del.getAttribute('data-del'); if (!confirm('حذف هذه الخلفية من جهازك؟')) return; cbDel(id).then(function () { delete imgCache[id]; if (card.style === 'img:' + id) { card.style = 'green'; LS('muslim-card-style', 'green'); } return refreshBgs(); }).then(drawCard); return; }
+            if (e.target.closest('#cbAdd')) { if (userBgs.length >= CBMAX) { toast('وصلتَ للحد الأقصى (' + CBMAX + ' صورة). احذف صورة أولًا.'); return; } $('mpCardFile').click(); return; }
+            var b = e.target.closest('button[data-s]'); if (!b) return; card.style = b.getAttribute('data-s'); LS('muslim-card-style', card.style); drawCard();
+        };
+        $('mpCardFt').onclick = function (e) { var b = e.target.closest('button[data-f]'); if (!b) return; card.fk = b.getAttribute('data-f'); if (card.fk !== 'riw') { card.o.font = card.fk; saveOpts(); } drawCard(); };
+        $('mpCardFile').onchange = function () {
+            var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+            if (!/^image\//.test(f.type)) { toast('اختر ملف صورة'); return; }
+            $('mpCardNote').textContent = 'جارٍ إضافة الصورة…';
+            addUserBg(f).then(function (rec) { card.style = 'img:' + rec.id; LS('muslim-card-style', card.style); $('mpCardNote').textContent = 'أُضيفت الصورة إلى جهازك فقط ولم تُرفع لأي مكان.'; return refreshBgs(); }).then(drawCard).catch(function () { $('mpCardNote').textContent = 'تعذّرت إضافة الصورة. جرّب صورة أخرى.'; });
+        };
+        var sl = { cbDim: 'dim', cbBlur: 'blur', cbZoom: 'zoom', cbOx: 'ox', cbOy: 'oy' }, tm = null;
+        Object.keys(sl).forEach(function (id) { $(id).oninput = function () { card.o[sl[id]] = +this.value; $(id + 'V').textContent = this.value; saveOpts(); clearTimeout(tm); tm = setTimeout(drawCard, 90); }; });
+        $('cbTone').onclick = function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; card.o.tone = b.getAttribute('data-v'); saveOpts(); drawCard(); };
+        $('cbDeco').onclick = function (e) { var b = e.target.closest('button[data-k]'); if (!b) return; var k = b.getAttribute('data-k'); card.o[k] = card.o[k] ? 0 : 1; saveOpts(); drawCard(); };
+        $('cbReset').onclick = function () { card.o = loadOptsDefault(); saveOpts(); syncCtl(); drawCard(); };
         $('mpCardShare').onclick = shareCard;
         $('mpCardSave').onclick = saveCard;
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.classList.contains('show')) closeCard(); });
     }
     function closeCard() { var d = $('mpCard'); if (d) d.classList.remove('show'); }
     function fname() { return 'ayah-' + String(card.vk).replace(':', '-') + '.png'; }
-    function drawCard() {
-        var prev = $('mpCardPrev'); if (!card.tokens) return;
-        document.querySelectorAll('#mpCardSt button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === card.style); });
-        var p = card.vk.split(':');
-        renderCard(card.tokens, { surah: 'سورة ' + sname(+p[0]), ayah: +p[1] }, card.style).then(function (c) {
-            prev.innerHTML = ''; c.setAttribute('aria-label', ref(card.vk)); c.className = 'cardCv'; prev.appendChild(c);
-            c.toBlob(function (b) { card.blob = b; }, 'image/png');
+    function loadOptsDefault() { var z = {}; for (var k in OPT0) z[k] = OPT0[k]; return z; }
+    function thumbCss(k) { var st = STY[k], bg = st.bg || bgColors(st); return 'linear-gradient(150deg,' + bg[0] + ',' + (st.mid ? st.mid + ',' : '') + bg[1] + ')'; }
+    function refreshBgs() {
+        return cbAll().then(function (a) {
+            userBgs = a; var box = $('mpCardSt'); if (!box) return;
+            var h = Object.keys(STY).map(function (k) { return '<button type="button" class="cbT" data-s="' + k + '" style="background:' + thumbCss(k) + '" aria-label="خلفية ' + STY[k].n + '"><span style="color:' + STY[k].gold + '">' + STY[k].n + '</span></button>'; }).join('');
+            h += a.map(function (r) { return '<button type="button" class="cbT cbU" data-s="img:' + r.id + '" style="background-image:url(' + r.th + ')" aria-label="صورتك"><i class="cbDel" data-del="' + r.id + '" role="button" aria-label="حذف">✕</i></button>'; }).join('');
+            h += '<button type="button" class="cbT cbAdd" id="cbAdd" aria-label="إضافة خلفية من الجهاز"><b>+</b><span>من جهازك</span></button>';
+            box.innerHTML = h;
         });
     }
-    function share(vk) {
-        ensureCardUI(); card.vk = vk; card.tokens = null; card.blob = null;
+    function renderFontsRow() {
+        var box = $('mpCardFt'); if (!box) return;
+        if (card.glyph) { box.innerHTML = '<span class="mini">الخط: خط المصحف (لا يتوفر بلا اتصال تبديل الخطوط)</span>'; return; }
+        var list = (card.riw ? [{ k: 'riw', n: 'خط الرواية', f: card.riw }] : []).concat(FONTS);
+        box.innerHTML = list.map(function (f) { return '<button type="button" data-f="' + f.k + '" class="' + (card.fk === f.k ? 'on' : '') + '" style="font-family:\'' + f.f + '\',serif">' + f.n + '</button>'; }).join('');
+    }
+    function syncCtl() {
+        var o = card.o, isImg = String(card.style).indexOf('img:') === 0;
+        [['cbDim', 'dim', '%'], ['cbBlur', 'blur', ''], ['cbZoom', 'zoom', '%'], ['cbOx', 'ox', ''], ['cbOy', 'oy', '']].forEach(function (r) { var el = $(r[0]); if (el) { el.value = o[r[1]]; $(r[0] + 'V').textContent = o[r[1]] + r[2]; } });
+        document.querySelectorAll('#cbTone button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === o.tone); });
+        document.querySelectorAll('#cbDeco button').forEach(function (b) { b.classList.toggle('on', !!o[b.getAttribute('data-k')]); });
+        document.querySelectorAll('#mpCardEd .isImg').forEach(function (r) { r.style.display = isImg ? '' : 'none'; });
+    }
+    function drawCard() {
+        var prev = $('mpCardPrev'); if (!card.tokens) return;
+        if (!card.o) card.o = loadOpts();
+        if (String(card.style).indexOf('img:') === 0 && !userBgs.some(function (r) { return 'img:' + r.id === card.style; }) && userBgs.length) { /* قد لا تكون القائمة حُمّلت بعد */ }
+        document.querySelectorAll('#mpCardSt button[data-s]').forEach(function (b) { var on = b.getAttribute('data-s') === card.style; b.classList.toggle('on', on); if (on) { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { } } });
+        syncCtl();
+        var p = card.vk.split(':'), my = ++card.seq;
+        renderFontsRow();
+        var useTok = card.glyph ? Promise.resolve(card.glyph) : (function () { var fam = famOf(card.fk); return loadFonts([fam], card.text + ' ' + (card.sub || '')).then(function () { return wordsOf(card.text, fam); }); })();
+        useTok.then(function (tk) { return renderCard(tk, { surah: 'سورة ' + sname(+p[0]), ayah: +p[1], sub: card.sub }, card.style, card.o); }).then(function (c) {
+            if (my !== card.seq) return;
+            prev.innerHTML = ''; c.setAttribute('aria-label', ref(card.vk)); c.className = 'cardCv'; prev.appendChild(c);
+            c.toBlob(function (b) { if (my === card.seq) card.blob = b; }, 'image/png');
+        });
+    }
+    function wordsOf(text, fam) { return String(text || '').split(/\s+/).filter(Boolean).map(function (w) { return { t: w + ' ', f: '"' + fam + '","Amiri Quran","Amiri","Noto Naskh Arabic",serif' }; }); }
+    /* تحميل الخط فعليًا للنص المطلوب قبل الرسم (وزن 400 فقط حتى لا يُصطنع خط عريض مشوّه) */
+    function loadFonts(fams, txt) {
+        if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+        var jobs = []; fams.forEach(function (f) { jobs.push(document.fonts.load('400 40px "' + f + '"', txt).catch(function () { })); });
+        jobs.push(document.fonts.load('400 40px "Amiri Quran"', 'ًٌٍَُِّْٰٓ ۖۗۚۛۜ ﴿﴾ مِحْرَابِي').catch(function () { }));
+        return Promise.all(jobs).then(function () { return document.fonts.ready; }).catch(function () { });
+    }
+    function share(vk, ext) {
+        ensureCardUI(); card.o = loadOpts(); card.vk = vk; card.tokens = null; card.blob = null; card.sub = (ext && ext.sub) || '';
         $('mpCard').classList.add('show'); $('mpCardPrev').innerHTML = '<span class="mini">جارٍ تجهيز البطاقة…</span>'; $('mpCardNote').textContent = '';
-        var m = M(), p = vk.split(':');
-        m.ayahWords(vk).then(function (ws) {
-            if (ws && ws.length) { card.tokens = glyphTokens(ws); return; }
-            return ayahInfo(+p[0], +p[1]).then(function (x) { card.tokens = textTokens(x.text); });
-        }).catch(function () {
-            return ayahInfo(+p[0], +p[1]).then(function (x) { card.tokens = textTokens(x.text); });
-        }).then(function () {
-            var fl = (document.fonts && document.fonts.load) ? document.fonts.load('40px "Amiri Quran"').catch(function () { }) : null;
-            return Promise.resolve(fl);
-        }).then(drawCard).catch(function () { $('mpCardPrev').innerHTML = '<span class="mini">تعذّر تجهيز البطاقة الآن. تحقّق من الاتصال وأعد المحاولة.</span>'; });
+        var m = M(), p = vk.split(':'), fam = 'Amiri Quran';
+        var chain; card.text = ''; card.glyph = null; card.riw = (ext && ext.font) || ''; card.fk = card.riw ? 'riw' : (card.o.font || 'aq');
+        if (ext && ext.text) { card.text = ext.text; card.tokens = [1]; chain = Promise.resolve(); }
+        else chain = ayahInfo(+p[0], +p[1]).then(function (x) { card.text = x.text; card.tokens = [1]; }).catch(function () {
+            /* بلا إنترنت: نرجع إلى كلمات المصحف المحمّلة */
+            return m.ayahWords(vk).then(function (ws) { if (ws && ws.length) { card.glyph = glyphTokens(ws); card.tokens = card.glyph; } });
+        });
+        chain.then(function () {
+            if (!card.tokens) throw 0;
+            return 0;
+        }).then(function () { return refreshBgs(); }).then(function () { if (!STY[card.style] && !userBgs.some(function (r) { return 'img:' + r.id === card.style; })) card.style = 'green'; }).then(drawCard).catch(function () { $('mpCardPrev').innerHTML = '<span class="mini">تعذّر تجهيز البطاقة الآن. تحقّق من الاتصال وأعد المحاولة.</span>'; });
     }
     function saveCard() {
         if (!card.blob) { toast('البطاقة قيد التجهيز'); return; }
@@ -230,7 +367,7 @@
         R.s = +a[0]; $('rpSurahN').textContent = sname(R.s) + ' (' + AR(AYAH[R.s - 1]) + ' آية)'; $('rpFrom').value = a[1]; $('rpTo').value = a[1]; $('rpFrom').max = $('rpTo').max = AYAH[R.s - 1];
         $('rpP1').value = p; $('rpP2').value = p;
         setMode(mode || (vk ? 'ayah' : 'page'));
-        $('rpSt').textContent = R.run ? 'التكرار يعمل الآن.' : '';
+        $('rpSt').textContent = R.run ? 'التكرار يعمل الآن.' : ((m && m.riw && m.riw() !== 'hafs') ? 'ملاحظة: التلاوة المتاحة للتكرار برواية حفص عن عاصم، ونص الصفحة بالرواية المختارة.' : '');
         $('mpRepP').classList.add('show');
         var sh = $('mpSheet'); if (sh) sh.classList.remove('show');
     }
@@ -286,6 +423,7 @@
     }
     function followPage(k) {
         var m = M(), sec = $('mushaf107'); if (!m || !sec || !sec.classList.contains('active') || sec.getAttribute('data-view') !== 'read') return;
+        if (m.riw && m.riw() !== 'hafs') { m.hlVerse(k); return; }
         var want = R.pages[k], go = function (pg) { if (pg && pg !== m.page()) { m.go(pg); } setTimeout(function () { if (R.run && R.keys[R.i] === k) m.hlVerse(k); }, 600); };
         if (want) return go(want);
         var q = k.split(':'); ayahInfo(+q[0], +q[1]).then(function (x) { R.pages[k] = x.page; if (R.run && R.keys[R.i] === k) go(x.page); }).catch(function () { });
@@ -335,7 +473,7 @@
         var cur = curSurah(), p = pins(), b = $('mpPin');
         if (!b) { b = document.createElement('button'); b.id = 'mpPin'; b.type = 'button'; b.onclick = function () { var q = pins(), c = curSurah(), i = q.indexOf(c); if (i < 0) q.unshift(c); else q.splice(i, 1); LS(PK, q); pinUI(); toast(i < 0 ? 'ثُبّتت السورة في أعلى القائمة' : 'أُلغي تثبيت السورة'); }; sel.parentNode.insertBefore(b, sel.nextSibling); }
         var on = p.indexOf(cur) >= 0; b.textContent = on ? '📌 مثبّتة' : '📍 تثبيت'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'إلغاء تثبيت السورة' : 'تثبيت السورة في أعلى القائمة');
-        var all = [].map.call(sel.querySelectorAll('option'), function (o) { return { v: +o.value, t: o.textContent.replace(/^\s*\d+\.\s*/, '') }; });
+        var all = [].map.call(sel.querySelectorAll('option'), function (o) { return { v: +o.value, t: o.textContent.replace(/^\s*[\d٠-٩]+\.\s*/, '').replace(/^\s*[\d٠-٩]+\.\s*/, '') }; });
         if (!all.length) return;
         var seen = {}; all = all.filter(function (x) { if (seen[x.v]) return false; seen[x.v] = 1; return true; }).sort(function (x, y) { return x.v - y.v; });
         var key = p.join(',') + '|' + all.length;

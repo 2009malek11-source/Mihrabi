@@ -100,10 +100,15 @@
         words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
         if (line) lines.push(line); return lines;
     }
+    /* يحمّل الخط فعلًا للنص المطلوب (كل المجموعات الجزئية) قبل الرسم، بوزن 400 فقط كي لا يُصطنع خط عريض مشوّه */
+    function ensureFont(txt) {
+        try { if (document.fonts && document.fonts.load) return Promise.all([document.fonts.load('400 40px "Amiri Quran"', txt), document.fonts.load('400 40px "Amiri Quran"', 'ًٌٍَُِّْٰٓ ۖۗۚۛۜ۞')]).then(function () { return document.fonts.ready; }).catch(function () { }); } catch (e) { }
+        return Promise.resolve();
+    }
     function drawBrand(o) {
         var cv = document.createElement('canvas'); cv.width = W; cv.height = Ht; var c = cv.getContext('2d');
         var FF = '"Amiri Quran","Amiri","Traditional Arabic","Noto Naskh Arabic",serif', G = '#e3b94f';
-        return Promise.all([Promise.resolve(null), loadImg('ic-192.png'), document.fonts && document.fonts.load ? document.fonts.load('40px "Amiri Quran"').catch(function () { }) : 0]).then(function (a) {
+        return Promise.all([Promise.resolve(null), loadImg('ic-192.png'), ensureFont([o.kicker,o.body,o.source,o.note,'مِحْرَابِي — Mihrabi تطبيق قرآن وأذكار ومواقيت الصلاة'].join(' '))]).then(function (a) {
             var QR = a[0], LG = a[1];
             var g = c.createLinearGradient(0, 0, W, Ht); g.addColorStop(0, '#0e3f31'); g.addColorStop(1, '#082a20'); c.fillStyle = g; c.fillRect(0, 0, W, Ht);
             c.strokeStyle = 'rgba(255,255,255,.045)'; c.lineWidth = 2; var st = 90;
@@ -112,15 +117,15 @@
             c.fillStyle = G; [[44, 44], [W - 44, 44], [44, Ht - 44], [W - 44, Ht - 44]].forEach(function (p) { c.beginPath(); c.moveTo(p[0], p[1] - 18); c.lineTo(p[0] + 18, p[1]); c.lineTo(p[0], p[1] + 18); c.lineTo(p[0] - 18, p[1]); c.closePath(); c.fill(); });
             c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
             if (LG) { c.save(); c.beginPath(); c.arc(W / 2, 200, 62, 0, 7); c.clip(); c.drawImage(LG, W / 2 - 62, 138, 124, 124); c.restore(); c.strokeStyle = G; c.lineWidth = 4; c.beginPath(); c.arc(W / 2, 200, 63, 0, 7); c.stroke(); }
-            c.fillStyle = G; c.font = '700 54px ' + FF; c.fillText('مِحْرَابِي', W / 2, 322);
-            if (o.kicker) { c.fillStyle = 'rgba(227,185,79,.85)'; c.font = '700 38px ' + FF; c.fillText(o.kicker, W / 2, 400); }
+            c.fillStyle = G; c.font = '400 54px ' + FF; c.fillText('مِحْرَابِي', W / 2, 322);
+            if (o.kicker) { c.fillStyle = 'rgba(227,185,79,.85)'; c.font = '400 38px ' + FF; c.fillText(o.kicker, W / 2, 400); }
             var size = 70, lines, lh, maxH = 520;
-            for (; size >= 30; size -= 4) { c.font = '700 ' + size + 'px ' + FF; lines = wrap(c, o.body, W - 260); lh = size * 1.8; if (lines.length * lh <= maxH) break; }
+            for (; size >= 30; size -= 4) { c.font = '400 ' + size + 'px ' + FF; lines = wrap(c, o.body, W - 260); lh = size * 1.8; if (lines.length * lh <= maxH) break; }
             c.fillStyle = '#fff'; var y0 = 440 + (maxH - lines.length * lh) / 2 + lh / 2 + 20;
             lines.forEach(function (ln, i) { c.fillText(ln, W / 2, y0 + i * lh); });
             c.strokeStyle = G; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 330, 1040); c.lineTo(W / 2 + 330, 1040); c.stroke();
             c.fillStyle = G; c.beginPath(); c.moveTo(W / 2, 1030); c.lineTo(W / 2 + 10, 1040); c.lineTo(W / 2, 1050); c.lineTo(W / 2 - 10, 1040); c.closePath(); c.fill();
-            c.font = '700 46px ' + FF; c.fillText(o.source || '', W / 2, 1100);
+            c.font = '400 46px ' + FF; c.fillText(o.source || '', W / 2, 1100);
             if (o.note) { c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '400 32px ' + FF; wrap(c, o.note, 700).slice(0, 2).forEach(function (ln, i) { c.fillText(ln, W / 2, 1160 + i * 44); }); }
             c.fillStyle = 'rgba(255,255,255,.65)'; c.font = '400 30px ' + FF; c.fillText('تطبيق مِحْرَابِي — قرآن وأذكار ومواقيت الصلاة', W / 2, 1250);
             return cv;
@@ -130,24 +135,24 @@
         if (bgId === 'brand') return drawBrand(o);
         var cv = document.createElement('canvas'); cv.width = W; cv.height = Ht; var c = cv.getContext('2d');
         var FF = '"Amiri Quran","Amiri","Traditional Arabic","Noto Naskh Arabic",serif';
-        return Promise.resolve(null).then(function (qr) { return Promise.resolve(document.fonts && document.fonts.load ? document.fonts.load('40px "Amiri Quran"').catch(function () { }) : 0).then(function () { return loadImg(bgId + '.webp'); }).then(function (im) {
+        return Promise.resolve(null).then(function (qr) { return Promise.resolve(ensureFont([o.kicker,o.body,o.source,o.note,'مِحْرَابِي — Mihrabi تطبيق قرآن وأذكار ومواقيت الصلاة'].join(' '))).then(function () { return loadImg(bgId + '.webp'); }).then(function (im) {
             var QR = qr;
             c.fillStyle = '#0f2a24'; c.fillRect(0, 0, W, Ht);
             if (im) { var r = Math.max(W / im.width, Ht / im.height), w = im.width * r, h = im.height * r; c.drawImage(im, (W - w) / 2, (Ht - h) / 2, w, h); }
             var g = c.createLinearGradient(0, 0, 0, Ht); g.addColorStop(0, 'rgba(6,20,17,.72)'); g.addColorStop(.5, 'rgba(6,20,17,.62)'); g.addColorStop(1, 'rgba(6,20,17,.82)'); c.fillStyle = g; c.fillRect(0, 0, W, Ht);
             c.strokeStyle = 'rgba(240,200,110,.85)'; c.lineWidth = 4; c.strokeRect(36, 36, W - 72, Ht - 72); c.lineWidth = 1.5; c.strokeRect(52, 52, W - 104, Ht - 104);
             c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
-            c.fillStyle = '#f0c86e'; c.font = '700 44px ' + FF; c.fillText(o.kicker || '', W / 2, 140);
+            c.fillStyle = '#f0c86e'; c.font = '400 44px ' + FF; c.fillText(o.kicker || '', W / 2, 140);
             var size = 66, lines, lh, maxH = 540;
-            for (; size >= 30; size -= 4) { c.font = '700 ' + size + 'px ' + FF; lines = wrap(c, o.body, W - 220); lh = size * 1.75; if (lines.length * lh <= maxH) break; }
+            for (; size >= 30; size -= 4) { c.font = '400 ' + size + 'px ' + FF; lines = wrap(c, o.body, W - 220); lh = size * 1.75; if (lines.length * lh <= maxH) break; }
             c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 8;
             var y0 = 250 + (maxH - lines.length * lh) / 2 + lh / 2 + 40;
             lines.forEach(function (ln, i) { c.fillText(ln, W / 2, y0 + i * lh); });
             c.shadowBlur = 0;
             var y = 250 + maxH + 80;
-            c.fillStyle = '#f0c86e'; c.font = '700 40px ' + FF; c.fillText(o.source || '', W / 2, y);
+            c.fillStyle = '#f0c86e'; c.font = '400 40px ' + FF; c.fillText(o.source || '', W / 2, y);
             if (o.note) { c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '400 34px ' + FF; var nl = wrap(c, o.note, W - 240).slice(0, 3); nl.forEach(function (ln, i) { c.fillText(ln, W / 2, y + 64 + i * 50); }); }
-            c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '700 36px ' + FF; c.fillText('مِحْرَابِي — Mihrabi', W / 2, Ht - 96);
+            c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '400 36px ' + FF; c.fillText('مِحْرَابِي — Mihrabi', W / 2, Ht - 96);
             return cv;
         }); });
     }
