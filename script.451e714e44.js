@@ -1895,6 +1895,62 @@
     D.library = '<path d="M4 4.5h4v15H4zM10 4.5h4v15h-4z"/><path d="m16.2 5.2 3.8-1 3 14.6-3.8 1z" transform="translate(-2 0)"/>';
     M['🕋'] = 'kaaba'; M['🌠'] = 'moonstar'; M['💧'] = 'drop'; M['🚪'] = 'door'; M['⛰'] = 'mountain'; M['🌸'] = 'flower'; M['🧾'] = 'scroll'; M['🔰'] = 'layers'; M['📚'] = 'library'; M['⏰'] = 'clock';
     D.install = D.download;
+    /* أيقونات إضافية + ربط الرموز التي كانت تُحذف بصمت (فتترك مربعًا فارغًا) */
+    D.suncloud = '<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.2M2.5 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M8 20h9.5a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.3 1.6A2.7 2.7 0 0 0 8 20z"/>';
+    D.rain = '<path d="M7.5 15h9.5a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.3 1.6A2.7 2.7 0 0 0 7.5 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>';
+    D.wind = '<path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 14h15a2.5 2.5 0 1 1-2.5 2.5M3 19h8"/>';
+    D.snow = '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>';
+    D.mail = '<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.5 7.5 8.5 6 8.5-6"/>';
+    D.camera = '<path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.3"/>';
+    D.chart = '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
+    D.eye = '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>';
+    D.eyeoff = '<path d="M3 3l18 18"/><path d="M10.6 6a9.6 9.6 0 0 1 1.4-.1c6.4 0 10 6.1 10 6.1a17 17 0 0 1-3.2 3.9M6.6 7.6A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5a9.6 9.6 0 0 0 4-.9"/><path d="M9.9 9.9a2.8 2.8 0 0 0 4 4"/>';
+    D.boat = '<path d="M3 16l2.2 4h13.6L21 16z"/><path d="M12 3v13M12 4.5 18 13h-6"/>';
+    D.bus = '<rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.2" r=".6"/><circle cx="16" cy="14.2" r=".6"/>';
+    D.plane = '<path d="M10.5 13.5 3 11l1.5-1.5 8.5.5 4-4.5a1.6 1.6 0 0 1 2.3 2.3l-4.5 4 .5 8.5-1.5 1.5-2.5-7.5-3 3-1-2z"/>';
+    D.fuel = '<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M4 20h11M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><path d="M7.5 8h4"/>';
+    D.fork = '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v6a2 2 0 0 1-2 2M7 3v6a2 2 0 0 0 2 2M17 3c-2 2-3 4.5-3 8h3v10"/>';
+    D.laptop = '<rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/>';
+    map('suncloud', '🌤 🌥 ⛅ 🌦');
+    map('rain', '🌧 ⛈ 🌩');
+    map('wind', '🌬');
+    map('snow', '❄ ☃ ⛄');
+    map('sunrise', '🌄');
+    map('moonstar', '🌌');
+    map('sparkle', '🌈 ✧ 💪');
+    map('drop', '🌊 🐋 ⛽');
+    map('leaf', '🌵 🕊 🥀 🌱');
+    map('shield', '⚔ 🗡 🦁 ⚖ ⚕ 🛟 🏹');
+    map('heart', '🤝 💍 😔 😟 😢 ♿ 👥 🍽 🖐');
+    map('scroll', '✍ 🖋 ✂');
+    map('star', '💎 🐑');
+    map('trophy', '💰');
+    map('boat', '🚢');
+    map('bus', '🚌 🚆');
+    map('plane', '✈');
+    map('mail', '✉');
+    map('camera', '📷');
+    map('chart', '📊');
+    map('eye', '👁');
+    map('eyeoff', '🙈');
+    map('phone', '📞 🤖 🍎');
+    map('laptop', '💻');
+    map('bell', '📢 📣');
+    map('mute', '🔕');
+    map('wifioff', '📶');
+    map('refresh', '🔀');
+    map('sliders', '🔘 🔠 ⌨ 🧮');
+    map('check', '🟢');
+    map('x', '🔴');
+    map('alert', '🛑');
+    map('palette', '🖼');
+    map('book', '🎓 📓');
+    map('volume', '🎵');
+    map('compass', '📏');
+    map('doc', '✎');
+    map('plus', '➕');
+    map('nav', '➤ 🛣 🚶');
+    map('folder', '🎒');
     var BACK_CLS = 'back';
     function sprite() {
         if (document.getElementById('v106Sprite'))
@@ -1941,6 +1997,8 @@
             var nm = lookup(m[0]);
             if (m.index > last)
                 frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+            if (!nm && /^[\u2190-\u21ff\u25a0-\u25ff]/.test(m[0]))
+                frag.appendChild(document.createTextNode(m[0].replace(/[\ufe0e\ufe0f]/g, '')));
             if (nm) {
                 var t = document.createElement('span');
                 var fill = /[★⭐🌟]/.test(m[0]) ? 'vi-fill' : '';

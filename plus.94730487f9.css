@@ -201,7 +201,8 @@ body{min-height:100vh;min-height:100dvh}.hero{min-height:0}
 .riwChips{display:flex;flex-wrap:wrap;gap:6px}
 
 /* النزول التلقائي يبقى ظاهرًا وقابلًا للّمس حتى في وضع ملء الشاشة والعرضي */
-body.mpReading #mushaf107[data-txt="1"] #mpAuto{opacity:.92!important;pointer-events:auto!important}
+body.mpReading:not(.mpShowBars) #mushaf107[data-txt="1"] #mpAuto{display:none!important}
+body.mpReading.mpShowBars #mushaf107[data-txt="1"] #mpAuto{opacity:.95;pointer-events:auto}
 @media (orientation:landscape) and (max-height:520px){#mpAuto{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:340px;padding:5px 10px}#mpAuto button{width:38px;height:38px}}
 
 /* تقليب الصفحة الواقعي */
@@ -386,3 +387,9 @@ body.nova .nvHdB .nvHdI{flex:0 0 22px;color:#f3d98e}
 body.nova .nvHdB .nvHdN{font-style:normal;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:rgba(243,217,142,.2);color:#f3d98e;font-size:14px;display:grid;place-items:center}
 body.nova .nvHdB .nvHdN:empty{display:none}
 body.nova .nvHdB i{opacity:1;font-size:18px;color:#f3d98e}
+
+/* أيقونات على خلفيات ملوّنة: تأخذ لون النص بدل الأخضر (كانت تختفي أخضر على أخضر) */
+button.primary .vi,a.primary .vi,.primary>.vi,button.danger .vi,.hdCh.on .vi,.hdCh.on svg{color:#fff!important}
+body.dark button.primary .vi,body.dark .hdCh.on .vi{color:#fff!important}
+/* أزرار شريط المصحف: الأيقونة المحوّلة من الرموز تأخذ لون الزر (كان تكرار الآية أخضر على أخضر) */
+#mushaf107 .mpGear .vi,#mushaf107 .mpBack .vi,#mushaf107 #mpSetX .vi,#mushaf107 .mpTbBtns .vi,#mushaf107 .mpNav .vi{color:inherit!important;width:22px;height:22px}
