@@ -202,7 +202,7 @@
         var n = dayN(), h = H[n % H.length], isFri = new Date().getDay() === 5, d = isFri ? SAL : D[(n + 3) % D.length];
         var wrapEl = document.createElement('div'); wrapEl.id = 'vcDaily';
         function card(title, bg, body, src, note, kicker, kind) {
-            var c = document.createElement('div'); c.className = 'vcC ' + kind; c.style.backgroundImage = 'url(' + bg + '-t.webp)';
+            var c = document.createElement('div'); c.className = 'vcC ' + kind; c.style.backgroundImage = 'url(' + (/^bg-/.test(bg) ? bg + '-t.webp' : 'nv-hero-p.webp') + ')';
             var t = document.createElement('h3'), sp = document.createElement('span'), b = document.createElement('button'), p = document.createElement('p'), s = document.createElement('small');
             sp.textContent = title; b.type = 'button'; b.className = 'vcSh'; b.innerHTML = SHARE_SVG; b.title = 'مشاركة كبطاقة'; b.setAttribute('aria-label', 'مشاركة ' + title + ' كبطاقة');
             t.appendChild(sp); t.appendChild(b); p.textContent = body; s.textContent = src + (note ? ' — ' + note : '');
